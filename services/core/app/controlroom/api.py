@@ -60,7 +60,9 @@ class ApprovalAnswer(Strict):
 
 def create_app(studio=None):
     studio=studio or Studio()
-    app=FastAPI(title='Цех',version=VERSION,docs_url=None,redoc_url=None,openapi_url=None)
+    from .production_api import schedule_lifespan
+    app=FastAPI(title='Цех',version=VERSION,docs_url=None,redoc_url=None,openapi_url=None,
+                lifespan=schedule_lifespan)
     extra_hosts=[h.strip() for h in os.environ.get('FACTORY_ALLOWED_HOSTS','').split(',') if h.strip()]
     app.add_middleware(TrustedHostMiddleware,allowed_hosts=['127.0.0.1','localhost','testserver',*extra_hosts])
     # owner 2026-10-28: the panel lags over the slow VPN tunnel — compress JSON/JS/CSS (≈8× smaller); media, downloads and ranges stay as is.
@@ -238,6 +240,8 @@ def create_app(studio=None):
     install_carousel(app,studio)
     from .network.api import install as install_network
     install_network(app,studio)
+    from .production_api import install as install_production
+    install_production(app)
     # owner 2026-10-19: «Генерация изображений» — its own service; a broken section must not stop the studio.
     try:
         from .images_gate import install as install_images

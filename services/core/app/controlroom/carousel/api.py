@@ -25,6 +25,9 @@ class Start(Strict):
     text: str = Field(default='', max_length=1200)
     title: str = Field(default='', max_length=100)
     writer: Literal['manual', 'openai', 'gemini', 'anthropic'] = 'manual'
+    production: bool = False
+    transcribe: bool = False
+    language: Literal['auto', 'ru', 'en'] = 'auto'
     account: str | None = Field(default=None, pattern=r'^[a-z0-9][a-z0-9-]{1,31}$')
 
     @field_validator('account')
@@ -71,7 +74,8 @@ def install(app, studio, store=None):
             raise HTTPException(422, 'Нужна ссылка на пост Instagram (https://www.instagram.com/p/…) или на ролик YouTube')
         payload = {'url': url}
         if enabled():
-            payload.update(text=body.text, title=body.title, writer=body.writer)
+            payload.update(text=body.text, title=body.title, writer=body.writer,
+                           production=body.production, transcribe=body.transcribe, language=body.language)
         if body.account is not None:
             payload['account'] = body.account
         return store.submit(body.request_key, 'start', payload)

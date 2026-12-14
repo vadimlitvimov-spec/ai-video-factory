@@ -66,6 +66,11 @@ RUN chmod +x scripts/*.sh scripts/*.py docker/entrypoint.sh services/*/bin/* \
       service=${config%/config/*}; name=${config##*/}; \
       ln -s "/var/lib/video-factory/config/${service##*/}/${name%.example.json}.json" "$service/${name%.example.json}.json"; \
     done
+ENV VF_STUDIOS=${INSTALL_CHROMIUM} VF_BUNDLED_STUDIOS=/opt/vf-studios
+RUN install -d -o factory -g factory /opt/vf-studios
 USER factory
+RUN if [ "$INSTALL_CHROMIUM" = "1" ]; then \
+      python scripts/prepare-studios.py --root /opt/vf-studios; \
+    fi
 EXPOSE 8879
 ENTRYPOINT ["/app/docker/entrypoint.sh"]

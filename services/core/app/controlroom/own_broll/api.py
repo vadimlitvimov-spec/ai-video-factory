@@ -20,6 +20,10 @@ class Start(Strict):
     text: str = Field(default='', max_length=1200)
     title: str = Field(default='', max_length=100)
     writer: Literal['manual', 'openai', 'gemini', 'anthropic'] = 'manual'
+    production: bool = False
+    transcribe: bool = False
+    language: Literal['auto', 'ru', 'en'] = 'auto'
+    studio: Literal['local', 'kinetic', 'crab'] = 'local'
     cta: str = Field(default='А полный разбор выложил у себя в Телеграме.', min_length=1, max_length=500)
     notes: str = Field(default='', max_length=3000)
     look_id: str | None = Field(default=None, pattern=r'^[A-Za-z0-9_-]{1,128}$')
@@ -98,7 +102,9 @@ def install(app, studio, store=None):
             youtube_url(body.url)
         payload = {'url': body.url, 'cta': body.cta, 'notes': body.notes, 'engine': body.engine}
         if enabled():
-            payload.update(text=body.text, title=body.title, writer=body.writer)
+            payload.update(text=body.text, title=body.title, writer=body.writer,
+                           production=body.production, transcribe=body.transcribe, studio=body.studio,
+                           language=body.language)
             if "cta" not in body.model_fields_set:
                 payload["cta"] = ""
         payload.update({k: v for k, v in (('look_id', body.look_id), ('voice_id', body.voice_id)) if v})

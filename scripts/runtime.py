@@ -22,6 +22,8 @@ PRIVATE = Path('/var/lib/video-factory')
 
 def prepare():
     """Initialize empty volumes and user-owned directories without resetting user data."""
+    from controlroom.production_setup import install_workspaces
+    install_workspaces()
     projects = DATA / 'projects'
     net_data = Path(os.getenv('NET_DATA', DATA / 'network'))
     own = Path(os.getenv('OWN_BROLL_ROOT', projects / 'own-broll-mode'))
@@ -148,6 +150,9 @@ def doctor():
     check('DejaVu Sans', Path('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf').is_file())
     check('Panel build', (CORE / 'app/controlroom/web-next/index.html').is_file())
     check('Network package', (NETWORK / 'network/cli.py').is_file())
+    from controlroom.production_setup import diagnostics
+    for label, ok in diagnostics():
+        check(label, ok)
     try:
         from factory.store import Store
         import python_multipart

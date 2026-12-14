@@ -19,17 +19,24 @@ jobs:
           docker compose config --quiet
           docker compose up --build --wait --wait-timeout 180
           docker compose exec -T studio vf-doctor
-      - name: Render offline through the real panel
-        run: docker compose exec -T studio python scripts/smoke.py
+      - name: Test production roles, portable paths and the disabled schedule
+        run: |
+          docker compose exec -T studio python -m pytest -p no:cacheprovider -q services/core/tests/test_production_*.py services/core/tests/test_local_script.py services/core/tests/test_studio_render.py services/core/tests/test_connect_setup.py
+          docker run --rm -i --network none --user "$(id -u):$(id -g)" --mount "type=bind,source=$PWD,target=/workspace" --entrypoint python "$(docker compose images -q studio)" -I -B /workspace/scripts/connect.py <<<''
+      - name: Render offline through the real panel with Kinetic and Crab
+        run: docker compose exec -T studio python scripts/smoke.py --production
       - name: Verify the second launch
         run: |
           docker compose down
           docker compose up --wait --wait-timeout 180
           docker compose exec -T studio vf-doctor
-          docker compose exec -T studio sh -ec 'test -s /srv/video-factory/projects/own-broll-mode/jobs/local-*/delivery/final.mp4'
+          docker compose exec -T studio sh -ec 'set -- /srv/video-factory/projects/own-broll-mode/jobs/local-*/delivery/final.mp4
+            test "$#" -eq 3 && test -s "$1" && test -s "$2" && test -s "$3"'
       - name: Show startup logs on failure
         if: failure()
-        run: docker compose logs --tail 60
+        run: |
+          docker compose logs --tail 60
+          docker compose exec -T studio tail -60 /tmp/vf-run/studio.log || true
       - name: Stop the disposable test stack
         if: always()
         run: docker compose down

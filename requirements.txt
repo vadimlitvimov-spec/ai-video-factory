@@ -12,7 +12,11 @@ python-multipart>=0.0.20,<1.0
 
 # Browser automation & donor ingestion
 playwright>=1.49.0,<2.0
-yt-dlp>=2025.1.1
+yt-dlp[default]>=2025.11.12
+faster-whisper>=1.1,<2
+# Legacy tools still pass paths to faster-whisper, which calls av.open(metadata_errors=...).
+av>=14,<17
+opencv-python-headless>=4.10,<5
 
 # Media, imaging & numeric processing
 pillow>=10.4.0,<13.0

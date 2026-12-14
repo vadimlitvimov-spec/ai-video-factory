@@ -122,6 +122,9 @@ echo '[install] Building the operator panel'
   run_owner cp -a dist/. ../app/controlroom/web-next/
 )
 if [[ $audio == 1 ]]; then run_owner "$py" scripts/generate-demo-audio.py </dev/null; fi
+if [[ $browser == 1 ]]; then
+  run_owner env PATH="$PATH" "$py" scripts/prepare-studios.py
+fi
 if [[ $rag == auto ]]; then
   run_owner "$py" scripts/runtime.py prepare
 else

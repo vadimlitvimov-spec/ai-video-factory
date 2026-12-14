@@ -152,9 +152,15 @@ def prepare(root, check=False, browser=None):
             dest.chmod(0o750)
             assets(dest, name)
             subprocess.run(
-                ["npm", "install", "--no-audit", "--no-fund", "--ignore-scripts"],
+                ["npm", "ci", "--no-audit", "--no-fund", "--ignore-scripts"],
                 cwd=dest, check=True, timeout=900,
             )
+            # Remotion otherwise tries to chmod its executables during the first render.
+            for package in (dest / "node_modules/@remotion").glob("compositor-linux-*"):
+                for tool in ("remotion", "ffmpeg", "ffprobe"):
+                    binary = package / tool
+                    if binary.is_file() and not binary.is_symlink():
+                        binary.chmod(0o755)
             subprocess.run(["node", "node_modules/typescript/bin/tsc", "--noEmit"],
                            cwd=dest, check=True, timeout=180)
             if check:

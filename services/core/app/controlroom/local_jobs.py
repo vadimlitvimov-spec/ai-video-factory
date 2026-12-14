@@ -22,13 +22,18 @@ STEPS = {
 ACTIVE = {'running', 'queued'}
 
 
+class BusyError(ValueError):
+    """Keep scheduled work pending when the local queue is at capacity."""
+
+
 def enabled():
     return os.getenv('VF_LOCAL_MODE') == '1'
 
 
 def capabilities():
+    from .production_setup import options
     return {'agent': 'Локальная сборка', 'provider': 'local',
-            'local': {'writers': local_script.writers(),
+            'local': {**options(), 'writers': local_script.writers(),
                       'elevenlabs': local_script.configured('ELEVENLABS_API_KEY'),
                       'default_voice': os.getenv('ELEVENLABS_DEFAULT_VOICE_ID', '')
                       if local_script.configured('ELEVENLABS_DEFAULT_VOICE_ID') else ''}}
@@ -82,7 +87,9 @@ def _launch(folder):
     request = _read(folder / 'job.json')['request']
     env = {k: v for k, v in os.environ.items() if k in {
         'HOME','LANG','PATH','LD_LIBRARY_PATH','ESPEAK_DATA_PATH','PYTHONPATH','VIRTUAL_ENV',
-        'PYTHONUTF8','PYTHONDONTWRITEBYTECODE','SSL_CERT_FILE','REQUESTS_CA_BUNDLE','TZ'}}
+        'PYTHONUTF8','PYTHONDONTWRITEBYTECODE','SSL_CERT_FILE','REQUESTS_CA_BUNDLE','TZ',
+        'VF_STUDIO_ROOT','VF_CHROMIUM_EXECUTABLE','PLAYWRIGHT_BROWSERS_PATH','VF_WHISPER_MODEL',
+        'VF_MODEL_ROOT','VF_STUDIOS','XDG_CACHE_HOME','TMPDIR'}}
     provider = request.get('writer', 'manual').upper()
     if provider.lower() in local_script.WRITERS:
         for suffix in ('_API_KEY', '_MODEL'):
@@ -97,7 +104,9 @@ def _launch(folder):
 
 
 def _start(root, key, payload, kind):
+    from .production_setup import validate_request
     local_script.validate(payload)
+    validate_request(payload, kind)
     vid = ''
     if payload.get('url'):
         if kind == 'carousel' and re.fullmatch(r'https://(?:www\.)?instagram\.com/(?:[\w.]+/)?(?:p|reel)/[A-Za-z0-9_-]{5,20}/?(?:\?.*)?', payload['url']):
@@ -109,7 +118,7 @@ def _start(root, key, payload, kind):
     folder = root / 'jobs' / slug
     if not folder.exists():
         if sum(_active(p.parent) for p in (root / 'jobs').glob('local-*/worker.json')) >= 8:
-            raise ValueError('Уже восемь активных заказов. Подождите завершения сборки.')
+            raise BusyError('Уже восемь активных заказов. Подождите завершения сборки.')
         folder.mkdir(parents=True)
         now = _now()
         title = payload.get('title') or (payload.get('text') or '')[:60] or 'Сценарий по ссылке'
@@ -173,11 +182,21 @@ def submit(store, key, op, payload, kind):
         return result
 
 
+def stages(job):
+    titles = STEPS[job['local_format']]
+    req = job['request']
+    if not req.get('production'):
+        return titles
+    return (['Распознавание речи'] if req.get('transcribe') else []) + [
+        'Сценарий', 'Редактура', 'Раскадровка', 'Проверка текста', *titles[1:-1],
+        *(['Проверка кадров и звука'] if job['local_format'] == 'video' else []), 'Выдача']
+
+
 def status(d, job):
     info = _read(d / 'status.json')
     state = info.get('state', 'queued')
     current = info.get('current', 'В очереди')
-    titles = STEPS[job['local_format']]
+    titles = stages(job)
     if state in ACTIVE and not _active(d):
         state, current = 'stopped', 'Процесс остановлен. Нажмите «Продолжить».'
     done = len(titles) if state == 'completed' else titles.index(current) if current in titles else info.get('done', 0)
@@ -220,7 +239,7 @@ def run(d):
 
     def progress(stage):
         nonlocal done
-        titles = STEPS[job['local_format']]
+        titles = stages(job)
         if stage in titles:
             done = titles.index(stage)
         _save(path, dict(state='running', current=stage, done=done))
@@ -228,23 +247,44 @@ def run(d):
     try:
         # One CPU-heavy render at a time, even with multiple browser tabs.
         with _lock(d.parents[2] / '.render.lock'):
-            progress('Сценарий')
-            spec = local_script.plan(d, job['request'])
+            req = job['request']
+            if req.get('production'):
+                from . import production_script
+                if req.get('transcribe'):
+                    from .production_source import transcript
+                    progress('Распознавание речи')
+                    req = dict(req, transcript=transcript(d, req['url'], req.get('language', 'auto')))
+                spec = production_script.plan(d, req, progress)
+            else:
+                progress('Сценарий')
+                spec = local_script.plan(d, req)
             if job['local_format'] == 'video':
-                from .local_render import render
+                extra = {}
+                if req.get('studio', 'local') == 'local':
+                    from .local_render import render
+                else:
+                    from .studio_render import render
+                    extra['studio'] = req['studio']
                 out = render(d / 'work', spec['narration'], title=spec['title'], scenes=spec['scenes'],
-                             voice_id=job['request'].get('voice_id', ''), progress=progress)
+                             voice_id=req.get('voice_id', ''), progress=progress, **extra)
+                checks = {}
+                if req.get('production'):
+                    from .production_qa import verify
+                    progress('Проверка кадров и звука')
+                    checks = verify(out)
                 progress('Выдача')
                 delivery = d / 'delivery'
                 delivery.mkdir(exist_ok=True)
                 with out.open('rb') as f:
                     digest = hashlib.file_digest(f, 'sha256').hexdigest()
                 out.replace(delivery / 'final.mp4')
-                _save(delivery / 'review.json', {'video_sha256':digest, 'delivered_at':_now()})
+                _save(delivery / 'review.json', {'video_sha256':digest, 'delivered_at':_now(),
+                                                  'checks': checks, 'studio':req.get('studio','local')})
             else:
                 from .local_slides import render_slides
                 progress('Сборка слайдов')
                 render_slides(d, spec)
+                progress('Выдача')
             _save(path, dict(state='completed', current='Готово'))
     except (local_script.OrderError, RuntimeError, ValueError) as exc:
         _save(path, dict(state='failed', current=str(exc)[:300], done=done))

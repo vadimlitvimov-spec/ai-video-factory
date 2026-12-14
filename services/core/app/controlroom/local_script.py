@@ -56,33 +56,55 @@ def source(url):
     raise OrderError('Не удалось прочитать описание источника. Вставьте свой текст или выберите открытую ссылку.')
 
 
-def write_with(provider, prompt):
+def check_writer(provider):
+    if provider not in writers():
+        raise OrderError('Сначала задайте ключ и модель выбранного сценариста в .env.')
     name = provider.upper()
-    key, model = os.environ[name + '_API_KEY'], os.environ[name + '_MODEL']
+    model = os.environ[name + '_MODEL']
     if not re.fullmatch(r'[A-Za-z0-9._:-]{1,100}', model):
         raise OrderError('Проверьте название модели в .env.')
+    return model
+
+
+def ask_json(provider, prompt, *, system=''):
+    """One HTTP request, no tools. Keep role instructions separate from source material."""
+    model = check_writer(provider)
+    key = os.environ[provider.upper() + '_API_KEY']
     messages = [{'role': 'user', 'content': prompt}]
     try:
-        with httpx.Client(timeout=100, follow_redirects=False) as client:
+        with httpx.Client(timeout=100, follow_redirects=False, trust_env=False) as client:
             if provider == 'gemini':
                 r = client.post(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
                                 headers={'x-goog-api-key': key},
                                 json={'contents': [{'parts': [{'text': prompt}]}],
+                                      **({'systemInstruction': {'parts': [{'text': system}]}} if system else {}),
                                       'generationConfig': {'responseMimeType': 'application/json'}})
                 raw = r.raise_for_status().json()['candidates'][0]['content']['parts'][0]['text']
             elif provider == 'anthropic':
                 r = client.post('https://api.anthropic.com/v1/messages',
                                 headers={'x-api-key': key, 'anthropic-version': '2023-06-01'},
-                                json={'model': model, 'max_tokens': 1800, 'messages': messages})
+                                json={'model': model, 'max_tokens': 1800, 'messages': messages,
+                                      **({'system': system} if system else {})})
                 raw = r.raise_for_status().json()['content'][0]['text']
             elif provider == 'openai':
+                if system:
+                    messages.insert(0, {'role': 'system', 'content': system})
                 r = client.post('https://api.openai.com/v1/chat/completions',
                                 headers={'Authorization': 'Bearer ' + key},
                                 json={'model': model, 'messages': messages, 'response_format': {'type': 'json_object'}})
                 raw = r.raise_for_status().json()['choices'][0]['message']['content']
             else:
                 raise OrderError('Неизвестный сценарист.')
-        spec = json.loads(re.sub(r'^```(?:json)?\s*|\s*```$', '', raw.strip()))
+        return json.loads(re.sub(r'^```(?:json)?\s*|\s*```$', '', raw.strip()))
+    except httpx.HTTPStatusError as exc:
+        raise OrderError(f'Сценарист вернул HTTP {exc.response.status_code}. Проверьте ключ, модель и баланс.') from None
+    except (httpx.HTTPError, AttributeError, LookupError, TypeError, ValueError):
+        raise OrderError('Не получен корректный сценарий. Проверьте кабинет провайдера перед новым запросом.') from None
+
+
+def write_with(provider, prompt):
+    spec = ask_json(provider, prompt)
+    try:
         title, scenes = spec['title'].strip(), spec['scenes']
         if not title or not 1 <= len(scenes) <= 24:
             raise ValueError
@@ -96,9 +118,7 @@ def write_with(provider, prompt):
         if len(' '.join(s['text'] for s in cleaned)) > 1200:
             raise ValueError
         return title[:100], cleaned
-    except httpx.HTTPStatusError as exc:
-        raise OrderError(f'Сценарист вернул HTTP {exc.response.status_code}. Проверьте ключ, модель и баланс.') from None
-    except (httpx.HTTPError, AttributeError, LookupError, TypeError, ValueError):
+    except (AttributeError, LookupError, TypeError, ValueError):
         raise OrderError('Не получен корректный сценарий. Проверьте кабинет провайдера перед новым запросом.') from None
 
 

@@ -20,15 +20,19 @@ def require(condition, message):
         raise SystemExit(message)
 
 
-def wait_for_order(client, kind, account):
+def wait_for_order(client, kind, account, studio=None):
     url = f'/api/{kind}/orders'
     body = {'request_key': str(uuid4()), 'text': 'Проверяем монтаж. Голос и титры идут вместе.',
             'title': 'Проверка сборки', 'writer': 'manual', 'account':account}
+    if studio is not None:
+        body.update(production=True)
+        if kind == 'own-broll':
+            body.update(studio=studio, text='Первый кадр. Привет!')
     first = client.post(url, json=body).raise_for_status().json()
     require(first.get('ok') and first.get('slug'), 'Order was not accepted')
     require(client.post(url, json=body).raise_for_status().json() == first, 'Duplicate order on retry')
     item_url = url + '/' + first['slug']
-    end = time.monotonic() + 240
+    end = time.monotonic() + 420
     while time.monotonic() < end:
         order = client.get(item_url).raise_for_status().json()
         if order['state'] == 'completed':
@@ -82,6 +86,32 @@ def main():
         preview = json.loads(subprocess.check_output(cmd, timeout=30))
         require(preview['dry_run'] and preview['state'] == 'preview', 'Expected offline preview')
         print('OK  local channel card and offline publication preview')
+        if '--production' in sys.argv:
+            schedule = '/api/production/schedule'
+            require(not c.get(schedule).raise_for_status().json()['enabled'], 'Scheduling must be off')
+            from datetime import datetime, timedelta, timezone
+            task = dict(kind='video', at=(datetime.now(timezone.utc)+timedelta(days=1)).isoformat(),
+                        request={'account': account, 'text': 'Пример', 'production': True, 'studio': 'crab'},
+                        client_id=str(uuid4()))
+            item = c.post(schedule, json=task).raise_for_status().json()
+            require(not item['enabled'], 'Saving a draft must not enable scheduled launches')
+            again = c.post(schedule, json=task).raise_for_status().json()
+            require(again['id'] == item['id'], 'Schedule retry made a duplicate')
+            c.delete(schedule + '/' + item['id']).raise_for_status()
+            print('OK  saved and removed a scheduled draft without enabling automatic launches')
+            for name in ('kinetic', 'crab'):
+                order = wait_for_order(c, 'own-broll', account, name)
+                job = Path(os.environ.get('OWN_BROLL_ROOT', '/srv/video-factory/projects/own-broll-mode')) / 'jobs' / order['slug']
+                for role in ('writer', 'editor', 'director'):
+                    require((job / 'script' / (role+'.json')).is_file(), 'Missing ' + role)
+                review = json.loads((job / 'delivery/review.json').read_text())
+                require(review['studio'] == name and review['checks']['frames'] > 0 and
+                        review['checks']['audio_peak'] >= 100, 'Incomplete production checks')
+                mp4 = c.get(order['versions'][0]['download_url']).raise_for_status().content
+                require(hashlib.sha256(mp4).hexdigest() == review['video_sha256'], 'Invalid MP4')
+                print('OK  production roles, render, QA and download', name, review['checks'])
+            wait_for_order(c, 'carousel', account, 'local')
+            print('OK  production carousel')
         c.post('/api/logout').raise_for_status()
 
 
