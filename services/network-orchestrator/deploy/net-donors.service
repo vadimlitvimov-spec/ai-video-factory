@@ -1,0 +1,19 @@
+[Unit]
+Description=Account network: Collect and screen donors
+After=local-fs.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=factory
+WorkingDirectory=/opt/video-factory-network
+Nice=5
+UMask=0027
+Environment=LANG=C.UTF-8
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=net-donors
+ExecStart=/usr/local/sbin/net donors collect
+ExecStart=/usr/local/sbin/net donors screen

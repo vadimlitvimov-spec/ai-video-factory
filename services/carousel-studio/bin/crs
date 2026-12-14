@@ -1,0 +1,7 @@
+#!/bin/bash
+# Order tools of the carousel mode (test format). Runs only as the factory user.
+if [ "$(id -un)" != "factory" ]; then
+  echo '{"ok": false, "error": "crs runs as the factory user"}'
+  exit 1
+fi
+exec /opt/video-factory/venv/bin/python /opt/video-factory-carousel/tools/crs.py "$@"

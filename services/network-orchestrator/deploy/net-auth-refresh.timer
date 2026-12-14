@@ -1,0 +1,12 @@
+[Unit]
+Description=Account network schedule: Refresh platform access
+
+[Timer]
+OnCalendar=*-*-* 06:00:00 Europe/Moscow
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=true
+Unit=net-auth-refresh.service
+
+[Install]
+WantedBy=timers.target

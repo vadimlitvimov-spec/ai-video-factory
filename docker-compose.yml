@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-factory}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-factory_local_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-video_factory}
+    volumes:
+      - vf_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-factory} -d ${POSTGRES_DB:-video_factory}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  studio:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      FACTORY_DSN: dbname=${POSTGRES_DB:-video_factory} user=${POSTGRES_USER:-factory} password=${POSTGRES_PASSWORD:-factory_local_change_me} host=postgres port=5432
+      FACTORY_SCHEMA: ${FACTORY_SCHEMA:-production}
+      VF_BIND_HOST: 0.0.0.0
+      VF_PUBLIC_HOST: ${VF_PUBLIC_HOST:-127.0.0.1}
+      VF_STUDIO_PORT: 8879
+      IMAGES_DATA: /var/lib/video-factory-images
+      NET_DRY_RUN: ${NET_DRY_RUN:-1}
+      AUTO_DOWNLOAD_RAG_MODEL: ${AUTO_DOWNLOAD_RAG_MODEL:-true}
+      VF_START_WORKER: ${VF_START_WORKER:-0}
+      VF_START_DISPATCH: ${VF_START_DISPATCH:-0}
+    ports:
+      # Loopback-only bindings by default so the private operator UI is never exposed to the public internet
+      - "127.0.0.1:8879:8879"
+      - "127.0.0.1:8877:8877"
+      - "127.0.0.1:8765:8765"
+      - "127.0.0.1:8895:8895"
+    volumes:
+      - vf_srv:/srv/video-factory
+      - vf_var:/var/lib/video-factory
+      - vf_images:/var/lib/video-factory-images
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8879/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  vf_pgdata:
+  vf_srv:
+  vf_var:
+  vf_images:

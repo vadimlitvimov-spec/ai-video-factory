@@ -1,0 +1,22 @@
+[Unit]
+Description=Video Factory native human MCP approval relay
+After=network.target postgresql.service
+
+[Service]
+User=factory
+Group=factory
+WorkingDirectory=/opt/video-factory
+Environment=PYTHONPATH=/opt/video-factory/app
+ExecStart=/opt/video-factory/venv/bin/python -m controlroom.approval_worker
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/video-factory/projects/factory-jobs /var/lib/video-factory/codex-primary
+PrivateTmp=true
+MemoryMax=768M
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

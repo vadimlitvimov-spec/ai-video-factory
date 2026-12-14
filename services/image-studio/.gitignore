@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+source-backup.tar.gz
+*.sqlite3*
+.env
+created-volume.json
+gpu-catalog.json
+datacenter-catalog.json
+tools/
+*.tar.gz
+/runtime-snapshot.json

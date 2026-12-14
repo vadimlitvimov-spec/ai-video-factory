@@ -1,0 +1,12 @@
+[Unit]
+Description=Account network schedule: Collect and screen donors
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 Europe/Moscow
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=true
+Unit=net-donors.service
+
+[Install]
+WantedBy=timers.target

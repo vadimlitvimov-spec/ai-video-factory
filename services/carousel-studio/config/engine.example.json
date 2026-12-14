@@ -1,0 +1,33 @@
+{
+  "pipeline": "lite",
+  "writer": {
+    "engine": "gpt",
+    "model": "gpt-5.4",
+    "effort": "high"
+  },
+  "scout": {
+    "engine": "gpt",
+    "model": "gpt-5.4",
+    "effort": "high"
+  },
+  "editor": {
+    "engine": "gpt",
+    "model": "gpt-5.4",
+    "effort": "high"
+  },
+  "director": {
+    "engine": "gpt",
+    "model": "gpt-5.4",
+    "effort": "high"
+  },
+  "builders": {
+    "engine": "gpt",
+    "model": "gpt-5.4",
+    "effort": "high"
+  },
+  "codex": {
+    "version": "0.160.0",
+    "home": "/var/lib/video-factory/codex-own-broll"
+  },
+  "note": "Copy to services/carousel-studio/engine.json (done automatically by install.sh)."
+}

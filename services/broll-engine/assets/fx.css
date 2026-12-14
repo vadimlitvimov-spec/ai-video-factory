@@ -1,0 +1,51 @@
+/* Accent pieces for own B-roll (owner's request 2026-10-02, from the Mozg Short tVGMNT6CMS0):
+   pill labels under objects, a strike line over a price, sparkle bursts, a kinetic word list and a
+   full-screen CTA card. Logic: assets/fx.js; markup and timeline: broll/reference/fx-example.html. */
+.pill{position:absolute;padding:12px 26px;border-radius:999px;background:#fff;color:#1d1d1f;
+  font:600 36px/1 Inter,sans-serif;letter-spacing:-.4px;white-space:nowrap;
+  box-shadow:0 8px 20px rgba(25,30,37,.14),0 1px 3px rgba(25,30,37,.10)}
+.pill.dark{background:#141414;color:#fff}
+.pill.coral{background:#d97757;color:#fff}
+.strikable{position:relative;display:inline-block}
+.strikable>.fx-strike{position:absolute;left:-6%;top:50%;width:112%;height:.13em;margin-top:-.065em;border-radius:.07em;
+  background:#e5484d;transform-origin:0 50%;transform:scaleX(0)}
+.fx-spark{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:3px;opacity:0;pointer-events:none}
+/* Speech bubble of the pixel mascot (assets/mascot.js). */
+.mascot-say{padding:12px 24px;border-radius:999px;background:#fff;color:#141414;font:700 34px/1 Inter,sans-serif;
+  letter-spacing:-.5px;white-space:nowrap;box-shadow:0 8px 20px rgba(25,30,37,.16),0 1px 3px rgba(25,30,37,.10)}
+/* Kinetic word list (V, whole frame). Theme light: cream grid; theme dark: like the Mozg list. */
+.klist{position:absolute;inset:0;overflow:hidden}
+.klist.light{background:#f4efe6}
+.klist.dark{background:#0b0b0d}
+.klist-grid{position:absolute;inset:-10%;background-size:120px 120px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 30%,transparent 80%);
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 30%,transparent 80%)}
+.klist.light .klist-grid{background-image:linear-gradient(rgba(20,20,20,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(20,20,20,.10) 2px,transparent 2px)}
+.klist.dark .klist-grid{background-image:linear-gradient(rgba(255,255,255,.24) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.24) 2px,transparent 2px)}
+.klist-word{position:absolute;left:0;top:0;font-family:Inter,sans-serif;font-weight:800;letter-spacing:-2px;white-space:nowrap;
+  transform-origin:50% 60%;opacity:0}
+.klist.light .klist-word{color:#141414}
+.klist.dark .klist-word{color:#fff}
+.klist .klist-word.accent{color:#d97757}
+/* Full-screen CTA card (V). The caption band y 1410..1560 stays free. */
+.cta{position:absolute;inset:0;overflow:hidden;background:#f7f5f1}
+.cta-grid{position:absolute;left:290px;top:420px;width:500px;height:620px;
+  background-image:linear-gradient(rgba(20,20,20,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(20,20,20,.10) 2px,transparent 2px);
+  background-size:50px 50px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 75%);
+  mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 75%)}
+.cta-line{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font-family:Inter,sans-serif;opacity:0}
+/* Owner's CTA since 2026-10-05: «А полный разбор выложил у себя в Телеграме» — the blue Telegram icon above the
+   words (FX.cta draws it into .cta-tg, or adds it when the card speaks of Телеграм) instead of a bookmark. */
+.cta-tg{position:absolute;left:400px;top:300px;width:280px;height:280px;filter:drop-shadow(0 24px 40px rgba(34,158,217,.35))}
+.cta-tg svg{display:block;width:100%;height:100%}
+.cta-kicker{top:640px;font-size:96px;font-weight:800;letter-spacing:-3px;color:#141414}
+.cta-key{top:750px;font-size:230px;font-weight:900;letter-spacing:-8px;color:#d97757;line-height:1}
+.cta-sub{top:975px;font-size:54px;font-weight:600;letter-spacing:-1px;color:#141414}
+.cta-orb{position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 32% 28%,#fff 0%,#e9e6e1 18%,#a9a39b 46%,#6d6760 70%,#2f2b27 100%);
+  box-shadow:inset -14px -18px 34px rgba(0,0,0,.35),0 22px 40px rgba(25,30,37,.22)}
+.cta-ring{position:absolute;border-radius:50%;pointer-events:none;border:26px solid transparent;
+  background:conic-gradient(from 200deg,#f3efe9,#8f877d,#fdfbf8,#5d5750,#e8e2da,#f3efe9) border-box;
+  -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);
+  filter:drop-shadow(0 18px 26px rgba(25,30,37,.22))}

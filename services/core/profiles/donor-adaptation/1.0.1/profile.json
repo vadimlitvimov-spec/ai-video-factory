@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "donor-adaptation",
+  "version": "1.0.1",
+  "workflow": "youtube-donor-adaptation-v1",
+  "input": "single_youtube_video",
+  "source_policy": "reuse_original_donor_broll_preserve_action_order",
+  "text_policy": "close_russian_adaptation_replace_foreign_cta_preserve_lively_accepted_delivery",
+  "editorial_style": {
+    "keep": ["clear_product_specifics", "intrigue", "promotional_energy", "recognizable_hyperbole"],
+    "avoid": ["repeated_author_attribution_in_every_beat", "spoken_verification_report", "invented_tests_or_results"],
+    "first_person": "Do not invent personal use/test claims. Neutralize only unsupported personal experience with a short strong hook.",
+    "provenance": "Keep verification details and uncertainty in metadata; do not dry out the spoken adaptation.",
+    "accepted_hook_example": "Вот пять сайтов, которые прокачают твою работу с Клодом.",
+    "accepted_product_example": "Анимированные графики и диаграммы, чтобы дашборд не выглядел скучной таблицей."
+  },
+  "rights_context": "User confirmed rights to supplied donors; preserve provenance.",
+  "editing": {
+    "modes": {"A": "full_avatar", "V": "full_donor_broll", "S": "rounded_split_50_50"},
+    "all_modes_in_main_body": true,
+    "mechanical_cycle_or_equal_quota": false,
+    "preserve_donor_actions_and_results": true,
+    "remove_donor_presenter_and_foreign_captions": true,
+    "captions_words_max": 2,
+    "split": "scene-matched background; rounded upper panel corners; head above panel edge",
+    "forbidden": ["wide_black_bars", "white_gap_between_panels", "invented_product_proof"],
+    "music": false,
+    "sfx": false
+  },
+  "voice": {"provider": "elevenlabs_windows_bridge", "speed": 1.0, "retime": false, "voice_id": "demo_voice_01"},
+  "avatar": {"name": "бурят 2", "look_id": "demo_avatar_01", "engine": "avatar_iii", "continuous_clock": true},
+  "references": [
+    {"name": "Nick donor remix v4", "sha256": "85d6b2b0ea074ad3543a5e4d435252f979dacf5bc0062e826a6cdc9ea6f460df"},
+    {"name": "zhilnikov_sites_remix_v2", "sha256": "ab37975469f628bf481fc9bc479bf368ce9757951ca60650304c9a51019fdeda"}
+  ],
+  "production_gate": "scripts/factory_prevoice_gate.py",
+  "automatic_revision_cycles_max": 2,
+  "output": {"width": 1080, "height": 1920, "fps": 30},
+  "processing": "existing_linux_server_only"
+}

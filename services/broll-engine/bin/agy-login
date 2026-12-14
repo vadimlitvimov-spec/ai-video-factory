@@ -1,0 +1,40 @@
+#!/bin/bash
+# 2026-12-02 (owner: «устанавливай антигравити и готовь инфраструктуру под него»): sign-in of an Antigravity account
+# of the pool (tools/agy_run.py). Run by the owner in a terminal, as root:
+#   wsl.exe -d vf -u root -- /opt/video-factory-own-broll/bin/agy-login agy-acc-1
+# agy itself signs in (a Google account with AI Pro / Ultra): it prints a link, the owner opens it in a browser and
+# signs in. agy keeps the sign-in in files under <home>/home (the HOME of every agy run of this account). The sign-in
+# counts for the factory only after `agy usage --json` has answered: then <home>/login-ok.json is written.
+set -e
+NAME=${1:-agy-acc-1}
+case "$NAME" in
+  agy-acc-[1-9]|agy-acc-10) ;;
+  *) echo "Неизвестный аккаунт: $NAME (можно agy-acc-1 … agy-acc-10)"; exit 1 ;;
+esac
+DIR=/var/lib/video-factory/$NAME
+VERSION=$(python3 -c "import json; print((json.load(open('/opt/video-factory-own-broll/engine.json')).get('agy') or {}).get('version') or '1.5.22')")
+BIN=/opt/video-factory-own-broll-agy/$VERSION/agy
+[ -x "$BIN" ] || { echo "Нет $BIN"; exit 1; }
+install -d -o factory -g factory -m 700 "$DIR" "$DIR/home"
+RUN=(sudo -u factory env -i HOME="$DIR/home" USER=factory LOGNAME=factory LANG=C.UTF-8 PATH=/usr/local/bin:/usr/bin:/bin
+     AGY_CLI_DISABLE_AUTO_UPDATE=true TERM="${TERM:-xterm-256color}")
+cd "$DIR/home"
+echo "1) Сейчас запустится Antigravity ($NAME). Он покажет ссылку: откройте её в браузере и войдите своим аккаунтом Google."
+echo "   Если после входа страница покажет код — вставьте его сюда. Когда появится строка для сообщений,"
+echo "   выйдите: напишите /exit и нажмите Enter (или дважды Ctrl+C)."
+echo
+"${RUN[@]}" "$BIN" || true
+echo
+echo "2) Проверка входа:"
+if OUT=$("${RUN[@]}" timeout -k 5 60 "$BIN" usage --json </dev/null 2>&1); then
+  printf '%s\n' "$OUT" | head -c 3000; echo
+  sudo -u factory bash -c "umask 077; printf '{\"at\": %s, \"by\": \"agy-login\", \"version\": \"%s\"}\n' $(date +%s) '$VERSION' > '$DIR/login-ok.json'"
+  echo "Вход сохранён."
+  echo "3) Модели аккаунта:"
+  "${RUN[@]}" timeout -k 5 60 "$BIN" models </dev/null 2>&1 | head -40 || true
+else
+  printf '%s\n' "$OUT" | tail -5
+  sudo -u factory rm -f "$DIR/login-ok.json"
+  echo "Вход НЕ подтверждён — ролики на этот аккаунт не пойдут."
+  exit 1
+fi

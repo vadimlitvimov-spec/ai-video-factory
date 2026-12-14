@@ -1,0 +1,185 @@
+{
+ "pack": "own-broll-sfx-v1",
+ "license": "Pixabay Content License (CREDITS.md): коммерческое использование и переработка разрешены, указание автора не требуется",
+ "origin": "HyperFrames media-use bundled library (/home/factory/.claude/skills/media-use/audio/assets/sfx), заморожено 2026-10-01; дубликаты click-soft=click и whoosh=whoosh-short убраны",
+ "mix": "Голос — loudnorm −15 LUFS (кратковременная громкость речи ≈ −15). Каждый звук приводится к целевой кратковременной громкости target_m (EBU R128 momentary max, LUFS): акценты ≈ −21…−22 (до мягкого приглушения), после него ≈ 7–9 LU тише речи; длинные подложки тише. in — точка входа в файл, lead — на сколько секунд звук начинается раньше события. Пик звука не выше −3 dBFS. gain_db сегмента (−8…+6) добавляется сверху. Шина звуков мягко приглушается под речью (sidechain), итог — лимитер −1,5 dBFS. Сборка останавливается, если во время речи звук громче «голос − 4 LU» или в паузе громче −18 LUFS.",
+ "measured": "m_max и true_peak измерены ffmpeg ebur128 на сервере 2026-10-01",
+ "sounds": {
+  "whoosh-short": {
+   "file": "whoosh-short.mp3",
+   "sha256": "c2efd9d902a59bf9ec5019035d7deadd17762136896b6e3cb6dd99ea50997a30",
+   "duration": 0.575,
+   "m_max": -15.2,
+   "true_peak": -2.0,
+   "target_m": -21,
+   "lead": 0.12,
+   "use": "Смена сцены с движением, вылет/въезд карточки, переход S↔V. Пик звука — на стыке, поэтому старт на 0,12 с раньше события (lead)."
+  },
+  "whoosh-cinematic": {
+   "file": "whoosh-cinematic.mp3",
+   "sha256": "0a0f3505856fdfa84ac6b86b3c55ccd0ef1eb4ff0907d7b6934002218a73404e",
+   "duration": 5.544,
+   "m_max": -9.5,
+   "true_peak": 0.2,
+   "target_m": -23,
+   "in": 1.2,
+   "trim": 2.8,
+   "lead": 1.6,
+   "max_per_video": 1,
+   "use": "Один большой переход: заставка главного блока или вход в итог. Пик звука приходится на событие (упреждение 1,6 с). Не чаще 1 раза за ролик."
+  },
+  "pop": {
+   "file": "pop.mp3",
+   "sha256": "19ab7193f626ff57fdeef60b45543bac416fcbcec803cfb417abe4b271c1b352",
+   "duration": 0.72,
+   "m_max": -21.2,
+   "true_peak": -3.2,
+   "target_m": -21,
+   "lead": 0.0,
+   "use": "Появление главного объекта: плитка, логотип, карточка, значок (пружинное появление back.out). Основной звук B-roll."
+  },
+  "click": {
+   "file": "click.mp3",
+   "sha256": "075e17bdac5c13662a1c9530050e0046f81d4138e00eb3bf30427a7b4404103d",
+   "duration": 0.366,
+   "m_max": -25.8,
+   "true_peak": -4.8,
+   "target_m": -22,
+   "lead": 0.0,
+   "use": "Нажатие кнопки, переключатель, курсор кликает, выбор пункта в UI."
+  },
+  "key-press": {
+   "file": "key-press.mp3",
+   "sha256": "bcc892df0898bf466162f14233c3e92a8c1ea351f6affd8a3a7e56c9a760bb72",
+   "duration": 0.432,
+   "m_max": -36.3,
+   "true_peak": -5.6,
+   "target_m": -24,
+   "lead": 0.0,
+   "use": "Одиночное нажатие клавиши: Enter, отправка команды, появление одной строки. Тихий по природе."
+  },
+  "typing": {
+   "file": "typing.mp3",
+   "sha256": "944160652faeb7b32acc9341ede4d735a5c9a4ce3fe8509ef7eab91efb430487",
+   "duration": 1.541,
+   "m_max": -28.3,
+   "true_peak": -9.0,
+   "target_m": -26,
+   "lead": 0.0,
+   "use": "Анимация набора текста (команда, промпт, код). trim = длительности набора, не дольше 1,5 с."
+  },
+  "notification": {
+   "file": "notification.mp3",
+   "sha256": "b1559967dedb7994a82371f10cec9f7f3992e6b147b4cd88d62112bcdc3f9ba3",
+   "duration": 2.456,
+   "m_max": -15.6,
+   "true_peak": -2.2,
+   "target_m": -22,
+   "lead": 0.0,
+   "trim": 1.2,
+   "use": "Пришло сообщение/уведомление/ответ в интерфейсе."
+  },
+  "impact-bass-1": {
+   "file": "impact-bass-1.mp3",
+   "sha256": "634d5eda5eb7b501aca98393a64f3815eccf24157cd1d95df55aaec1b5000bd7",
+   "duration": 2.116,
+   "m_max": -4.0,
+   "true_peak": -0.4,
+   "target_m": -21,
+   "lead": 0.0,
+   "max_per_video": 2,
+   "trim": 1.5,
+   "use": "Удар на появлении главного результата/заголовка (крупная цифра, «в 7 раз»)."
+  },
+  "impact-bass-2": {
+   "file": "impact-bass-2.mp3",
+   "sha256": "fb832995477784f44ba8533359d20caf706195b52117ecc2a33b3e63e3c1307b",
+   "duration": 2.592,
+   "m_max": -1.7,
+   "true_peak": 0.0,
+   "target_m": -21,
+   "lead": 0.0,
+   "max_per_video": 1,
+   "trim": 1.6,
+   "use": "Более тяжёлый удар — альтернатива impact-bass-1 для хука."
+  },
+  "glitch-3": {
+   "file": "glitch-3.mp3",
+   "sha256": "7ebe61cfd0d69a2d35d9ee3a88c26025101e999d5cc6bfb2df410f820b433042",
+   "duration": 3.096,
+   "m_max": -19.5,
+   "true_peak": -4.4,
+   "target_m": -25,
+   "lead": 0.0,
+   "trim": 1.0,
+   "use": "Лёгкий цифровой сбой: «но есть загвоздка», зачёркивание, смена на проблему."
+  },
+  "glitch-1": {
+   "file": "glitch-1.mp3",
+   "sha256": "760b72bdaad71f83350e2ef3a9d037daf58f44855a05a6cce25d990f1ffb888a",
+   "duration": 2.638,
+   "m_max": -8.6,
+   "true_peak": 0.3,
+   "target_m": -24,
+   "lead": 0.0,
+   "max_per_video": 1,
+   "trim": 0.9,
+   "use": "Резкий сбой на жёсткой смене/внезапном раскрытии. Редко."
+  },
+  "glitch-2": {
+   "file": "glitch-2.mp3",
+   "sha256": "b326efdf687f18f68f0df7443a65b0ea7a4a1287dfe3143ea23707cc645257f1",
+   "duration": 3.504,
+   "m_max": -3.4,
+   "true_peak": 2.2,
+   "target_m": -26,
+   "lead": 0.0,
+   "max_per_video": 1,
+   "trim": 1.0,
+   "use": "Грубый длинный сбой — хаос/поломка. Обычно не нужен."
+  },
+  "error": {
+   "file": "error.mp3",
+   "sha256": "b4882e3941ca496b5038e7c7d64318419da9f69d3da9540a1c693adc639cf121",
+   "duration": 1.62,
+   "m_max": -27.5,
+   "true_peak": -21.2,
+   "target_m": -22,
+   "lead": 0.0,
+   "max_per_video": 2,
+   "trim": 1.0,
+   "use": "«Не работает», ошибка, слабый результат (низкая точность, красный крестик)."
+  },
+  "pop-dense": {
+   "file": "pop-dense.wav",
+   "sha256": "c9cca033b0601d767c4a2d8a673562d627318f45c74358093de3a91f40f2e8b3",
+   "duration": 1.12,
+   "m_max": -17.1,
+   "true_peak": -3.5,
+   "target_m": -21,
+   "lead": 0.0,
+   "use": "Появление главного объекта: плитка, логотип, карточка, значок (пружинное появление back.out). Основной звук B-roll. Плотная версия «pop» (владелец 15.10, вариант Б «как у Жильникова»): громче на слух при том же пике; ставит tools/sfx_auto.py."
+  },
+  "click-dense": {
+   "file": "click-dense.wav",
+   "sha256": "6ddf0ca59f8f7786cb7525eb34c375972961f596afb4dcff8d7e87c4481d2a36",
+   "duration": 0.766,
+   "m_max": -20.2,
+   "true_peak": -2.4,
+   "target_m": -22,
+   "lead": 0.0,
+   "use": "Нажатие кнопки, переключатель, курсор кликает, выбор пункта в UI. Плотная версия «click» (владелец 15.10, вариант Б «как у Жильникова»): громче на слух при том же пике; ставит tools/sfx_auto.py."
+  },
+  "typing-dense": {
+   "file": "typing-dense.wav",
+   "sha256": "9d1a8302d2439cab713bf3fd9f6ec1cab5dc776807c0e6989ff9aac7b3c676d0",
+   "duration": 1.9,
+   "m_max": -19.7,
+   "true_peak": -3.4,
+   "target_m": -26,
+   "lead": 0.0,
+   "use": "Анимация набора текста (команда, промпт, код). trim = длительности набора, не дольше 1,5 с. Плотная версия «typing» (владелец 15.10, вариант Б «как у Жильникова»): громче на слух при том же пике; ставит tools/sfx_auto.py."
+  }
+ },
+ "dense_note": "2026-10-15: *-dense — те же файлы Pixabay, усиленные в лимитер (volume + alimiter), чтобы короткие звуки звучали ≈6–7 LU под голосом, как у Жильникова (разбор 20 его шортсов)."
+}

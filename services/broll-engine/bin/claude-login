@@ -1,0 +1,52 @@
+#!/bin/bash
+# Owner 2026-10-19: own B-roll on Claude runs on the owner's own subscription (the server's older
+# /var/lib/video-factory/claude/oauth.env belongs to a colleague and is not used by the mode).
+# Run by the owner over ssh -t: signs in, then asks for the token printed by setup-token (hidden input).
+# 2026-10-30: the terminal wraps the long token, a pasted one came with a space inside and oauth.env was unusable: whitespace
+# is dropped, several pasted lines are joined, and oauth.env changes only after the new token has answered.
+set -e
+# 2026-11-01: a second account signs in with `claude-login claude-third`; without an argument as before.
+# 2026-11-03: «Коллега 3» signs in with `claude-login claude-fourth`.
+# 2026-11-10: «Коллега 4» signs in with `claude-login claude-fifth`.
+BIN=/opt/video-factory-own-broll-claude/2.1.303/node_modules/.bin/claude
+case "${1:-claude-own-broll}" in
+  claude-own-broll) DIR=/var/lib/video-factory/claude-own-broll ;;
+  claude-third) DIR=/var/lib/video-factory/claude-third ;;
+  claude-fourth) DIR=/var/lib/video-factory/claude-fourth ;;
+  claude-fifth) DIR=/var/lib/video-factory/claude-fifth ;;
+  # 2026-11-12: accounts added from the panel («Аккаунты Claude»).
+  claude-acc-[1-9]|claude-acc-10) DIR=/var/lib/video-factory/$1 ;;
+  *) echo "Неизвестный аккаунт: $1 (можно claude-own-broll, claude-third, claude-fourth или claude-fifth)"; exit 1 ;;
+esac
+sudo -u factory mkdir -p -m 700 $DIR/config
+NEW=$DIR/oauth.env.new
+echo "1) Сейчас откроется вход Claude: откройте ссылку, войдите своим аккаунтом, вставьте код."
+sudo -u factory env HOME=/home/factory CLAUDE_CONFIG_DIR=$DIR/config "$BIN" setup-token
+echo
+echo "2) Скопируйте токен, который вывелся выше (начинается с sk-ant-oat), вставьте сюда и нажмите Enter ДВА раза. Ввод скрыт."
+printf 'Токен: '
+TOKEN=""
+while IFS= read -r -s LINE; do
+  if [ -z "$LINE" ] && [ -n "$TOKEN" ]; then break; fi
+  TOKEN+="$LINE"
+done
+echo
+TOKEN=$(printf '%s' "$TOKEN" | tr -d '[:space:]')
+case "$TOKEN" in sk-ant-oat*) ;; *) echo "Это не токен Claude — ничего не записано."; exit 1;; esac
+echo "Принят токен длиной ${#TOKEN} знаков."
+printf 'CLAUDE_CODE_OAUTH_TOKEN=%s\n' "$TOKEN" | sudo -u factory bash -c "umask 077; cat > $NEW"
+unset TOKEN
+echo "3) Проверка:"
+ANSWER=$(sudo -u factory bash -c "set -a; . $NEW; set +a; cd /tmp; HOME=/home/factory CLAUDE_CONFIG_DIR=$DIR/config timeout 90 $BIN -p 'Ответь одним словом: готово' --model sonnet --tools '' 2>&1 | tail -2" || true)
+echo "$ANSWER"
+case "$ANSWER" in
+  *отово*)
+    sudo -u factory mv -f $NEW $DIR/oauth.env
+    echo "Вход сохранён."
+    ;;
+  *)
+    sudo -u factory rm -f $NEW
+    echo "Вход НЕ сохранён: токен не ответил."
+    exit 1
+    ;;
+esac

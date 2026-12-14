@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>GitHub camera example</title>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ghcam.js"></script>
+<link rel="stylesheet" href="assets/shot.css">
+<link rel="stylesheet" href="assets/ghcam.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fcf4ec}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+.clip{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+</style>
+<script src="assets/cuts.js"></script>
+</head>
+<body>
+<!-- Repository like the Zhilnikov Short (owner's request 2026-10-01): the live page from
+       obr github-page <slug> --repo Panniantong/Agent-Reach --name agent-reach
+     Numbers below are boxes from broll/assets/github/agent-reach.json (pixels of each PNG):
+     card 0 = narrow shot (header, files, README badges), card 1 = wide shot (Fork / Star, About).
+     Cards are rounded with a soft shadow on the main background; no frame no.10 in this mode.
+     S geometry: the card stays inside y 60..850; the lower half is plain main background.
+     The white GitHub badge on the top-left corner is added by ghcam.js itself (owner, 2026-10-05); it sticks out
+     46 px, so keep the card at least that far from the frame edge. -->
+<div id="root" data-composition-id="main" data-start="0" data-duration="6.5000" data-width="1080" data-height="1920">
+  <div id="base" class="clip bg-main" data-start="0" data-duration="6.5000" data-track-index="0" data-fullspan="true"></div>
+
+  <div id="s01" class="clip" data-start="0.0000" data-duration="6.5000" data-track-index="1">
+    <div id="gh1" class="ghcam" style="left:80px;top:96px;width:920px;height:744px">
+      <div class="ghcam-strip">
+        <div class="ghcam-card"><div class="ghcam-view">
+          <div class="ghcam-layer" data-size="1500,9000" data-dpr="3" data-crop="0,150,1500">
+            <img src="assets/github/agent-reach-narrow.png" alt="">
+            <img class="ghcam-mark" data-mark="name" data-box="120,255,675,60" src="assets/github/agent-reach-narrow-marked.png" alt="">
+            <div class="ghcam-outline" data-outline="mit" data-box="153,3476,374,84"></div>
+            <div class="ghcam-outline" data-outline="python" data-box="540,3476,458,84"></div>
+            <div class="ghcam-outline" data-outline="stars" data-box="1011,3476,336,84"></div>
+          </div>
+        </div></div>
+        <div class="ghcam-card"><div class="ghcam-view">
+          <div class="ghcam-layer" data-size="2400,3000" data-dpr="3" data-crop="1320,0,1080">
+            <img src="assets/github/agent-reach-wide.png" alt="">
+            <img class="ghcam-mark" data-mark="star" data-box="1980,246,372,84" src="assets/github/agent-reach-wide-marked.png" alt="">
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="obr-timing">window.T={"total":6.5,"source":"example","scenes":{"s01":{"start":0,"end":6.5,"duration":6.5}}};</script>
+<script>
+(function(){
+  const tl = gsap.timeline({paused:true});
+  const S = id => window.T.scenes[id];
+  const cam = GHCam(tl, '#gh1');
+  const t = S('s01').start;
+  cam.enter(t);                                  // after a mode switch the card is already moving
+  cam.mark(0, 'name', t + .55);                  // «он называется Agent-Reach»
+  cam.pan(0, [0, 2520, 1500], t + 1.4, .5);      // scroll down to the README
+  cam.hop(0, ['mit', 'python', 'stars'], t + 2.05, .32);  // «бесплатный опенсорсный»
+  cam.push(1, t + 3.15);                         // slide to the Fork / Star shot
+  cam.mark(1, 'star', t + 3.6);                  // «… 87 тысяч звёзд»
+  cam.pan(1, [1560, 120, 760], t + 4.2, .7, 'power1.inOut');  // slow push-in on the counter
+  CUTS.apply(tl);   // cuts between scenes — always last
+  window.__timelines['main'] = tl;
+})();
+</script>
+</body>
+</html>

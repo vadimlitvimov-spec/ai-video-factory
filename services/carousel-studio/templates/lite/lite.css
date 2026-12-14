@@ -1,0 +1,5 @@
+/* Лёгкий режим каруселей (10.10.2026): место вставки из библиотеки и слой краба */
+.ins{position:absolute}
+.ins-empty{position:absolute;inset:0;border:3px dashed rgba(243,233,166,.85);border-radius:26px;display:flex;align-items:center;
+  justify-content:center;text-align:center;font:600 26px/1.3 Inter,sans-serif;color:#f3e9a6;background:rgba(20,10,4,.18)}
+.crab-zone{position:absolute;inset:0;pointer-events:none;overflow:visible}

@@ -1,0 +1,77 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+env/
+
+# Node / Frontend / Remotion
+node_modules/
+dist/
+build/
+out/
+.vite/
+.next/
+coverage/
+*.tsbuildinfo
+
+# Secrets, credentials & local configs
+.env
+.env.*
+!.env.example
+*.token
+*.key
+*.pem
+*cookies*.txt
+*cookies*.json
+**/secrets/
+**/network-secrets/
+services/broll-engine/engine.json
+services/broll-engine/presenters.json
+services/broll-engine/kinetic-accounts.json
+services/broll-engine/agent-script-by-account.json
+services/broll-engine/config/engine.json
+services/broll-engine/config/presenters.json
+services/broll-engine/config/kinetic-accounts.json
+services/broll-engine/config/agent-script-by-account.json
+services/carousel-studio/engine.json
+services/carousel-studio/config/engine.json
+services/core/app/controlroom/web-next/
+.run/
+
+# Runtime state, databases & backups
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+*.tar.gz
+*.log
+*.prev-*
+*.before-*
+.agy-run.lock
+.agents/
+release-backups/
+artifacts/
+
+# Heavy media files
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.mp3
+*.wav
+*.m4a
+*.flac
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

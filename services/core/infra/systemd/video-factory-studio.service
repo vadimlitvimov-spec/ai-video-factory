@@ -1,0 +1,22 @@
+[Unit]
+Description=Video Factory operator studio (private loopback)
+After=network.target postgresql.service
+
+[Service]
+User=factory
+Group=factory
+WorkingDirectory=/opt/video-factory
+Environment=PYTHONPATH=/opt/video-factory/app
+ExecStart=/opt/video-factory/venv/bin/uvicorn controlroom.api:app --host 127.0.0.1 --port 8879 --no-access-log
+Restart=always
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/video-factory/projects/factory-jobs
+PrivateTmp=true
+MemoryMax=768M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

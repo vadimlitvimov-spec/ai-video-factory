@@ -1,0 +1,12 @@
+[Unit]
+Description=Account network schedule: Tick production and publication
+
+[Timer]
+OnCalendar=*-*-* *:*:00 Europe/Moscow
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=false
+Unit=net-tick.service
+
+[Install]
+WantedBy=timers.target

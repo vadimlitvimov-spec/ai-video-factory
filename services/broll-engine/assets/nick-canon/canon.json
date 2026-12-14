@@ -1,0 +1,587 @@
+{
+ "name": "nick-canon-v1",
+ "made": "2026-10-04",
+ "source": "Nick Automates Shorts, разобраны покадрово (кадр каждые 0,5 с) 4.10.2026",
+ "cut_detection": "ffmpeg select='gt(scene,0.12)', склейки ближе 0,2 с сливаются",
+ "mode_labels": "по кадрам каждые 0,5 с, приблизительно",
+ "norms": {
+  "avg_shot_s": {
+   "min": 1.61,
+   "median": 2.26,
+   "max": 2.63
+  },
+  "median_shot_s": {
+   "min": 1.63,
+   "median": 1.92,
+   "max": 2.6
+  },
+  "longest_shot_s": {
+   "min": 3.17,
+   "median": 5.3,
+   "max": 7.2
+  },
+  "share_A": {
+   "min": 0.11,
+   "median": 0.24,
+   "max": 0.31
+  },
+  "share_S": {
+   "min": 0.19,
+   "median": 0.3,
+   "max": 0.53
+  },
+  "share_V": {
+   "min": 0.24,
+   "median": 0.45,
+   "max": 0.63
+  },
+  "avg_mode_run_s": {
+   "min": 2.11,
+   "median": 2.77,
+   "max": 3.94
+  },
+  "longest_run_A_s": {
+   "min": 2.0,
+   "median": 2.5,
+   "max": 4.0
+  },
+  "longest_run_S_s": {
+   "min": 3.0,
+   "median": 4.0,
+   "max": 5.5
+  },
+  "longest_run_V_s": {
+   "min": 3.0,
+   "median": 5.5,
+   "max": 9.5
+  }
+ },
+ "videos": {
+  "yZdxHcgCsmI": {
+   "duration": 34.36,
+   "cuts": 17,
+   "avg_shot_s": 1.91,
+   "median_shot_s": 1.66,
+   "longest_shot_s": 5.53,
+   "mode_share": {
+    "S": 0.3,
+    "V": 0.45,
+    "A": 0.25
+   },
+   "mode_runs": 14,
+   "avg_mode_run_s": 2.46,
+   "longest_run_s": {
+    "S": 5.5,
+    "V": 5.0,
+    "A": 2.5
+   },
+   "title": "Open Montage is a Free Agentic Video Production Agent for creating Full Films, Trailers, UGC & more",
+   "upload_date": "20261002",
+   "label": "yZdxHcgCsmI",
+   "sha256": "0b22bb78adf51cb2852acb5267ae99c1380fd5f298604e29059b040576c5eeb3"
+  },
+  "RPgML1vBnq0": {
+   "duration": 55.72,
+   "cuts": 29,
+   "avg_shot_s": 1.86,
+   "median_shot_s": 1.73,
+   "longest_shot_s": 4.2,
+   "mode_share": {
+    "S": 0.38,
+    "V": 0.38,
+    "A": 0.23
+   },
+   "mode_runs": 26,
+   "avg_mode_run_s": 2.15,
+   "longest_run_s": {
+    "S": 4.0,
+    "V": 4.0,
+    "A": 2.5
+   },
+   "title": "Use these 5 free AI Plugins to instantly 10x your Claaude Code setup.",
+   "upload_date": "20260921",
+   "label": "RPgML1vBnq0",
+   "sha256": "d400fd677b3820221a1359d0e50840e96e22c9e041d0b9f575ee68e89e2f0baf"
+  },
+  "LaNMx5q261U": {
+   "duration": 35.52,
+   "cuts": 21,
+   "avg_shot_s": 1.61,
+   "median_shot_s": 1.88,
+   "longest_shot_s": 5.3,
+   "mode_share": {
+    "S": 0.25,
+    "V": 0.63,
+    "A": 0.11
+   },
+   "mode_runs": 9,
+   "avg_mode_run_s": 3.94,
+   "longest_run_s": {
+    "S": 5.0,
+    "V": 9.5,
+    "A": 2.0
+   },
+   "title": "Someone just leaked the Full System Prompt of Claude Fable 5.1 and now its out in the open on Github",
+   "upload_date": "20260911",
+   "label": "LaNMx5q261U",
+   "sha256": "f97bc047c67de63835a8b5b993f80b7d5a162b887144e66b7e4b689fc2bf6bc9"
+  },
+  "JlRiNyHS5ks": {
+   "duration": 26.32,
+   "cuts": 9,
+   "avg_shot_s": 2.63,
+   "median_shot_s": 2.2,
+   "longest_shot_s": 4.57,
+   "mode_share": {
+    "S": 0.25,
+    "V": 0.58,
+    "A": 0.17
+   },
+   "mode_runs": 7,
+   "avg_mode_run_s": 3.79,
+   "longest_run_s": {
+    "S": 4.5,
+    "V": 7.5,
+    "A": 4.0
+   },
+   "title": "Prompts Chat is the World's Biggest Free AI Prompt Library with over 50k+ Prompts for various tasks",
+   "upload_date": "20260905",
+   "label": "JlRiNyHS5ks",
+   "sha256": "e3fa49a1288d85f0e832e7cbbe18b1e211409e3030933f53dca830914c758c7e"
+  },
+  "6H9luwL3lFo": {
+   "duration": 30.12,
+   "cuts": 12,
+   "avg_shot_s": 2.51,
+   "median_shot_s": 2.4,
+   "longest_shot_s": 5.57,
+   "mode_share": {
+    "S": 0.36,
+    "V": 0.33,
+    "A": 0.31
+   },
+   "mode_runs": 11,
+   "avg_mode_run_s": 2.77,
+   "longest_run_s": {
+    "S": 4.5,
+    "V": 5.5,
+    "A": 3.5
+   },
+   "title": "This free AI tool lets you clone any website with just one single screenshot.",
+   "upload_date": "20260903",
+   "label": "6H9luwL3lFo",
+   "sha256": "68ab270deefbe82270618bd656689e08a4b64b4334b2de6b52742ffcf313e846"
+  },
+  "K1aufEf83Hk": {
+   "duration": 27.68,
+   "cuts": 11,
+   "avg_shot_s": 2.31,
+   "median_shot_s": 2.13,
+   "longest_shot_s": 4.27,
+   "mode_share": {
+    "S": 0.3,
+    "V": 0.39,
+    "A": 0.3
+   },
+   "mode_runs": 10,
+   "avg_mode_run_s": 2.8,
+   "longest_run_s": {
+    "S": 3.5,
+    "V": 4.5,
+    "A": 3.0
+   },
+   "title": "Laya is a Free and Opensource alternative to Jev AI but faster",
+   "upload_date": "20260930",
+   "label": "K1aufEf83Hk",
+   "sha256": "20a45a82803e9e812a9623f0579459ed02e5aa6e24fbf25863e26acc20bf4ebc"
+  },
+  "sUvLZHSXslQ": {
+   "duration": 29.2,
+   "cuts": 11,
+   "avg_shot_s": 2.43,
+   "median_shot_s": 2.6,
+   "longest_shot_s": 6.27,
+   "mode_share": {
+    "S": 0.29,
+    "V": 0.51,
+    "A": 0.2
+   },
+   "mode_runs": 11,
+   "avg_mode_run_s": 2.68,
+   "longest_run_s": {
+    "S": 4.0,
+    "V": 6.0,
+    "A": 2.0
+   },
+   "title": "Freebuff is a 100% Free AI Coding Agent with No Subscription or API Key Required",
+   "upload_date": "20261001",
+   "label": "sUvLZHSXslQ",
+   "sha256": "653e1d4bbf35a843982361ee39dffd2d38d183f7ac7f38b65fdaa84dd5afbeba"
+  },
+  "wx-AOllxnww": {
+   "duration": 33.96,
+   "cuts": 14,
+   "avg_shot_s": 2.26,
+   "median_shot_s": 1.63,
+   "longest_shot_s": 7.2,
+   "mode_share": {
+    "S": 0.19,
+    "V": 0.57,
+    "A": 0.24
+   },
+   "mode_runs": 11,
+   "avg_mode_run_s": 3.09,
+   "longest_run_s": {
+    "S": 3.5,
+    "V": 7.0,
+    "A": 3.0
+   },
+   "title": "Use these 12 AI Skills to automate your Linkedin with Claude Code",
+   "upload_date": "20261003",
+   "label": "wx-AOllxnww",
+   "sha256": "27731a70103a233c3c8f7b1b00227a0a3371be902a6aecbb8ee025af4befc8de"
+  },
+  "08lDzkR6UrA": {
+   "duration": 19.05,
+   "cuts": 9,
+   "avg_shot_s": 1.91,
+   "median_shot_s": 1.92,
+   "longest_shot_s": 3.17,
+   "mode_share": {
+    "S": 0.53,
+    "V": 0.24,
+    "A": 0.24
+   },
+   "mode_runs": 9,
+   "avg_mode_run_s": 2.11,
+   "longest_run_s": {
+    "S": 3.0,
+    "V": 3.0,
+    "A": 2.0
+   },
+   "title": "You don't need a subscription to use the top AI video models anymore, instead use Higgsfield API",
+   "upload_date": "20260918",
+   "label": "08lDzkR6UrA",
+   "sha256": "b8b09e196e5a1823829e9c9b232cc44662226988db6d7a30f0f5e37d9d1fffea"
+  }
+ },
+ "ours_before_canon": {
+  "K1aufEf83Hk-20260930-1709": {
+   "duration": 31.03,
+   "cuts": 9,
+   "avg_shot_s": 3.1,
+   "median_shot_s": 3.17,
+   "longest_shot_s": 7.07,
+   "mode_share": {
+    "S": 0.67,
+    "V": 0.25,
+    "A": 0.08
+   },
+   "mode_runs": 12,
+   "avg_mode_run_s": 2.59,
+   "longest_run_s": {
+    "S": 5.7,
+    "V": 3.6,
+    "A": 1.6
+   },
+   "label": "наш Laya"
+  },
+  "sUvLZHSXslQ-20261002-085827": {
+   "duration": 35.53,
+   "cuts": 13,
+   "avg_shot_s": 2.54,
+   "median_shot_s": 2.23,
+   "longest_shot_s": 5.53,
+   "mode_share": {
+    "S": 0.71,
+    "V": 0.15,
+    "A": 0.14
+   },
+   "mode_runs": 14,
+   "avg_mode_run_s": 2.54,
+   "longest_run_s": {
+    "S": 6.033333333333333,
+    "V": 2.066666666666667,
+    "A": 2.2333333333333334
+   },
+   "label": "наш Freebuff"
+  },
+  "wx-AOllxnww-20261004-005351": {
+   "duration": 42.17,
+   "cuts": 8,
+   "avg_shot_s": 4.69,
+   "median_shot_s": 4.43,
+   "longest_shot_s": 8.73,
+   "mode_share": {
+    "S": 0.73,
+    "V": 0.1,
+    "A": 0.18
+   },
+   "mode_runs": 10,
+   "avg_mode_run_s": 4.22,
+   "longest_run_s": {
+    "S": 7.966666666666667,
+    "V": 2.5,
+    "A": 4.5
+   },
+   "label": "наш LinkedIn"
+  }
+ },
+ "boards": {
+  "board-1-hook-chapters.jpg": "2db9c4a8c61dc46b50f804b6196640f6ad965a321141a769cd2526bf073fa4c5",
+  "board-2-product-numbers.jpg": "5c692720e118ae0a3d9a443dc06989bfda190b9333540bef9186aaf923174497",
+  "board-3-real-compare.jpg": "37b4ac00f21f3b67e74b462c53ca257197e517afb40819bf76d3f9acac41b088",
+  "board-4-metaphor-montage.jpg": "45f06621f61833692a117def48fe73b99366fb08f16f3f259cd0354e80498d72",
+  "board-5-rhythm.jpg": "1a02b8513a237a51eba312ada61eb130a46aa357693095c7be1d87e92f47435e"
+ },
+ "tiles": {
+  "board-1-hook-chapters": [
+   {
+    "video": "yZdxHcgCsmI",
+    "at": 3.0,
+    "what": "Зацепка-метафора: студия собирается по словам"
+   },
+   {
+    "video": "RPgML1vBnq0",
+    "at": 0.5,
+    "what": "Зацепка: пиксельный логотип собирается (S)"
+   },
+   {
+    "video": "K1aufEf83Hk",
+    "at": 1.5,
+    "what": "Зацепка: логотип конкурента превращается в продукт"
+   },
+   {
+    "video": "wx-AOllxnww",
+    "at": 1.0,
+    "what": "Зацепка: окно продукта, текст печатается (S)"
+   },
+   {
+    "video": "LaNMx5q261U",
+    "at": 1.0,
+    "what": "Зацепка: маскот-актёр вешает вывеску (S)"
+   },
+   {
+    "video": "JlRiNyHS5ks",
+    "at": 1.5,
+    "what": "Зацепка: фото автора в светящейся рамке + рукописная подпись"
+   },
+   {
+    "video": "6H9luwL3lFo",
+    "at": 4.5,
+    "what": "«Это называется…»: курсив с градиентом + плитка-иконка (V)"
+   },
+   {
+    "video": "RPgML1vBnq0",
+    "at": 5.0,
+    "what": "Глава списка «Первый…»: плитка с логотипом + имя (V)"
+   },
+   {
+    "video": "JlRiNyHS5ks",
+    "at": 5.5,
+    "what": "Имя печатается под плиткой по буквам"
+   },
+   {
+    "video": "yZdxHcgCsmI",
+    "at": 6.0,
+    "what": "Заставка с маскотом продукта на мягкой виньетке"
+   },
+   {
+    "video": "RPgML1vBnq0",
+    "at": 41.5,
+    "what": "Глава: крупное имя + цветные таблетки по одной"
+   },
+   {
+    "video": "RPgML1vBnq0",
+    "at": 31.5,
+    "what": "Логотип бренда собирается: знак → надпись"
+   }
+  ],
+  "board-2-product-numbers": [
+   {
+    "video": "LaNMx5q261U",
+    "at": 7.0,
+    "what": "Крупный счётчик бежит до цифры речи"
+   },
+   {
+    "video": "JlRiNyHS5ks",
+    "at": 8.0,
+    "what": "Счётчик 10 000+, таблетка категории меняется на каждом слове"
+   },
+   {
+    "video": "sUvLZHSXslQ",
+    "at": 26.5,
+    "what": "Счётчик токенов растёт по дням в окне автоматизации"
+   },
+   {
+    "video": "yZdxHcgCsmI",
+    "at": 19.5,
+    "what": "Один процесс: статус меняется на каждом слове…"
+   },
+   {
+    "video": "yZdxHcgCsmI",
+    "at": 21.5,
+    "what": "…тот же интерфейс: музыка, дорожки заполняются"
+   },
+   {
+    "video": "RPgML1vBnq0",
+    "at": 15.5,
+    "what": "Терминал: команда → агент → прогресс со счётчиком"
+   },
+   {
+    "video": "wx-AOllxnww",
+    "at": 9.5,
+    "what": "Ветка комментариев: ответы появляются по одному"
+   },
+   {
+    "video": "wx-AOllxnww",
+    "at": 22.0,
+    "what": "Календарь: на каждом дне появляется время"
+   },
+   {
+    "video": "wx-AOllxnww",
+    "at": 28.0,
+    "what": "Проверка: шаблонные строки — красная метка, исчезают"
+   },
+   {
+    "video": "LaNMx5q261U",
+    "at": 15.5,
+    "what": "План задач: пункты отмечаются галочками"
+   },
+   {
+    "video": "RPgML1vBnq0",
+    "at": 24.0,
+    "what": "Файлы по пунктирным линиям сливаются в документ"
+   },
+   {
+    "video": "JlRiNyHS5ks",
+    "at": 17.5,
+    "what": "Маскот на окне терминала, линия MCP к иконке продукта"
+   }
+  ],
+  "board-3-real-compare": [
+   {
+    "video": "RPgML1vBnq0",
+    "at": 43.0,
+    "what": "README во весь кадр на своей размытой копии + рамка-выделение"
+   },
+   {
+    "video": "JlRiNyHS5ks",
+    "at": 12.0,
+    "what": "Сайт в карточке, рамка цвета бренда"
+   },
+   {
+    "video": "LaNMx5q261U",
+    "at": 3.0,
+    "what": "Список файлов: нужная строка выделена"
+   },
+   {
+    "video": "LaNMx5q261U",
+    "at": 11.0,
+    "what": "Оглавление: курсор ведёт по пунктам"
+   },
+   {
+    "video": "LaNMx5q261U",
+    "at": 21.5,
+    "what": "Цветные плашки на пунктах + рукописные подписи"
+   },
+   {
+    "video": "yZdxHcgCsmI",
+    "at": 17.5,
+    "what": "Выделение протягивается по строке текста"
+   },
+   {
+    "video": "6H9luwL3lFo",
+    "at": 14.0,
+    "what": "Сравнение «копия / оригинал» с рукописными метками"
+   },
+   {
+    "video": "K1aufEf83Hk",
+    "at": 12.0,
+    "what": "Гонка бок о бок: конкурент проигрывает"
+   },
+   {
+    "video": "K1aufEf83Hk",
+    "at": 25.0,
+    "what": "Точность — вафельные диаграммы рядом"
+   },
+   {
+    "video": "sUvLZHSXslQ",
+    "at": 10.0,
+    "what": "Карточка подписки зачёркнута красной чертой"
+   },
+   {
+    "video": "sUvLZHSXslQ",
+    "at": 20.0,
+    "what": "Полосы бесплатных часов по моделям растут"
+   },
+   {
+    "video": "08lDzkR6UrA",
+    "at": 1.5,
+    "what": "Замок: «нужна подписка» → «подписка не нужна»"
+   }
+  ],
+  "board-4-metaphor-montage": [
+   {
+    "video": "yZdxHcgCsmI",
+    "at": 14.5,
+    "what": "Команда маскотов-ролей собирается по словам"
+   },
+   {
+    "video": "RPgML1vBnq0",
+    "at": 2.5,
+    "what": "Стрелки 1–5 к маскоту: «пять плагинов»"
+   },
+   {
+    "video": "RPgML1vBnq0",
+    "at": 26.0,
+    "what": "Маскот читает документ («READING…»)"
+   },
+   {
+    "video": "RPgML1vBnq0",
+    "at": 47.0,
+    "what": "Фото названного человека с мягким краем"
+   },
+   {
+    "video": "RPgML1vBnq0",
+    "at": 37.0,
+    "what": "Окно приложения: курсор включает переключатели"
+   },
+   {
+    "video": "LaNMx5q261U",
+    "at": 28.0,
+    "what": "Окно продукта на ярком фоне, статус меняется"
+   },
+   {
+    "video": "yZdxHcgCsmI",
+    "at": 29.0,
+    "what": "Примеры результата листаются (V)"
+   },
+   {
+    "video": "RPgML1vBnq0",
+    "at": 23.0,
+    "what": "S → V на той же графике: было (S)…"
+   },
+   {
+    "video": "RPgML1vBnq0",
+    "at": 23.5,
+    "what": "…ведущий ушёл, схема осталась и крупнее (V)"
+   },
+   {
+    "video": "yZdxHcgCsmI",
+    "at": 5.0,
+    "what": "A-вставка 1–2 с на выводе"
+   },
+   {
+    "video": "RPgML1vBnq0",
+    "at": 17.0,
+    "what": "A крупно — короткая вставка между графикой"
+   },
+   {
+    "video": "6H9luwL3lFo",
+    "at": 9.5,
+    "what": "S: настоящая запись продукта сверху"
+   }
+  ]
+ }
+}

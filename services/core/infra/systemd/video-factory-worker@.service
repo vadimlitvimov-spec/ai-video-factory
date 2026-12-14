@@ -1,0 +1,28 @@
+[Unit]
+Description=Video Factory donor worker %i
+After=network.target postgresql.service
+
+[Service]
+User=factory
+Group=factory
+WorkingDirectory=/opt/video-factory
+Environment=PYTHONPATH=/opt/video-factory/app
+Environment=PATH=/usr/local/bin:/usr/bin:/bin:/opt/video-factory/venv/bin
+Environment=HF_HUB_OFFLINE=1
+ExecStart=/opt/video-factory/venv/bin/python -m factory.worker --name server-%i
+Restart=always
+RestartSec=5
+KillMode=control-group
+TimeoutStopSec=20
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+ReadWritePaths=/srv/video-factory/projects/factory-jobs /var/lib/video-factory/codex-primary /var/lib/video-factory/codex-secondary /home/factory/.cache
+MemoryMax=10G
+# HyperFrames extracts several video elements concurrently; FFmpeg uses threads
+# counted against this cgroup limit. Memory remains bounded separately.
+TasksMax=2048
+
+[Install]
+WantedBy=multi-user.target

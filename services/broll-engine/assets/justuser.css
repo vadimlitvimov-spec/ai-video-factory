@@ -1,0 +1,40 @@
+/* Проба 22.10 «стиль Just User»: фон, заголовок-субтитры сверху (слой программы #ju-head) и детали оформления.
+   Только копия B9owV3icrWo-20261022-justuser. */
+#base.bg-main,#base{background:
+  radial-gradient(ellipse 620px 520px at 96% 12%,rgba(255,210,190,.42),transparent 72%),
+  radial-gradient(ellipse 640px 600px at 100% 80%,rgba(220,212,252,.40),transparent 72%),
+  radial-gradient(ellipse 560px 520px at 0% 55%,rgba(255,226,212,.32),transparent 72%),
+  #F3F3F3 !important}
+html,body{background:#F3F3F3}
+
+/* заголовок-субтитры: фраза собирается слово за словом, акцентные слова — красно-оранжевым */
+#ju-head{z-index:60;pointer-events:none}
+.ju-h{position:absolute;left:60px;top:150px;width:960px;display:flex;flex-wrap:wrap;justify-content:center;
+  gap:0 16px;font-family:Inter,sans-serif;font-weight:800;font-size:68px;line-height:1.1;letter-spacing:-2px;
+  color:var(--ju-ink,#151515);text-shadow:var(--ju-shadow,none);text-align:center;opacity:0}
+.ju-h .w{display:inline-block;opacity:0}
+.ju-h .w.hot{color:#E2553F}
+/* заголовок боли на первом кадре (владелец 6.11.2026): целиком и сразу, до ≈3-й секунды; размер ставит программа (lite.py hook_title) */
+.ju-h.ju-hook{top:112px;flex-direction:column;align-items:center;gap:0;line-height:1.06;letter-spacing:-3px}
+.ju-hook .ju-l{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .24em}
+.ju-hook .w{opacity:1}
+
+/* набор оформления для сборщиков (классы ju-*) */
+.ju-card{position:absolute;background:#fff;border-radius:24px;padding:28px 32px;
+  box-shadow:18px 22px 36px rgba(0,0,0,.13),4px 5px 10px rgba(0,0,0,.06)}
+.ju-term{position:absolute;background:#17171A;color:#E8E6E1;border-radius:22px;padding:24px 28px;
+  font-family:JB,monospace;font-size:28px;line-height:1.45;
+  box-shadow:18px 22px 36px rgba(0,0,0,.18),4px 5px 10px rgba(0,0,0,.08)}
+.ju-term .bar{display:flex;gap:10px;margin-bottom:16px}.ju-term .bar i{width:13px;height:13px;border-radius:50%;background:#55534F}
+.ju-num{font-family:Inter;font-weight:800;font-size:200px;letter-spacing:-8px;line-height:1;color:#E2553F}
+.ju-num small{font-size:.38em;letter-spacing:-1px;color:#D7D2CC;font-weight:700}
+.ju-title{font-family:Inter;font-weight:800;font-size:66px;letter-spacing:-2px;color:#151515}
+.ju-sub{font-family:Inter;font-weight:500;font-size:26px;color:#9A958F;letter-spacing:.2px}
+.ju-pill{display:inline-flex;align-items:center;gap:10px;border-radius:40px;padding:10px 22px;font-family:Inter;
+  font-weight:700;font-size:26px;color:#fff;background:#E2553F;box-shadow:0 8px 18px rgba(226,85,63,.25)}
+.ju-row{display:flex;align-items:center;gap:16px;background:#fff;border-radius:16px;padding:18px 22px;font-size:28px;
+  font-weight:600;box-shadow:12px 14px 26px rgba(0,0,0,.10),2px 3px 6px rgba(0,0,0,.05)}
+.ju-chip{width:150px;height:150px;border-radius:30px;background:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:14px 18px 30px rgba(0,0,0,.13),3px 4px 8px rgba(0,0,0,.06)}
+.ju-chip.on{outline:5px solid #E2553F;outline-offset:-5px}
+.ju-dim{filter:grayscale(1);opacity:.35}

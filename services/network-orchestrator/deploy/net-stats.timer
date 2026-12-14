@@ -1,0 +1,12 @@
+[Unit]
+Description=Account network schedule: Collect publication metrics
+
+[Timer]
+OnCalendar=*-*-* *:00:00 Europe/Moscow
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=false
+Unit=net-stats.service
+
+[Install]
+WantedBy=timers.target

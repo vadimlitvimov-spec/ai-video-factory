@@ -1,0 +1,37 @@
+/* Account network in the existing studio palette (owner 2026-10-11). */
+.network-page{line-height:1.55;min-width:0}
+.network-page .panel{padding:22px;margin-bottom:18px;min-width:0}
+.network-page h2{margin-bottom:14px}.network-page h3{font-size:18px;overflow-wrap:anywhere}
+.net-note{font-size:13px;color:var(--muted);margin:8px 0;overflow-wrap:anywhere}
+.net-row,.net-section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.net-section-heading{margin:22px 0 12px}.net-section-heading h2{margin:0}
+.net-accounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.net-platforms,.net-publications{list-style:none;padding:0;margin:12px 0;font-size:13px}
+.net-platforms li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.net-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.net-feed{list-style:none;padding:0;margin:0}
+.net-release{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.net-release time{font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.net-release-body{min-width:0;overflow-wrap:anywhere}.net-release strong{font-size:15px}
+.net-state{font-size:12px}.net-reason{font-size:13px;white-space:pre-wrap;margin:8px 0}
+.net-donor,.net-publications a{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.net-resources{display:grid;grid-template-columns:minmax(220px,1fr) minmax(240px,1fr);gap:26px}
+.net-week{display:grid;gap:8px;align-content:start}.net-week>span,.net-week small{font-size:13px;color:var(--muted)}
+.net-week strong{font-size:28px;font-weight:500}.net-week progress{width:100%;height:8px;margin:0;accent-color:currentColor}
+.net-week progress::-webkit-progress-value{background:currentColor}.net-week progress::-moz-progress-bar{background:currentColor}
+.net-providers{margin:0;display:grid;gap:12px;align-content:start;font-size:13px}
+.net-providers>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.net-providers dt{color:var(--muted)}.net-providers dd{margin:0;text-align:right}
+.net-events ol{list-style:none;padding:0;margin:0}.net-event{border-top:1px solid var(--line);border-left:3px solid currentColor;padding:12px 14px;margin:10px 0;overflow-wrap:anywhere}
+.net-event-level{font-size:12px;margin-right:12px}.net-event time{font-size:12px;color:var(--muted)}
+.net-event p{color:var(--ink);font-size:13px;margin:6px 0 0;white-space:pre-wrap}
+.net-tone-info{color:var(--muted)}.net-tone-error{color:#f29b97}
+/* The start/stop switch (owner 2026-10-14). */
+.net-system{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-left:4px solid currentColor}
+.net-system-on{color:var(--green)}.net-system-off{color:#f29b97}
+.net-system-state{display:flex;align-items:flex-start;gap:14px;min-width:0;flex:1 1 320px}
+.net-system h2{margin:0;color:currentColor;font-size:20px}.net-system .net-note{margin:4px 0 0}
+.net-system-dot{flex:none;width:14px;height:14px;margin-top:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 22%,transparent)}
+.net-system .button{min-width:150px}
+@media(max-width:1000px){.net-days{grid-template-columns:1fr}.net-resources{grid-template-columns:1fr}}
+@media(max-width:600px){.network-page .panel{padding:16px}.net-accounts{grid-template-columns:1fr}.net-providers>div{flex-wrap:wrap}.net-release{gap:10px;grid-template-columns:46px minmax(0,1fr)}}

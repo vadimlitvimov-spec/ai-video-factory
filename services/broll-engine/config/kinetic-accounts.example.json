@@ -1,0 +1,10 @@
+{
+  "_comment": "Accounts using kinetic cutout motion graphics template (Remotion).",
+  "accounts": [
+    "creator-beta",
+    "creator-gamma"
+  ],
+  "white_dot_accounts": [
+    "creator-alpha"
+  ]
+}

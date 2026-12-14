@@ -1,0 +1,18 @@
+export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7',queue:'M4 5h16v4H4zM4 15h16v4H4z',library:'M4 4h6v16H4zM14 4h6v16h-6z',costs:'M4 7h16v13H4zM4 7V4h13v3M15 12h5v4h-5z',settings:'M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6',plus:'M12 5v14M5 12h14',search:'m16 16 5 5M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14',arrow:'M5 12h14m-5-5 5 5-5 5',back:'M19 12H5m5-5-5 5 5 5',play:'m8 5 11 7-11 7Z',check:'m5 12 4 4L19 6',pause:'M8 5v14M16 5v14',retry:'M4 10a8 8 0 1 1 1 8M4 4v6h6',close:'m6 6 12 12M6 18 18 6',download:'M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4',external:'M14 3h7v7m0-7L10 14M10 3H3v18h18v-7',clock:'M12 7v5l3 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20',alert:'M12 8v5m0 3v1M12 3 2 21h20Z',film:'M4 3h16v18H4zM4 8h16M4 16h16M8 3v5M16 3v5M8 16v5M16 16v5',chevron:'m9 5 7 7-7 7',copy:'M9 9h12v12H9zM15 9V3H3v12h6'};
+export const icon=(name,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]||paths.film}"/></svg>`;
+export const states={queued:'В очереди',running:'В работе',waiting_external:'Ждём генерацию',waiting_account:'Ждём Codex',paused:'На паузе',failed:'Нужна правка',completed:'Готово',ready_for_production:'Готов план',cancelled:'Отменён',pending:'Ожидает',succeeded:'Готово'};
+export const badge=state=>`<span class="badge ${esc(state)}"><span class="dot"></span>${esc(states[state]||state)}</span>`;
+export const date=(v,short=false)=>new Date(v).toLocaleString('ru-RU',short?{day:'numeric',month:'short'}:{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+export const bytes=v=>v>1024**3?`${(v/1024**3).toFixed(1)} ГБ`:`${(v/1024**2).toFixed(1)} МБ`;
+export const num=v=>Number(v||0).toLocaleString('ru-RU');
+export const money=(v,c)=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:c,maximumFractionDigits:4}).format(v);
+export const active=s=>['queued','running','waiting_external','waiting_account'].includes(s);
+export function toast(message,error=false){const el=document.createElement('div');el.className='toast'+(error?' error':'');el.textContent=message;document.querySelector('#toasts').append(el);setTimeout(()=>el.remove(),6000);}
+export function header(eyebrow,title,sub,action=''){return `<div class="page-heading"><div><div class="eyebrow">${esc(eyebrow)}</div><h1>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div>${action}</div>`;}
+export const empty=(title,text,action='')=>`<div class="empty">${icon('film',36)}<h2>${esc(title)}</h2><p>${esc(text)}</p>${action}</div>`;
+export const progress=(p)=>`<div class="progress-line"><span>${p.done} <span class="muted">/ ${p.total} шагов</span></span><span>${Math.round(p.done/Math.max(p.total,1)*100)}%</span></div><progress max="${p.total||1}" value="${p.done}" aria-label="Завершённые шаги"></progress>`;
+let previousFocus;
+document.querySelector('#modal').addEventListener('invalid',e=>{let parent=e.target.parentElement;while(parent){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement;}},true);
+export function modal(html){previousFocus=document.activeElement;const el=document.querySelector('#modal');el.innerHTML=html;el.showModal();el.querySelector('[data-close]')?.addEventListener('click',()=>el.close());el.addEventListener('close',()=>previousFocus?.focus(),{once:true});return el;}
+export const closeButton=`<button type="button" class="icon-button" data-close aria-label="Закрыть">${icon('close')}</button>`;

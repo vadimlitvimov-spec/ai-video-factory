@@ -1,0 +1,22 @@
+[Unit]
+Description=Video Factory feedback transcription and scratch maintenance
+After=postgresql.service
+
+[Service]
+User=factory
+Group=factory
+WorkingDirectory=/opt/video-factory
+Environment=PYTHONPATH=/opt/video-factory/app
+ExecStart=/opt/video-factory/venv/bin/python -m controlroom.maintenance
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/video-factory/projects/factory-jobs /home/factory/.cache
+PrivateTmp=true
+MemoryMax=2G
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Account network schedule: Pick donors and plan today
+
+[Timer]
+OnCalendar=*-*-* 05..20:00:00 Europe/Moscow
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=true
+Unit=net-plan.service
+
+[Install]
+WantedBy=timers.target

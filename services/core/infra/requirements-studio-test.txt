@@ -1,0 +1,2 @@
+# Isolated /opt/video-factory/testdeps; do not replace production runtime packages.
+httpx==0.28.1

@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "image": "pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime@sha256:417bd75df6365104c283ea4c1651fb3530d9eb5a4c2fafa51943cff2a94e6385",
+  "comfyui": {
+    "repository": "https://github.com/Comfy-Org/ComfyUI.git",
+    "commit": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+    "tag": "v0.42.1"
+  },
+  "models": [
+    {
+      "name": "Qwen-Image-Edit 2511 fp8mixed",
+      "repository": "Comfy-Org/Qwen-Image-Edit_ComfyUI",
+      "revision": "f68ace85e60b4a02a323e394253731947657b7d2",
+      "file": "split_files/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors",
+      "destination": "diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors",
+      "bytes": 20533762817,
+      "sha256": "c9fdc158e46d3b61ef75f21ae866ca2fe808bf4a53643120d1c1e87c19280a4e",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "Qwen2.5-VL 7B text encoder",
+      "repository": "Comfy-Org/Qwen-Image_ComfyUI",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "file": "split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "destination": "text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "bytes": 9384670680,
+      "sha256": "cb5636d852a0ea6a9075ab1bef496c0db7aef13c02350571e388aea959c5c0b4",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "Qwen-Image VAE",
+      "repository": "Comfy-Org/Qwen-Image_ComfyUI",
+      "revision": "1f12b17be14c89b026c51a91d67c32f84bb047bc",
+      "file": "split_files/vae/qwen_image_vae.safetensors",
+      "destination": "vae/qwen_image_vae.safetensors",
+      "bytes": 253806246,
+      "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "Qwen-Image-Edit 2511 Lightning 8 steps",
+      "repository": "lightx2v/Qwen-Image-Edit-2511-Lightning",
+      "revision": "107d238d68b8387e32843d0b4a2e24ceb0d3ad86",
+      "file": "Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
+      "destination": "loras/Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
+      "bytes": 849608296,
+      "sha256": "a9e81a58a78f260f67b337a6f615e8fa4cd3bc79847c77b7d61a581b789b1ba8",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "Qwen-Image-Edit NSFW LoRA (MCNL)",
+      "repository": "ScottzillaSystems/qwen-image-edit-plus-nsfw-lora",
+      "revision": "66e89e998dd4ea1a359c4bf0dd5e17d2f0b06ef0",
+      "file": "qwen-image-edit-plus-nsfw-lora.safetensors",
+      "destination": "loras/qwen-image-edit-plus-nsfw-lora.safetensors",
+      "bytes": 590058864,
+      "sha256": "16c4841028615bb82c38e79756c0abad42494d85bca0daebc2939384a74d86bb",
+      "license": "OpenRAIL++"
+    },
+    {
+      "name": "Chroma1-HD",
+      "repository": "Comfy-Org/Chroma1-HD_repackaged",
+      "revision": "409cfff960d66598d4d0ff46cb932f53492cc6d9",
+      "file": "split_files/diffusion_models/Chroma1-HD.safetensors",
+      "destination": "diffusion_models/Chroma1-HD.safetensors",
+      "bytes": 17800038288,
+      "sha256": "d446d9695d08276f61e53653e025289dd96f7a489c27982a1fa54ecabc06642a",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "T5-XXL fp8 text encoder",
+      "repository": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "file": "t5xxl_fp8_e4m3fn_scaled.safetensors",
+      "destination": "text_encoders/t5xxl_fp8_e4m3fn_scaled.safetensors",
+      "bytes": 5157348688,
+      "sha256": "a498f0485dc9536735258018417c3fd7758dc3bccc0a645feaa472b34955557a",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "FLUX VAE",
+      "repository": "Comfy-Org/Lumina_Image_2.0_Repackaged",
+      "revision": "main",
+      "file": "split_files/vae/ae.safetensors",
+      "destination": "vae/ae.safetensors",
+      "bytes": 335304388,
+      "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "HunyuanImage 3.0 Instruct-Distil W4A8",
+      "repository": "PedroMarinhoDev/HunyuanImage-3.0-Instruct-Distil-ComfyUI",
+      "revision": "b57626bc1840b64b47cb8d885a61298b352acf79",
+      "file": "hunyuan_image_3_instruct_distil_w4a8.safetensors",
+      "destination": "diffusion_models/hunyuan_image_3_instruct_distil_w4a8.safetensors",
+      "bytes": 46910931103,
+      "sha256": "a131847e895e1dc604584108213e8f44ae699cf74256e4649cf22b6d8819bd27",
+      "license": "Tencent Hunyuan Community License"
+    },
+    {
+      "name": "HunyuanImage 3.0 VAE",
+      "repository": "PedroMarinhoDev/HunyuanImage-3.0-Instruct-Distil-ComfyUI",
+      "revision": "b57626bc1840b64b47cb8d885a61298b352acf79",
+      "file": "vae/hunyuan_image_3_vae_fp16.safetensors",
+      "destination": "vae/hunyuan_image_3_vae_fp16.safetensors",
+      "bytes": 2521382348,
+      "sha256": "595a5299932c82dcddcacab16c4229655494298d46c4cae81a295eba6f86d037",
+      "license": "Tencent Hunyuan Community License"
+    },
+    {
+      "name": "HunyuanImage 3.0 SigLIP2",
+      "repository": "PedroMarinhoDev/HunyuanImage-3.0-Instruct-Distil-ComfyUI",
+      "revision": "b57626bc1840b64b47cb8d885a61298b352acf79",
+      "file": "clip_vision/hunyuan_image_3_instruct_distil_siglip2_so400m_naflex.safetensors",
+      "destination": "clip_vision/hunyuan_image_3_instruct_distil_siglip2_so400m_naflex.safetensors",
+      "bytes": 898839512,
+      "sha256": "b305ed8720a87fa03290b3564707f0e4570bf3f734ac7ae02906e606bed4e018",
+      "license": "Tencent Hunyuan Community License"
+    },
+    {
+      "name": "Krea 2 Turbo fp8",
+      "repository": "Comfy-Org/Krea-2",
+      "revision": "1171f4dc7e325bf3734586942e737872506c73e1",
+      "file": "diffusion_models/krea2_turbo_fp8_scaled.safetensors",
+      "destination": "diffusion_models/krea2_turbo_fp8_scaled.safetensors",
+      "bytes": 13141730784,
+      "sha256": "eb4dd8c612cfd10f64f25b057e6e6bbcb5737c94a7372177e456dbf7579502f1",
+      "license": "Krea 2 Community License"
+    },
+    {
+      "name": "Qwen3-VL 4B text encoder",
+      "repository": "Comfy-Org/Krea-2",
+      "revision": "1171f4dc7e325bf3734586942e737872506c73e1",
+      "file": "text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+      "destination": "text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+      "bytes": 5242467968,
+      "sha256": "54bd5144df0bbc25dd6ccadfcb826b521445a1b06ae5a42570bdd2974ca87094",
+      "license": "Krea 2 Community License"
+    },
+    {
+      "name": "Krea 2 Realism LoRA",
+      "repository": "gokaygokay/Krea-2-Realism-LoRA",
+      "revision": "32f0436ac10e985134364e7555898c9f121a46ce",
+      "file": "krea2_realism_lora.safetensors",
+      "destination": "loras/krea2_realism_lora.safetensors",
+      "bytes": 469288512,
+      "sha256": "6c38a7934c54a56e0f67753660a4500a094d6dce28a0ee4a0d1dc9f4975d32d2",
+      "license": "Krea 2 Community License"
+    },
+    {
+      "name": "Krea 2 Turbo 18+ LoRA (Omnico diff)",
+      "repository": "Omnico/Krea2_turbo_diff_loras",
+      "revision": "64b363329ca23707b7497f3d87460c5a2d36a96c",
+      "file": "Krea2Turbo_18%2BforCharacterLoRAs_v2_r128.safetensors",
+      "destination": "loras/krea2_turbo_18plus_v2_r128.safetensors",
+      "bytes": 916300920,
+      "sha256": "c4ce006a2a848a240a1ec253c265202dd8569b6fdb4c56ae78d872c34078f5c3",
+      "license": "Krea 2 Community License"
+    },
+    {
+      "name": "BFS Head Swap V5 (Qwen-Image-Edit 2511, merged r16)",
+      "repository": "Alissonerdx/BFS-Best-Face-Swap",
+      "revision": "0ca3913ade4b4ada458d60c232354e8586c4c181",
+      "file": "bfs_head_v5_2511_merged_version_rank_16_fp16.safetensors",
+      "destination": "loras/bfs_head_v5_2511_merged_version_rank_16_fp16.safetensors",
+      "bytes": 307464216,
+      "sha256": "1315a08947e5d6d7c53ea4fc59f272e0d54efd7f2da35999b7d873a7cf4fa89b",
+      "license": "MIT"
+    }
+  ],
+  "python_packages": [
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+    "torchaudio==2.8.0",
+    "torchsde==0.2.6",
+    "numpy==2.2.6",
+    "einops==0.8.1",
+    "transformers==4.57.1",
+    "tokenizers==0.22.1",
+    "sentencepiece==0.2.1",
+    "safetensors==0.6.2",
+    "aiohttp==3.12.15",
+    "yarl==1.20.1",
+    "PyYAML==6.0.2",
+    "Pillow==11.3.0",
+    "scipy==1.16.2",
+    "tqdm==4.67.1",
+    "psutil==7.1.0",
+    "alembic==1.16.5",
+    "SQLAlchemy==2.0.43",
+    "av==18.1.0",
+    "kornia==0.8.1",
+    "spandrel==0.4.1",
+    "soundfile==0.13.1",
+    "pydantic==2.11.9",
+    "pydantic-settings==2.10.1",
+    "fastapi==0.141.1",
+    "uvicorn==0.53.0",
+    "httpx==0.28.1",
+    "python-multipart==0.0.20"
+  ],
+  "notes": "19.10.2026: Qwen-Image-Edit 2511 (+Lightning, +NSFW LoRA), Chroma1-HD, HunyuanImage 3.0 Instruct-Distil W4A8, Krea 2 Turbo (+Realism, +18+ LoRA); checked on RTX 5090 / 92 GB RAM. No public ComfyUI port. Output 2x is Lanczos enlargement. Transitive lock not captured yet: capture it from /runtime after the next start.",
+  "hunyuan3": {
+    "repository": "https://github.com/PedroMarinhoDev/ComfyUI-HunyuanImage3.git",
+    "commit": "472f326fab21ecb52dec58c5660f7707a366aa78",
+    "license": "Tencent Hunyuan Community License"
+  }
+}

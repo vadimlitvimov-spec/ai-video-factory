@@ -1,0 +1,20 @@
+[Unit]
+Description=Video Factory donor control plane API
+After=network.target postgresql.service
+
+[Service]
+User=factory
+Group=factory
+WorkingDirectory=/opt/video-factory
+Environment=PYTHONPATH=/opt/video-factory/app
+ExecStart=/opt/video-factory/venv/bin/python -m uvicorn factory.api:app --host 127.0.0.1 --port 8877
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/video-factory/projects/factory-jobs
+
+[Install]
+WantedBy=multi-user.target

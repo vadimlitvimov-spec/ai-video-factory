@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Mascot example</title>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/mascot.js"></script>
+<link rel="stylesheet" href="assets/shot.css">
+<link rel="stylesheet" href="assets/fx.css">
+<style>
+@font-face{font-family:Inter;src:url('assets/fonts/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215}
+@font-face{font-family:Inter;src:url('assets/fonts/inter-cyrillic-wght-normal.woff2') format('woff2');font-weight:100 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fcf4ec}
+body{font-family:Inter,sans-serif;color:#141414;-webkit-font-smoothing:antialiased}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+.clip{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.card{position:absolute;background:#fff;border-radius:28px;box-shadow:0 18px 40px rgba(25,30,37,.18),0 3px 10px rgba(25,30,37,.10)}
+.btn{position:absolute;padding:18px 34px;border-radius:16px;background:#141414;color:#fff;font-size:40px;font-weight:700}
+</style>
+<script src="assets/cuts.js"></script>
+</head>
+<body>
+<!-- The pixel Claude crab (owner's request 2026-10-02): it acts in the scene — walks in, points and clicks,
+     turns detective with hat and magnifier while «analysing», cheers on the result. S geometry: the
+     mascot stays inside y 60..850 (px 10 → 200 x 160 px); in V it may be big. -->
+<div id="root" data-composition-id="main" data-start="0" data-duration="10.0000" data-width="1080" data-height="1920">
+  <div id="base" class="clip bg-main" data-start="0" data-duration="10.0000" data-track-index="0" data-fullspan="true"></div>
+
+  <div id="s01" class="clip" data-start="0.0000" data-duration="4.0000" data-track-index="1">
+    <div id="s01-card" class="card" style="left:150px;top:110px;width:780px;height:440px">
+      <div style="position:absolute;left:56px;top:70px;font-size:56px;font-weight:800;letter-spacing:-2px">Новая презентация</div>
+      <div id="s01-btn" class="btn" style="left:56px;top:300px">Slides</div>
+    </div>
+    <div id="m1"></div>
+  </div>
+
+  <div id="s02" class="clip" data-start="4.0000" data-duration="3.5000" data-track-index="1">
+    <div id="s02-card" class="card" style="left:120px;top:120px;width:560px;height:620px">
+      <div style="position:absolute;left:44px;top:60px;font-size:44px;font-weight:800">old-deck.pptx</div>
+      <div style="position:absolute;left:44px;top:150px;width:470px;height:24px;border-radius:12px;background:#e9e4dc"></div>
+      <div style="position:absolute;left:44px;top:200px;width:380px;height:24px;border-radius:12px;background:#e9e4dc"></div>
+      <div style="position:absolute;left:44px;top:250px;width:420px;height:24px;border-radius:12px;background:#e9e4dc"></div>
+    </div>
+    <div id="m2"></div>
+  </div>
+
+  <div id="s03" class="clip" data-start="7.5000" data-duration="2.5000" data-track-index="1">
+    <div id="m3"></div>
+  </div>
+</div>
+
+<script id="obr-timing">window.T={"total":10.0,"source":"example","scenes":{"s01":{"start":0,"end":4,"duration":4},"s02":{"start":4,"end":7.5,"duration":3.5},"s03":{"start":7.5,"end":10,"duration":2.5}},"marks":{}};</script>
+<script>
+(function(){
+  const tl = gsap.timeline({paused:true});
+  const S = id => window.T.scenes[id];
+  // s01: walks in from the right, says a word, points and clicks the button
+  tl.fromTo('#s01-card', {scale:.86}, {scale:1, duration:.38, ease:'power3.out'}, S('s01').start);
+  const m1 = Mascot(tl, '#m1', {x: 1120, y: 640, px: 10});
+  m1.walk(S('s01').start + .2, 760, .9);
+  m1.say(S('s01').start + 1.2, 'смотри!', 1.0);
+  m1.pose(S('s01').start + 1.4, 'point');
+  m1.prop(S('s01').start + 1.6, 'cursor');
+  tl.to('#s01-btn', {scale:.93, duration:.08, yoyo:true, repeat:1}, S('s01').start + 2.1);
+  m1.hop(S('s01').start + 2.3);
+  m1.pose(S('s01').start + 2.7, 'idle');
+  m1.alive(S('s01').start + 2.7, S('s01').end);
+  // s02: detective — hat and magnifier while «Claude analyses your old deck»
+  const m2 = Mascot(tl, '#m2', {x: 720, y: 580, px: 10});
+  m2.show(S('s02').start + .1);
+  m2.prop(S('s02').start + .4, 'hat');
+  m2.prop(S('s02').start + .6, 'magnifier');
+  m2.walk(S('s02').start + 1.0, 690, .5);
+  m2.say(S('s02').start + 1.6, 'изучаю стиль…', 1.4);
+  m2.alive(S('s02').start + 1.5, S('s02').end);
+  // s03: V — big mascot cheers on the result
+  const m3 = Mascot(tl, '#m3', {x: 380, y: 620, px: 16});
+  m3.show(S('s03').start);
+  m3.pose(S('s03').start + .25, 'cheer');
+  m3.hop(S('s03').start + .3, 4);
+  FX.sparkle(tl, '#s03', 540, 700, S('s03').start + .35, {n: 18, seed: 5, radius: 300});
+  m3.say(S('s03').start + .6, 'готово!', 1.6);
+  CUTS.apply(tl);   // cuts between scenes — always last
+  window.__timelines['main'] = tl;
+})();
+</script>
+</body>
+</html>

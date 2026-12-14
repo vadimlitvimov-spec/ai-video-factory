@@ -1,0 +1,21 @@
+[Unit]
+Description=Video factory infrastructure health (loopback only)
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+User=factory
+Group=factory
+WorkingDirectory=/opt/video-factory
+ExecStart=/opt/video-factory/venv/bin/uvicorn app.health:app --host 127.0.0.1 --port 8765 --no-access-log
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,96 @@
+/* Product UI blocks for own B-roll demos (owner 2026-10-04: the donor is the benchmark — the product is shown
+   working in a detailed interface, not as a schematic card). Sizes are for the 1080×1920 canvas: a window
+   is ≥ 900 px wide, body text ≥ 28 px. See ui.js and broll/reference/ui-demo-example.html.
+   Colours of the shown product go into --ui-accent on the window (e.g. #0a66c2); the rest stays neutral. */
+.ui-win{position:absolute;width:940px;background:#fff;color:#141414;border-radius:30px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(20,24,31,.20),0 4px 14px rgba(20,24,31,.10);font-family:Inter,sans-serif;
+  --ui-accent:#0a66c2;--ui-soft:#f3f4f6;--ui-line:#eceef2;--ui-muted:#6b7280;transform-origin:50% 0}
+.ui-win.dark{background:#15171b;color:#f2f3f5;--ui-soft:#22252b;--ui-line:#2b2f36;--ui-muted:#9aa1ad}
+.ui-top{height:96px;padding:0 34px;display:flex;align-items:center;gap:18px;border-bottom:2px solid var(--ui-line)}
+.ui-dots{display:flex;gap:12px;margin-right:6px}
+.ui-dots i{width:18px;height:18px;border-radius:50%;background:#ff5f57}
+.ui-dots i:nth-child(2){background:#febc2e}.ui-dots i:nth-child(3){background:#28c840}
+.ui-logo{width:48px;height:48px;border-radius:10px;object-fit:contain}
+.ui-title{font-size:32px;font-weight:700;letter-spacing:-.5px}
+.ui-top .ui-chip{margin-left:auto}
+.ui-body{padding:34px 38px;position:relative}
+.ui-user{display:flex;align-items:center;gap:20px}
+.ui-ava{flex:none;width:80px;height:80px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:700;
+  color:#fff;background:#5b6b8c;overflow:hidden}
+.ui-ava img{width:100%;height:100%;object-fit:cover}
+.ui-name{font-size:32px;font-weight:700;line-height:1.15}
+.ui-sub{font-size:26px;color:var(--ui-muted);margin-top:4px}
+.ui-text{font-size:36px;line-height:1.38;letter-spacing:-.2px;min-height:1.38em;white-space:pre-wrap}
+.ui-text.small{font-size:30px}
+.ui-btn{display:inline-flex;align-items:center;gap:12px;font-size:30px;font-weight:700;padding:16px 36px;border-radius:999px;
+  background:var(--ui-accent);color:#fff;white-space:nowrap}
+.ui-btn.ghost{background:var(--ui-soft);color:var(--ui-muted)}
+.ui-actions{display:flex;align-items:center;justify-content:space-between;margin-top:30px;padding-top:24px;border-top:2px solid var(--ui-line)}
+.ui-actions span{font-size:28px;color:var(--ui-muted);font-weight:600}
+.ui-chip{display:inline-flex;align-items:center;gap:10px;font-family:JB,monospace;font-size:28px;font-weight:700;color:#c0502b;
+  background:#fdeee8;border-radius:999px;padding:10px 24px;white-space:nowrap;position:relative}
+.ui-chip [data-i]{display:none}.ui-chip [data-i].on{display:inline}
+/* comments thread */
+.ui-thread{display:flex;flex-direction:column;gap:22px}
+.ui-msg{display:flex;gap:18px;align-items:flex-start}
+.ui-msg.reply{margin-left:84px}
+.ui-msg .ui-ava{width:62px;height:62px;font-size:24px}
+.ui-bubble{background:var(--ui-soft);border-radius:24px;padding:18px 26px;flex:1}
+.ui-bubble b{display:block;font-size:26px;margin-bottom:6px}
+.ui-bubble b em{font-style:normal;font-size:20px;font-weight:700;color:var(--ui-muted);background:var(--ui-line);
+  border-radius:8px;padding:2px 10px;margin-left:10px}
+.ui-bubble .ui-text{font-size:30px}
+/* checklist with states: data-state="wait|ok|bad" on .ui-row; labels per state with .when-* */
+.ui-check{display:flex;flex-direction:column;gap:20px}
+.ui-row{display:flex;align-items:center;gap:20px;font-size:32px;font-weight:600}
+.ui-st{flex:none;width:48px;height:48px;border-radius:50%;border:4px solid var(--ui-line);display:grid;place-items:center;
+  font-size:28px;font-weight:800;color:#fff}
+.ui-row[data-state=ok] .ui-st{background:#16a34a;border-color:#16a34a}
+.ui-row[data-state=bad] .ui-st{background:#dc2626;border-color:#dc2626}
+.ui-row .ui-st::after{content:''}
+.ui-row[data-state=ok] .ui-st::after{content:'✓'}
+.ui-row[data-state=bad] .ui-st::after{content:'!'}
+.ui-row .lbl{margin-left:auto;font-size:26px;font-weight:700}
+.ui-row [class^=when-]{display:none}
+.ui-row[data-state=wait] .when-wait{display:inline;color:var(--ui-muted)}
+.ui-row[data-state=ok] .when-ok{display:inline;color:#16a34a}
+.ui-row[data-state=bad] .when-bad{display:inline;color:#dc2626}
+/* a text line that can be highlighted, flagged and removed */
+.ui-line{position:relative;display:block;font-size:34px;line-height:1.36;max-height:3em;overflow:hidden;padding:0 8px;margin:0 -8px}
+.ui-hl{position:absolute;left:0;right:0;top:2px;bottom:2px;border-radius:10px;background:#fde2e2;transform:scaleX(0);
+  transform-origin:0 50%;z-index:0}
+.ui-hl.good{background:#dcfce7}
+.ui-line>span{position:relative;z-index:1}
+.ui-flag{position:relative;z-index:1;display:inline-flex;margin-left:14px;vertical-align:middle;font-size:22px;font-weight:800;
+  color:#c81e1e;background:#fde8e8;border:2px solid #f8b4b4;border-radius:999px;padding:4px 14px;white-space:nowrap}
+/* show, don't tell: a ring on the faulty element and a short callout beside it (UI.ring, UI.flag) */
+.ui-ring{outline:5px solid rgba(220,38,38,0);outline-offset:6px;border-radius:14px}
+.ui-callout{position:absolute;z-index:6;display:inline-flex;align-items:center;gap:12px;font-size:28px;font-weight:800;
+  color:#fff;background:#dc2626;border-radius:999px;padding:10px 22px 10px 12px;white-space:nowrap;
+  box-shadow:0 10px 24px rgba(220,38,38,.30)}
+.ui-callout::before{content:'!';flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:#dc2626;
+  display:grid;place-items:center;font-size:22px;font-weight:900}
+.ui-callout.ok{background:#16a34a;box-shadow:0 10px 24px rgba(22,163,74,.30)}
+.ui-callout.ok::before{content:'✓';color:#16a34a}
+/* progress, numbers, toast, cursor */
+.ui-progress{height:20px;border-radius:999px;background:var(--ui-soft);overflow:hidden}
+.ui-fill{height:100%;width:100%;border-radius:999px;background:var(--ui-accent);transform:scaleX(0);transform-origin:0 50%}
+.ui-num{font-size:110px;font-weight:800;letter-spacing:-3px;line-height:1}
+.ui-delta{font-size:34px;font-weight:800;color:#16a34a}
+.ui-toast{position:absolute;display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;color:#fff;
+  background:#141414;border-radius:999px;padding:16px 32px;box-shadow:0 12px 30px rgba(0,0,0,.25);white-space:nowrap}
+.ui-toast i{width:30px;height:30px;border-radius:50%;background:#16a34a;display:grid;place-items:center;font-style:normal;font-size:20px}
+.ui-cursor{position:absolute;left:0;top:0;width:64px;height:64px;z-index:20;pointer-events:none}
+/* calendar week */
+.ui-cal{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.ui-day{background:var(--ui-soft);border-radius:20px;padding:18px 14px;min-height:330px;display:flex;flex-direction:column;gap:12px;
+  align-items:center;text-align:center}
+.ui-day .wd{font-size:22px;font-weight:700;color:var(--ui-muted);letter-spacing:1px}
+.ui-day .dt{font-size:44px;font-weight:800;line-height:1}
+.ui-day .ic{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:28px}
+.ui-day .tp{font-size:26px;font-weight:700;line-height:1.2}
+.ui-day .tm{margin-top:auto;font-family:JB,monospace;font-size:26px;font-weight:700;color:var(--ui-accent);background:#fff;
+  border-radius:12px;padding:6px 10px}
+.ui-tabs{display:flex;gap:12px;margin-bottom:24px}
+.ui-tab{font-size:26px;font-weight:700;color:var(--ui-muted);border:2px solid var(--ui-line);border-radius:999px;padding:8px 20px}
+.ui-tab[data-on="1"]{color:#fff;background:var(--ui-accent);border-color:var(--ui-accent)}

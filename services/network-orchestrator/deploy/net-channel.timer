@@ -1,0 +1,12 @@
+[Unit]
+Description=Account network schedule: the Telegram channel tick
+
+[Timer]
+OnCalendar=*-*-* *:00/2:00 Europe/Moscow
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=false
+Unit=net-channel.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,7 @@
+[Unit]
+Description=Own B-roll mode: dispatch panel requests (validated start/resume/stop) and start queued orders
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/video-factory-own-broll/tools/dispatch.py
+TimeoutStartSec=300

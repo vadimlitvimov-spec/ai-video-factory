@@ -1,0 +1,40 @@
+# «Генерация изображений» — отдельный раздел цеха (владелец 19.10.2026): свой пользователь, свои данные,
+# папки цеха не видны, CPU/память ограничены, чтобы не мешать рендеру роликов.
+# Копия этого файла лежит в /etc/systemd/system/; менять — только по просьбе владельца.
+[Unit]
+Description=Video Factory: image generation section (isolated)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=imagegen
+Group=imagegen
+WorkingDirectory=/opt/video-factory-images
+Environment=IMAGES_DATA=/var/lib/video-factory-images
+EnvironmentFile=-/etc/video-factory-images/env
+ExecStart=/opt/video-factory-images/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8895 --no-access-log --no-proxy-headers
+Restart=always
+RestartSec=5
+UMask=0027
+StateDirectory=video-factory-images
+StateDirectoryMode=0750
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadWritePaths=/var/lib/video-factory-images
+InaccessiblePaths=-/opt/video-factory -/opt/video-factory-own-broll -/opt/video-factory-own-broll-codex -/opt/video-factory-carousel -/opt/video-factory-network -/opt/video-factory-publisher -/opt/video-factory-scout -/opt/video-factory-stage10 -/opt/instagram-comment-dm -/srv/video-factory -/var/lib/video-factory -/var/lib/instagram-comment-dm -/var/lib/vf-publisher -/etc/video-factory
+CPUQuota=200%
+MemoryMax=2G
+TasksMax=256
+Nice=10
+IOWeight=20
+
+[Install]
+WantedBy=multi-user.target

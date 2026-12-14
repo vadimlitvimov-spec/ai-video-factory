@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "id": "donor-adaptation",
+  "version": "2.0.0",
+  "workflow": "youtube-donor-production-v2",
+  "input": "single_youtube_video",
+  "source_policy": "reuse_original_donor_broll_preserve_action_order",
+  "text_policy": "close_russian_adaptation_replace_foreign_cta_preserve_lively_accepted_delivery",
+  "editorial_style": {
+    "keep": [
+      "clear_product_specifics",
+      "intrigue",
+      "promotional_energy",
+      "recognizable_hyperbole"
+    ],
+    "avoid": [
+      "repeated_author_attribution_in_every_beat",
+      "spoken_verification_report",
+      "invented_tests_or_results"
+    ],
+    "first_person": "Do not invent personal use/test claims. Neutralize only unsupported personal experience with a short strong hook.",
+    "provenance": "Keep verification details and uncertainty in metadata; do not dry out the spoken adaptation.",
+    "accepted_hook_example": "Вот пять сайтов, которые прокачают твою работу с Клодом.",
+    "accepted_product_example": "Анимированные графики и диаграммы, чтобы дашборд не выглядел скучной таблицей."
+  },
+  "rights_context": "User confirmed rights to supplied donors; preserve provenance.",
+  "editing": {
+    "modes": {
+      "A": "full_avatar",
+      "V": "full_donor_broll",
+      "S": "rounded_split_50_50"
+    },
+    "all_modes_in_main_body": true,
+    "mechanical_cycle_or_equal_quota": false,
+    "preserve_donor_actions_and_results": true,
+    "remove_donor_presenter_and_foreign_captions": true,
+    "captions_words_max": 2,
+    "split": "scene-matched background; rounded upper panel corners; head above panel edge",
+    "forbidden": [
+      "wide_black_bars",
+      "white_gap_between_panels",
+      "invented_product_proof"
+    ],
+    "music": false,
+    "sfx": false
+  },
+  "voice": {
+    "provider": "elevenlabs_windows_bridge",
+    "speed": 1.0,
+    "retime": false,
+    "voice_id": "demo_voice_01",
+    "model_id": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0.5,
+      "speed": 1.0,
+      "use_speaker_boost": true
+    }
+  },
+  "avatar": {
+    "name": "бурят 2",
+    "look_id": "demo_avatar_01",
+    "engine": "avatar_iii",
+    "continuous_clock": true
+  },
+  "references": [
+    {
+      "name": "Nick donor remix v4",
+      "sha256": "85d6b2b0ea074ad3543a5e4d435252f979dacf5bc0062e826a6cdc9ea6f460df"
+    },
+    {
+      "name": "zhilnikov_sites_remix_v2",
+      "sha256": "ab37975469f628bf481fc9bc479bf368ce9757951ca60650304c9a51019fdeda"
+    }
+  ],
+  "production_gate": "scripts/factory_prevoice_gate.py",
+  "automatic_revision_cycles_max": 2,
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "processing": "existing_linux_server_only",
+  "production": {
+    "enabled": true,
+    "hyperframes_version": "0.8.61",
+    "accepted_replays": {
+      "zhilnikov-v2": {
+        "narration.txt": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/narration.txt",
+          "sha256": "adf0831325712a7da98a35db39f69e76163314d15e393f468bed42db1c725206",
+          "bytes": 1131
+        },
+        "description.txt": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/description.txt",
+          "sha256": "3d7f2a6cb0f92b94c13977bed223e3acd07efea92d46715625aa12abd835e9ed",
+          "bytes": 451
+        },
+        "assets/donor.mp4": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/assets/donor.mp4",
+          "sha256": "63e41ebd5f31ad5e1b4a27c5662cf62335587ab582c7ebc42d1cdab158adc9fd",
+          "bytes": 5922867
+        },
+        "assets/donor-decode.mp4": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/assets/donor-decode.mp4",
+          "sha256": "67ee6583dbf10937fcee4e24c23fea5fae8fb2e0cfe1813604fc593508c00556",
+          "bytes": 420134529
+        },
+        "assets/narration.mp3": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/assets/narration.mp3",
+          "sha256": "6417c18e2cd075f2133ee7fb7c8f2e91c028ac83612f5358b23f27bd0bd59bbf",
+          "bytes": 490728
+        },
+        "assets/avatar-iii.mp4": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/assets/avatar-iii.mp4",
+          "sha256": "cbc33b3798a736056e059932752d5cbed5746fae9407a54bbbc6487cab1106ae",
+          "bytes": 11250010
+        },
+        "composition/assets/avatar-rounded-scene.mp4": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/composition/assets/avatar-rounded-scene.mp4",
+          "sha256": "e4713e2342cadafa38f069e666f16c74f49bd0cd54695cd0d1ffe56776d12fc7",
+          "bytes": 31066133
+        },
+        "composition/assets/donor-clean.mp4": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/composition/assets/donor-clean.mp4",
+          "sha256": "1af8ba08312a20dfcbb52fb490fbe226ddab2535633074590cccd1f0b5729932",
+          "bytes": 9619077
+        },
+        "composition/assets/narration-master.wav": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/composition/assets/narration-master.wav",
+          "sha256": "af3023920cc9261ef8706bd82c0cdf24d665673a62879846daa73e19959af04a",
+          "bytes": 5876026
+        },
+        "composition/assets/Manrope.ttf": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/composition/assets/Manrope.ttf",
+          "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+          "bytes": 164700
+        },
+        "composition/assets/gsap.min.js": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/composition/assets/gsap.min.js",
+          "sha256": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+          "bytes": 72779
+        },
+        "composition/montage.json": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/composition/montage.json",
+          "sha256": "5ebbfd94d28c43953200e58d1ec305c27308524109b77313256e99dee22ee357",
+          "bytes": 10704
+        },
+        "composition/captions.json": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/composition/captions.json",
+          "sha256": "596c6362f3ea495af148d1a89fbe1b25c60828eada60fadf53181654524b057a",
+          "bytes": 9390
+        },
+        "evidence/forced-alignment.json": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/evidence/forced-alignment.json",
+          "sha256": "1bf951ab389c99aa324b468d426fb1a380f3495ce0e92dae314de292847ff59e",
+          "bytes": 25496
+        },
+        "evidence/source-frame-map.json": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/evidence/source-frame-map.json",
+          "sha256": "d1ba129b15b10819f355f8cea05073d63d55293014f80c33b5549285c735924d",
+          "bytes": 69234
+        },
+        "acceptance.json": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/acceptance.json",
+          "sha256": "15d873b01376eefcab4bb008e000e4773ca4ea32ac2225f40bb19dadcc7381dc",
+          "bytes": 894
+        },
+        "composition/package.json": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/composition/package.json",
+          "sha256": "a9f74644a345000aa64f5a5c451dbbb255f2482d57f53b70f09520aad675a491",
+          "bytes": 296
+        },
+        "composition/hyperframes.json": {
+          "path": "/srv/video-factory/projects/zhilnikov-sites-remix/composition/hyperframes.json",
+          "sha256": "ad5dadeef78a520800a9e5cdd27a92ff5ac37f11b6a07f611b6b52b9f8c79a17",
+          "bytes": 355
+        }
+      }
+    }
+  }
+}

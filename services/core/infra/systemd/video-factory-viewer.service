@@ -1,0 +1,21 @@
+[Unit]
+Description=Video Factory completed video viewer (loopback only)
+After=network.target postgresql.service
+
+[Service]
+User=factory
+Group=factory
+WorkingDirectory=/opt/video-factory/scripts
+Environment=PYTHONPATH=/opt/video-factory/app
+ExecStart=/opt/video-factory/venv/bin/uvicorn stage8_viewer:app --host 127.0.0.1 --port 8878
+Restart=always
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+MemoryMax=512M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+.media-system{--media-line:var(--border,#333);line-height:1.55}
+.media-system .panel{padding:24px;margin-bottom:18px}
+.media-intro,.media-card-heading,.media-day-form,.media-actions,.media-days,.media-pair{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.media-intro{justify-content:space-between}.media-intro p{max-width:680px}
+.media-connections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.media-connections p,.media-note,.media-card-heading{color:var(--muted,#aaa);font-size:13px}
+.media-pill{display:inline-block;padding:5px 10px;border:1px solid var(--media-line);border-radius:30px;font-size:12px}
+.media-system h2{margin:12px 0 6px}.media-system h3{margin:16px 0 8px}.media-system p{white-space:pre-wrap;overflow-wrap:anywhere}
+.media-system .media-note{margin:12px 0 22px}.media-status{font-size:13px;color:#b4d9b9}
+.media-card{min-width:0}.media-card details{margin:15px 0}.media-actions{margin-top:22px}.media-days{margin-top:16px}
+.media-form label,.media-day-form label{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.media-form input,.media-form textarea,.media-day-form input{width:100%;padding:10px 12px;border:1px solid var(--media-line);border-radius:8px;color:inherit;background:var(--surface,#202022);font:inherit}
+.media-form{display:grid;gap:16px}.media-form fieldset{display:grid;gap:16px;border:0;margin:0;padding:0;min-width:0}.media-form textarea{resize:vertical;min-height:72px}
+.media-form .media-pair>*{flex:1;min-width:140px}.media-row{border:1px solid var(--media-line);padding:16px;border-radius:12px;display:grid;gap:12px;margin-bottom:12px}
+.media-form .media-check{display:flex;flex-direction:row;align-items:flex-start}.media-check input{width:18px;height:18px;flex-shrink:0;margin-top:4px}
+.media-day-form label{min-width:200px}.media-day-form button{align-self:end}.media-form li{margin-bottom:12px}.media-form a{overflow-wrap:anywhere}
+@media(max-width:760px){.media-grid,.media-connections{grid-template-columns:1fr}.media-system .panel{padding:18px}.media-day-form{align-items:stretch;flex-direction:column}.media-day-form button{align-self:stretch}.media-intro{align-items:flex-start}}

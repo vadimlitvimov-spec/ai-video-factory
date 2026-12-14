@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>UI demo example</title>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ui.js"></script>
+<link rel="stylesheet" href="assets/shot.css">
+<link rel="stylesheet" href="assets/ui.css">
+<style>
+@font-face{font-family:Inter;src:url('assets/fonts/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215}
+@font-face{font-family:Inter;src:url('assets/fonts/inter-cyrillic-wght-normal.woff2') format('woff2');font-weight:100 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:JB;src:url('assets/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2');font-weight:700;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:JB;src:url('assets/fonts/jetbrains-mono-cyrillic-700-normal.woff2') format('woff2');font-weight:700;unicode-range:U+0400-045F}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fcf4ec}
+body{font-family:Inter,sans-serif;color:#141414;-webkit-font-smoothing:antialiased}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+.clip{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.mark{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:28px;background:#0a66c2}
+</style>
+<script src="assets/cuts.js"></script>
+</head>
+<body>
+<!-- Product demos at the donor's level (owner 2026-10-04). Techniques, not a template: in an order the product,
+     its colours, its real logo (obr fetch-url) and its texts come from the donor and the sources.
+     d1 (V, 0–8.6 s): ONE window changes state — a post types, the pointer presses «Опубликовать», a toast; then the
+        same window becomes the comment thread (the command chip switches), replies arrive one by one.
+     d3 (S, 8.6–12.6 s): graphics stay in y 60–850 (the avatar panel takes the lower half). A text check: template
+        lines get a red flag and disappear, checklist rows turn green one by one, the button becomes active.
+     d4 (V, 12.6–16.2 s): a week plan — tabs switch, days fill with topics, times type in, a counter and a bar.
+     Demo user and texts are illustrations; no invented results (followers, reach, growth) anywhere.
+     In an order every t is a spoken word: S('id').start for the scene, M('mark') for later words. -->
+<div id="root" data-composition-id="main" data-start="0" data-duration="16.2000" data-width="1080" data-height="1920">
+  <div id="base" class="clip bg-main" data-start="0" data-duration="16.2000" data-track-index="0" data-fullspan="true"></div>
+
+  <div id="d1" class="clip" data-start="0.0000" data-duration="8.6000" data-track-index="1">
+    <div id="d1-win" class="ui-win" style="left:70px;top:330px">
+      <div class="ui-top">
+        <div class="mark">in</div><div class="ui-title">Новая публикация</div>
+        <div id="d1-chip" class="ui-chip"><span data-i="0" class="on">/post-writer</span><span data-i="1">/comments</span></div>
+      </div>
+      <div id="d1-body" class="ui-body" style="height:450px">
+        <div id="d1-post">
+          <div class="ui-user"><div class="ui-ava">АР</div><div><div class="ui-name">Алексей Ривера</div><div class="ui-sub">основатель студии · сейчас</div></div></div>
+          <div id="d1-text" class="ui-text" style="margin-top:28px;height:150px"></div>
+          <div class="ui-actions"><span>Нравится · Комментарий · Репост</span><div id="d1-btn" class="ui-btn">Опубликовать</div></div>
+        </div>
+        <div id="d1-thread" class="ui-thread" style="position:absolute;left:38px;right:38px;top:34px">
+          <div class="ui-text small" style="color:#6b7280">Я чуть не закрыл свой первый бизнес. Вот урок, который его спас.</div>
+          <div id="d1-m1" class="ui-msg"><div class="ui-ava" style="background:#0f766e">МК</div><div class="ui-bubble"><b>Марина Ким</b><div class="ui-text">Сильно. А какой урок?</div></div></div>
+          <div id="d1-m2" class="ui-msg reply"><div class="ui-ava">АР</div><div class="ui-bubble"><b>Алексей Ривера<em>автор</em></b><div id="d1-r1" class="ui-text"></div></div></div>
+          <div id="d1-m3" class="ui-msg"><div class="ui-ava" style="background:#b45309">ОТ</div><div class="ui-bubble"><b>Олег Титов</b><div class="ui-text">Сохранил себе, спасибо!</div></div></div>
+          <div id="d1-m4" class="ui-msg reply"><div class="ui-ava">АР</div><div class="ui-bubble"><b>Алексей Ривера<em>автор</em></b><div id="d1-r2" class="ui-text"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="d1-toast" class="ui-toast" style="left:540px;top:910px"><i>✓</i>Опубликовано</div>
+  </div>
+
+  <div id="d3" class="clip" data-start="8.6000" data-duration="4.0000" data-track-index="1">
+    <div id="d3-win" class="ui-win" style="left:70px;top:70px">
+      <div class="ui-top"><div class="ui-title">Проверка перед публикацией</div><div class="ui-chip">/humanizer</div></div>
+      <div class="ui-body">
+        <div id="d3-l1" class="ui-line"><i class="ui-hl"></i><span>В современном быстром мире</span><span id="d3-f1" class="ui-flag">Звучит как ИИ</span></div>
+        <div class="ui-line"><span>мы потеряли главного клиента.</span></div>
+        <div id="d3-l3" class="ui-line"><i class="ui-hl"></i><span>Это стало настоящим прорывом.</span><span id="d3-f3" class="ui-flag">Звучит как ИИ</span></div>
+        <div class="ui-line"><span>Вот чему это нас научило:</span></div>
+        <div class="ui-check" style="margin-top:30px;padding-top:26px;border-top:2px solid var(--ui-line)">
+          <div id="d3-r1" class="ui-row" data-state="wait"><div class="ui-st"></div>Зацепка в первой строке<span class="lbl"><span class="when-wait">проверка…</span><span class="when-ok">готово</span></span></div>
+          <div id="d3-r2" class="ui-row" data-state="wait"><div class="ui-st"></div>Без внешних ссылок<span class="lbl"><span class="when-wait">проверка…</span><span class="when-ok">готово</span></span></div>
+          <div id="d3-r3" class="ui-row" data-state="wait"><div class="ui-st"></div>Звучит по-человечески<span class="lbl"><span class="when-wait">проверка…</span><span class="when-bad">2 строки</span><span class="when-ok">исправлено</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="d4" class="clip" data-start="12.6000" data-duration="3.6000" data-track-index="1">
+    <div id="d4-win" class="ui-win" style="left:70px;top:380px">
+      <div class="ui-top"><div class="mark">in</div><div class="ui-title">Неделя контента</div><div class="ui-chip">/planner</div></div>
+      <div class="ui-body">
+        <div class="ui-tabs"><div id="d4-t1" class="ui-tab" data-on="1">Темы</div><div id="d4-t2" class="ui-tab">Зацепки</div><div id="d4-t3" class="ui-tab">Время</div></div>
+        <div class="ui-cal">
+          <div class="ui-day"><div class="wd">ПН</div><div class="dt">9</div><div id="d4-i1" class="ic">↗</div><div id="d4-p1" class="tp">Клиент, которого мы потеряли</div><div id="d4-h1" class="tm"></div></div>
+          <div class="ui-day"><div class="wd">ВТ</div><div class="dt">10</div><div id="d4-i2" class="ic">$</div><div id="d4-p2" class="tp">Как мы считаем цены</div><div id="d4-h2" class="tm"></div></div>
+          <div class="ui-day"><div class="wd">СР</div><div class="dt">11</div><div id="d4-i3" class="ic">→</div><div id="d4-p3" class="tp">Мой первый найм</div><div id="d4-h3" class="tm"></div></div>
+          <div class="ui-day"><div class="wd">ЧТ</div><div class="dt">12</div><div id="d4-i4" class="ic">!</div><div id="d4-p4" class="tp">Тревожные сигналы клиента</div><div id="d4-h4" class="tm"></div></div>
+          <div class="ui-day"><div class="wd">ПТ</div><div class="dt">13</div><div id="d4-i5" class="ic">↻</div><div id="d4-p5" class="tp">Итоги недели</div><div id="d4-h5" class="tm"></div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:24px;margin-top:30px">
+          <div style="font-size:28px;font-weight:700;white-space:nowrap">Запланировано <span id="d4-num">0</span> из 5</div>
+          <div id="d4-bar" class="ui-progress" style="flex:1"><div class="ui-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="obr-timing">window.T={"total":16.2,"source":"example","scenes":{"d1":{"start":0,"end":8.6,"duration":8.6},"d3":{"start":8.6,"end":12.6,"duration":4},"d4":{"start":12.6,"end":16.2,"duration":3.6}},"marks":{}};</script>
+<script>
+(function(){
+  const tl = gsap.timeline({paused:true});
+  const S = id => window.T.scenes[id];
+  gsap.set('#d1-toast', {xPercent:-50});
+  // d1 (V): the window is there on the first frame; the post types, the pointer presses «Опубликовать».
+  let t = S('d1').start;
+  UI.enter(tl, '#d1-win', t);
+  const typed = UI.type(tl, '#d1-text', 'Я чуть не закрыл свой первый бизнес. Вот урок, который его спас:', t + .3);
+  const cur = UI.cursor('#d1', 760, 1250);
+  const pressed = UI.click(tl, cur, '#d1-btn', 830, 815, typed + .1);
+  UI.pop(tl, '#d1-toast', pressed);
+  // …the same window becomes the comment thread: the chip switches, replies arrive on their words.
+  t = pressed + .9;
+  tl.to(['#d1-toast', cur], {opacity:0, duration:.2}, t);
+  UI.chip(tl, '#d1-chip', 1, t);
+  UI.swap(tl, '#d1-post', '#d1-thread', t);
+  UI.resize(tl, '#d1-body', 450, 760, t);
+  UI.pop(tl, '#d1-m1', t + .45);
+  UI.pop(tl, '#d1-m2', t + .95);
+  const r1 = UI.type(tl, '#d1-r1', 'Говорить с клиентами до того, как что-то строить.', t + 1.05, {cps:34});
+  UI.pop(tl, '#d1-m3', r1 + .15);
+  UI.pop(tl, '#d1-m4', r1 + .6);
+  UI.type(tl, '#d1-r2', 'Рад, что пригодилось!', r1 + .7, {cps:30});
+  // d3 (S): template lines get flagged and vanish, rows turn green in turn, the last one after the fix.
+  t = S('d3').start;
+  UI.enter(tl, '#d3-win', t);
+  UI.state(tl, '#d3-r1', 'ok', t + .5);
+  UI.state(tl, '#d3-r2', 'ok', t + .9);
+  UI.highlight(tl, '#d3-l1', t + 1.3); UI.pop(tl, '#d3-f1', t + 1.4);
+  UI.highlight(tl, '#d3-l3', t + 1.55); UI.pop(tl, '#d3-f3', t + 1.65);
+  UI.state(tl, '#d3-r3', 'bad', t + 1.8);
+  UI.remove(tl, '#d3-l1', t + 2.5);
+  UI.remove(tl, '#d3-l3', t + 2.75);
+  UI.state(tl, '#d3-r3', 'ok', t + 3.15);
+  // d4 (V): tabs switch, days fill, times type in, the counter and the bar follow.
+  t = S('d4').start;
+  UI.enter(tl, '#d4-win', t);
+  for (let i = 1; i <= 5; i++) {
+    UI.pop(tl, '#d4-i' + i, t + .25 + i * .12);
+    UI.pop(tl, '#d4-p' + i, t + .3 + i * .12);
+  }
+  tl.set('#d4-t1', {attr:{'data-on':'0'}}, t + 1.2); tl.set('#d4-t3', {attr:{'data-on':'1'}}, t + 1.2);
+  ['8:30', '9:00', '12:15', '8:00', '10:30'].forEach((h, i) => UI.type(tl, '#d4-h' + (i + 1), h, t + 1.3 + i * .18, {cps:16}));
+  UI.count(tl, '#d4-num', 0, 5, t + 1.3, 1.1);
+  UI.fill(tl, '#d4-bar', 1, t + 1.3, 1.1);
+  CUTS.apply(tl);   // cuts between scenes — always last
+  window.__timelines['main'] = tl;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+#!/bin/bash
+# Structured tools of the own B-roll mode. Runs only as the factory user.
+if [ "$(id -un)" != "factory" ]; then
+  echo '{"ok": false, "error": "obr runs as the factory user"}'
+  exit 1
+fi
+export PYTHONPATH=/opt/video-factory/app
+export HF_HUB_OFFLINE=1
+exec /opt/video-factory/venv/bin/python /opt/video-factory-own-broll/tools/obr.py "$@"

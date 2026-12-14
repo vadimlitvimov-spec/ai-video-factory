@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "model_response": {"type": "string"},
+    "heygen_authenticated": {"type": "boolean"},
+    "heygen_plan": {"type": ["string", "null"]},
+    "remaining_credits": {"type": ["number", "null"]},
+    "avatar_iii_count": {"type": ["integer", "null"]},
+    "notes": {"type": "string"}
+  },
+  "required": ["model_response", "heygen_authenticated", "heygen_plan", "remaining_credits", "avatar_iii_count", "notes"],
+  "additionalProperties": false
+}

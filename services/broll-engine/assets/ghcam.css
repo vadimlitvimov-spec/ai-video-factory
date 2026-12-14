@@ -1,0 +1,30 @@
+/* GitHub camera (owner's request 2026-10-01, like the Zhilnikov Short wJZvS5kZbxQ): the live repository
+   page from `obr github-page` in a rounded card with a soft shadow, a camera over it, a marker on the
+   name and on Star. Markup and timeline: broll/reference/github-camera-example.html; logic: assets/ghcam.js.
+   The same camera shows any public page from `obr page-shot` (2026-10-05): `.ghcam.light` for a light page,
+   example broll/reference/page-camera-example.html. */
+.ghcam{position:absolute;transform-origin:50% 50%}
+.ghcam-strip{position:absolute;left:0;top:0;width:100%;height:100%}
+.ghcam-card{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:18px;overflow:hidden;background:#0d1117;
+  box-shadow:0 18px 40px rgba(25,30,37,.28),0 3px 10px rgba(25,30,37,.16)}
+.ghcam-view{position:relative;width:100%;height:100%;overflow:hidden;background:#0d1117}
+.ghcam.light .ghcam-card,.ghcam.light .ghcam-view{background:#fff}
+/* GitHub badge on the card corner (owner's request 2026-10-05: white, 160 px — chosen over a dark one and 104 px);
+   ghcam.js adds it to repository shots only */
+.ghcam-badge{position:absolute;left:-46px;top:-46px;width:160px;height:160px;border-radius:50%;background:#fff;z-index:5;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(25,30,37,.32),0 3px 8px rgba(25,30,37,.18)}
+.ghcam-badge svg{display:block;width:100px;height:100px;fill:#0d1117}
+.ghcam-layer{position:absolute;left:0;top:0;transform-origin:0 0}
+.ghcam-layer>img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.ghcam-outline{position:absolute;box-sizing:border-box;border:solid #f2c94c;border-radius:10px;opacity:0;
+  box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+/* focus: the page dims around one place, coral corner brackets snap around it (sizes are set by ghcam.js) */
+.ghcam-focus{position:absolute;opacity:0;transform-origin:50% 50%}
+.ghcam-focus>i{position:absolute;box-sizing:border-box;border:0 none #d97757}
+.ghcam-focus>i.tl{left:0;top:0;border-left-style:solid;border-top-style:solid}
+.ghcam-focus>i.tr{right:0;top:0;border-right-style:solid;border-top-style:solid}
+.ghcam-focus>i.bl{left:0;bottom:0;border-left-style:solid;border-bottom-style:solid}
+.ghcam-focus>i.br{right:0;bottom:0;border-right-style:solid;border-bottom-style:solid}
+/* lift: the exact piece of the page comes forward from its place */
+.ghcam-lift{position:absolute;overflow:hidden;opacity:0;transform-origin:50% 50%;background:#fff}
+.ghcam-lift>img{position:absolute;display:block;max-width:none}

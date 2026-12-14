@@ -1,0 +1,12 @@
+[Unit]
+Description=Account network schedule: Monitor limits and flush notifications
+
+[Timer]
+OnCalendar=*-*-* *:0/5:00 Europe/Moscow
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=false
+Unit=net-monitor.service
+
+[Install]
+WantedBy=timers.target

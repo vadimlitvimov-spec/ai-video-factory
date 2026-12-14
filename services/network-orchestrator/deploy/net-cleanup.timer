@@ -1,0 +1,14 @@
+[Unit]
+Description=Account network schedule: Clean published media
+
+[Timer]
+# The service's ExecCondition runs cleanup only on alternate Moscow dates.
+# Shifted to :25 (07.12.2026) so it does not collide with net-tick at :00.
+OnCalendar=*-*-* 04:30:25 Europe/Moscow
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=true
+Unit=net-cleanup.service
+
+[Install]
+WantedBy=timers.target

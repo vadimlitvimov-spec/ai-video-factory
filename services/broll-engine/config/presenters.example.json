@@ -1,0 +1,28 @@
+{
+  "_about": "Presenter / AI avatar registry. Copy to services/broll-engine/presenters.json (done automatically by install.sh) and replace demo IDs with your HeyGen avatar IDs and ElevenLabs voice IDs.",
+  "presenters": {
+    "demo_avatar_01": {
+      "name": "Host Alpha — Studio Desk",
+      "gender": "female",
+      "voice_id": "demo_voice_01",
+      "crop": "center",
+      "closeup": [0.0, 0.0, 1.0, 1.0],
+      "a_frame": [0.0, 0.0, 1.0, 1.0],
+      "restore": {}
+    },
+    "demo_avatar_02": {
+      "name": "Host Beta — Modern Office",
+      "gender": "male",
+      "voice_id": "demo_voice_02",
+      "crop": "center",
+      "closeup": [0.0, 0.0, 1.0, 1.0],
+      "a_frame": [0.0, 0.0, 1.0, 1.0],
+      "restore": {}
+    }
+  },
+  "hidden_looks": [],
+  "voice_names": {
+    "demo_voice_01": "Narrator Primary (Demo)",
+    "demo_voice_02": "Narrator Secondary (Demo)"
+  }
+}

@@ -1,0 +1,591 @@
+{
+ "made": "2026-12-01 v3",
+ "note": "Только крабы Клода (владелец 01.12: «оставляем крабов, только они прикольные»); мемы v2 — в emoji_palette.json.prev-v2.",
+ "emoji": [
+  {
+   "id": "5442755923846148167",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 0,
+   "alt": "☕",
+   "pic": "краб с чашкой кофе, пар",
+   "use": "утро, бодрость, «ну что, поехали»"
+  },
+  {
+   "id": "5447221470063274685",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 2,
+   "alt": "😁",
+   "pic": "краб широко улыбается",
+   "use": "радость, доволен"
+  },
+  {
+   "id": "5442772291966515178",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 3,
+   "alt": "👋",
+   "pic": "краб с табличкой HI",
+   "use": "привет, знакомство"
+  },
+  {
+   "id": "5447467348351036341",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 5,
+   "alt": "🙏",
+   "pic": "краб с табличкой THX",
+   "use": "спасибо"
+  },
+  {
+   "id": "5440681480411983723",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 6,
+   "alt": "🔥",
+   "pic": "краб весь в огне",
+   "use": "жарко, горит, аврал, хайп"
+  },
+  {
+   "id": "5443055068318315226",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 10,
+   "alt": "😡",
+   "pic": "красный злой краб, пар из головы",
+   "use": "злость, бесит"
+  },
+  {
+   "id": "5456563088356579362",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 12,
+   "alt": "💯",
+   "pic": "краб под табличкой 100",
+   "use": "в точку, идеально"
+  },
+  {
+   "id": "5447282724886849520",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 13,
+   "alt": "😳",
+   "pic": "краб с круглыми глазами",
+   "use": "удивление, «чего?»"
+  },
+  {
+   "id": "5443056335333666272",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 16,
+   "alt": "😭",
+   "pic": "краб плачет ручьями",
+   "use": "грусть, жалко"
+  },
+  {
+   "id": "5443112247217926429",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 23,
+   "alt": "⛔",
+   "pic": "краб под полосой загрузки",
+   "use": "ждём, грузится, долго"
+  },
+  {
+   "id": "5443106826969198013",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 24,
+   "alt": "🪫",
+   "pic": "краб лежит под пустой батарейкой",
+   "use": "устал, сил нет, сел заряд"
+  },
+  {
+   "id": "5463310649482326815",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 25,
+   "alt": "🚨",
+   "pic": "краб-мигалка, тревога",
+   "use": "тревога, срочно, опасность"
+  },
+  {
+   "id": "5447155396286394628",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 26,
+   "alt": "🍕",
+   "pic": "краб держит пиццу",
+   "use": "еда, награда, отдых"
+  },
+  {
+   "id": "5443061343265534145",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 27,
+   "alt": "📄",
+   "pic": "краб с документом",
+   "use": "документ, бумаги, инструкция"
+  },
+  {
+   "id": "5447530591744469953",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 29,
+   "alt": "🤡",
+   "pic": "краб в клоунском колпаке",
+   "use": "клоунада, нелепо"
+  },
+  {
+   "id": "5445070301333334849",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 30,
+   "alt": "🤔",
+   "pic": "краб у доски с вопросом",
+   "use": "загадка, непонятно"
+  },
+  {
+   "id": "5447346878813349305",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 32,
+   "alt": "😕",
+   "pic": "краб с вопросом над головой",
+   "use": "сомнение, «а как это?»"
+  },
+  {
+   "id": "5440731190363467290",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 36,
+   "alt": "🦀",
+   "pic": "краб с флагом Китая",
+   "use": "китайская нейросеть или компания"
+  },
+  {
+   "id": "5442783063744491039",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 37,
+   "alt": "🍿",
+   "pic": "краб с попкорном",
+   "use": "смотрим, чем кончится, драма"
+  },
+  {
+   "id": "5442747814947892678",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 39,
+   "alt": "🔍",
+   "pic": "краб-детектив в шляпе",
+   "use": "расследование, нашли, раскопали"
+  },
+  {
+   "id": "5442883054878110261",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 40,
+   "alt": "💻",
+   "pic": "краб за ноутбуком",
+   "use": "работа, код, компьютер"
+  },
+  {
+   "id": "5447633580765263168",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 41,
+   "alt": "⚡",
+   "pic": "краб с молнией, мчится",
+   "use": "быстро, мгновенно"
+  },
+  {
+   "id": "5447286534522838782",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 43,
+   "alt": "💻",
+   "pic": "краб у экрана GO",
+   "use": "запуск, погнали, старт"
+  },
+  {
+   "id": "5442720258437720432",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 46,
+   "alt": "😄",
+   "pic": "краб радостно показывает язык",
+   "use": "весело, дурачится"
+  },
+  {
+   "id": "5442716985672643881",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 47,
+   "alt": "🤷",
+   "pic": "краб под вывеской 404",
+   "use": "сломалось, не найдено, пропало"
+  },
+  {
+   "id": "5447462014001655785",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 48,
+   "alt": "🎧",
+   "pic": "краб-диджей в наушниках",
+   "use": "музыка, звук, песня"
+  },
+  {
+   "id": "5447289171632764189",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 55,
+   "alt": "✅",
+   "pic": "краб с табличкой PASS",
+   "use": "прошёл проверку, получилось"
+  },
+  {
+   "id": "5447453677470132128",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 56,
+   "alt": "❌",
+   "pic": "краб с табличкой FAIL",
+   "use": "провал, не вышло"
+  },
+  {
+   "id": "5447622306476106421",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 57,
+   "alt": "👌",
+   "pic": "краб с табличкой OK",
+   "use": "ок, годится"
+  },
+  {
+   "id": "5447398744838416807",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 58,
+   "alt": "👍",
+   "pic": "краб с табличкой +1",
+   "use": "плюс один, согласен, добавили"
+  },
+  {
+   "id": "5447661098620724885",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 59,
+   "alt": "👎",
+   "pic": "краб с табличкой −1",
+   "use": "минус один, потеряли"
+  },
+  {
+   "id": "5442754472147201766",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 62,
+   "alt": "😴",
+   "pic": "краб спит в ночном колпаке",
+   "use": "сон, скучно, ночь"
+  },
+  {
+   "id": "5443155738056767989",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 66,
+   "alt": "🚀",
+   "pic": "краб взлетает",
+   "use": "рост, взлёт, запуск"
+  },
+  {
+   "id": "5442751405540554967",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 67,
+   "alt": "🥳",
+   "pic": "краб в конфетти",
+   "use": "праздник, ура"
+  },
+  {
+   "id": "5447119679338361809",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 69,
+   "alt": "✅",
+   "pic": "краб с табличкой YES",
+   "use": "да!"
+  },
+  {
+   "id": "5447449897898910773",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 70,
+   "alt": "🚫",
+   "pic": "краб с табличкой NO",
+   "use": "нет, отказ, запрет"
+  },
+  {
+   "id": "5442764754298907578",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 71,
+   "alt": "✅",
+   "pic": "краб с зелёной галочкой",
+   "use": "готово, сделано"
+  },
+  {
+   "id": "5442777437337334957",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 72,
+   "alt": "❌",
+   "pic": "серый грустный краб с красным крестиком",
+   "use": "провал, отменили"
+  },
+  {
+   "id": "5447372713041636871",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 73,
+   "alt": "🚨",
+   "pic": "краб перед экраном с ошибкой",
+   "use": "ошибка, сбой, всё сломалось"
+  },
+  {
+   "id": "5442819077045266159",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 77,
+   "alt": "❗",
+   "pic": "краб с восклицательным знаком",
+   "use": "внимание, важно"
+  },
+  {
+   "id": "5454177654930450480",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 78,
+   "alt": "🚫",
+   "pic": "краб с табличкой BAN",
+   "use": "бан, блокировка, запрет"
+  },
+  {
+   "id": "5443147977050862941",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 82,
+   "alt": "🐞",
+   "pic": "краб и божья коровка-баг",
+   "use": "баг, ошибка в коде"
+  },
+  {
+   "id": "5442932627390642156",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 83,
+   "alt": "😎",
+   "pic": "краб в чёрных очках с табличкой YOLO",
+   "use": "дерзко, круто, «а почему бы и нет»"
+  },
+  {
+   "id": "5443023689287248544",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 85,
+   "alt": "🫡",
+   "pic": "краб с клавишей F",
+   "use": "соболезнуем, «press F»"
+  },
+  {
+   "id": "5443117719006260077",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 90,
+   "alt": "🥈",
+   "pic": "краб на втором месте пьедестала",
+   "use": "второе место, почти победил, рейтинг"
+  },
+  {
+   "id": "5454312018687338719",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 92,
+   "alt": "👀",
+   "pic": "краб смотрит в терминал с кодом",
+   "use": "программирование, вайбкодинг"
+  },
+  {
+   "id": "5447450228611392033",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 93,
+   "alt": "💻",
+   "pic": "краб перед экраном HACK",
+   "use": "взлом, хакеры, уязвимость"
+  },
+  {
+   "id": "5447213700467436155",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 97,
+   "alt": "🔥",
+   "pic": "краб у горящего сервера",
+   "use": "сервер упал, перегрузка"
+  },
+  {
+   "id": "5447472038455321646",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 101,
+   "alt": "🤯",
+   "pic": "у краба взрывается голова",
+   "use": "взрыв мозга, невероятно"
+  },
+  {
+   "id": "5447345680517475999",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 102,
+   "alt": "📖",
+   "pic": "краб читает книгу",
+   "use": "учёба, читать, гайд"
+  },
+  {
+   "id": "5447104002707727512",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 103,
+   "alt": "🗑",
+   "pic": "краб на клавише удаления",
+   "use": "удалили, стёрли"
+  },
+  {
+   "id": "5447550129550700477",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 109,
+   "alt": "😈",
+   "pic": "краб с рожками и красными глазами",
+   "use": "хитро, коварно"
+  },
+  {
+   "id": "5447116140285307217",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 115,
+   "alt": "🔴",
+   "pic": "краб в пиджаке под табличкой LIVE",
+   "use": "прямой эфир, трансляция"
+  },
+  {
+   "id": "5445195984961318441",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 117,
+   "alt": "💀",
+   "pic": "краб с крестиками вместо глаз и цветком",
+   "use": "умер, RIP, конец"
+  },
+  {
+   "id": "5447585846498731381",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 120,
+   "alt": "😱",
+   "pic": "испуганный краб с «!»",
+   "use": "страшно, жутко, испуг"
+  },
+  {
+   "id": "5447424780930164824",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 121,
+   "alt": "🗿",
+   "pic": "краб-статуя на постаменте",
+   "use": "невозмутимо, каменное лицо"
+  },
+  {
+   "id": "5447432795339140512",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 133,
+   "alt": "📸",
+   "pic": "краб с фотоаппаратом и фото",
+   "use": "фото, картинки, снимки"
+  },
+  {
+   "id": "5447251075272844413",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 135,
+   "alt": "🔔",
+   "pic": "краб под счётчиком 99+",
+   "use": "куча уведомлений, наплыв"
+  },
+  {
+   "id": "5447432941368027158",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 143,
+   "alt": "💵",
+   "pic": "краб с пачкой денег",
+   "use": "деньги, цена, дорого, заработок (не «бесплатно»)"
+  },
+  {
+   "id": "5456262685458997363",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 145,
+   "alt": "💳",
+   "pic": "краб у кассы с картой",
+   "use": "оплата, платная подписка, покупка"
+  },
+  {
+   "id": "5456190143461368047",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 149,
+   "alt": "🗑",
+   "pic": "краб выглядывает из мусорного бака",
+   "use": "на свалку, мусор"
+  },
+  {
+   "id": "5447446500579778812",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 167,
+   "alt": "😎",
+   "pic": "краб в очках под надписью VIBE CODE",
+   "use": "вайбкодинг"
+  },
+  {
+   "id": "5442866665282908622",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 171,
+   "alt": "🎅",
+   "pic": "краб в новогоднем колпаке",
+   "use": "Новый год, декабрь, праздники"
+  },
+  {
+   "id": "5217679859211350552",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 175,
+   "alt": "🎉",
+   "pic": "краб под табличкой 2027",
+   "use": "следующий год, будущее"
+  },
+  {
+   "id": "5215458996047098020",
+   "kind": "crab",
+   "pack": "itrower_claude_by_claude_by_itrower_bot",
+   "n": 176,
+   "alt": "🎄",
+   "pic": "краб-ёлка",
+   "use": "Новый год"
+  }
+ ]
+}

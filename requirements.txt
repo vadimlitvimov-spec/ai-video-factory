@@ -1,0 +1,25 @@
+# AI Video Factory («Цех») — Complete Base Python Dependencies
+# Installed automatically by ./install.sh and Dockerfile into /opt/video-factory/venv.
+
+# Web API & Control Room (core + image-studio)
+fastapi>=0.115.0,<1.0
+uvicorn[standard]>=0.32.0,<1.0
+pydantic>=2.9.0,<3.0
+httpx>=0.27.0,<1.0
+psycopg[binary]>=3.2.0,<4.0
+
+# Browser automation & donor ingestion
+playwright>=1.49.0,<2.0
+yt-dlp>=2025.1.1
+
+# Media, imaging & numeric processing
+pillow>=10.4.0,<13.0
+numpy>=1.26.0,<3.0
+scipy>=1.13.0,<2.0
+
+# Local MiniLM ONNX RAG (writer_rag.py + graphics_rag.py)
+onnxruntime>=1.19.0,<2.0
+tokenizers>=0.20.0,<1.0
+
+# Testing
+pytest>=8.3.0,<10.0

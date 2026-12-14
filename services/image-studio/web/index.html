@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Генерация изображений — Цех</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="viewer.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="layout.js" defer></script>
+</head>
+<body>
+  <div class="studio">
+    <form id="generation-form" class="side" aria-label="Создать изображение">
+      <header class="side-head">
+        <h1>Генерация изображений</h1>
+        <span class="badge" title="Модель генерации"><strong id="model-name">RealVisXL V5.0</strong></span>
+      </header>
+
+      <div class="side-body">
+        <section class="block">
+          <span class="label">Модель</span>
+          <div class="model-grid" data-seg="model" role="group" aria-label="Модель генерации">
+            <button type="button" data-value="qwen"><strong>Qwen Edit</strong><span>По фото · 18+</span></button>
+            <button type="button" data-value="krea"><strong>Krea 2</strong><span>~5 с · живое фото · 18+</span></button>
+            <button type="button" data-value="chroma"><strong>Chroma</strong><span>Без цензуры · текст</span></button>
+            <button type="button" data-value="hunyuan"><strong>Hunyuan 3</strong><span>80B · по фото · долго</span></button>
+          </div>
+          <select id="model" name="model" class="visually-hidden" tabindex="-1" aria-hidden="true"><option value="qwen">Qwen-Image-Edit 2511</option><option value="krea">Krea 2 Turbo</option><option value="chroma">Chroma1-HD</option><option value="hunyuan">HunyuanImage 3.0</option></select>
+          <p id="model-note" class="hint"></p>
+        </section>
+
+        <section id="task-section" class="block">
+          <span class="label">Задача</span>
+          <div class="seg" data-seg="task-mode" role="group" aria-label="Задача"><button type="button" data-value="generate">По промпту</button><button type="button" data-value="swap" title="Героиня с фото 1 в позе, одежде и сцене кадра с фото 2">Перенос на кадр</button></div>
+          <select id="task-mode" class="visually-hidden" tabindex="-1" aria-hidden="true"><option value="generate">По промпту</option><option value="swap">Перенос на кадр</option></select>
+          <p id="swap-note" class="hint" hidden>Фото 1 — героиня, фото 2 — кадр. С кадра берутся поза, одежда, фон и свет, с героини — лицо и волосы. Промпт не нужен, размер — как у кадра.</p>
+        </section>
+
+        <section class="block">
+          <div class="block-head">
+            <label for="prompt" class="label">Промпт</label>
+            <div class="prompt-tools"><span id="prompt-length" class="hint">0 / 2 500</span><button id="enhance" class="link-button" type="button">✧ Улучшить промт</button></div>
+          </div>
+          <button id="template-transfer" class="template-button" type="button" title="Вставить готовый промпт: героиня с фото 1 повторяет позу, одежду, мимику и сцену с фото 2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/></svg><span><strong>Героиня с фото 1 в образе с фото 2</strong><small>Поза, одежда, мимика, ракурс и фон — со второго фото</small></span></button>
+          <textarea id="prompt" name="prompt" class="input prompt-input" rows="5" minlength="3" maxlength="2500" required placeholder="Опишите героя, место, свет и настроение…"></textarea>
+          <div id="enhance-error" class="field-error" role="alert" hidden></div>
+          <section id="enhance-review" class="enhance-review" aria-label="Предпросмотр улучшенного промта" hidden>
+            <div class="block-head"><strong>Предложение улучшателя</strong><button id="enhance-dismiss" class="icon-button" type="button" aria-label="Закрыть предложение">×</button></div>
+            <p class="hint">Добавления выделены цветом. Примените текст, если он сохраняет вашу идею.</p>
+            <div id="enhance-diff" class="prompt-diff"></div>
+            <details class="original-details"><summary>Посмотреть исходный текст</summary><p id="enhance-original"></p></details>
+            <button id="enhance-apply" class="btn btn-outline" type="button">Применить улучшение</button>
+          </section>
+          <button id="prompt-restore" class="link-button" type="button" hidden>↶ Вернуть исходный промт</button>
+        </section>
+
+        <section class="block">
+          <span class="label" id="aspect-title">Формат</span>
+          <fieldset class="aspect-fieldset" aria-labelledby="aspect-title"><div class="aspect-options">
+            <label class="aspect-option"><input type="radio" name="aspect" value="1:1" checked><span class="aspect-content"><i style="width:18px;height:18px"></i>1:1</span></label>
+            <label class="aspect-option"><input type="radio" name="aspect" value="4:3"><span class="aspect-content"><i style="width:21px;height:16px"></i>4:3</span></label>
+            <label class="aspect-option"><input type="radio" name="aspect" value="3:4"><span class="aspect-content"><i style="width:16px;height:21px"></i>3:4</span></label>
+            <label class="aspect-option"><input type="radio" name="aspect" value="16:9"><span class="aspect-content"><i style="width:24px;height:14px"></i>16:9</span></label>
+            <label class="aspect-option"><input type="radio" name="aspect" value="9:16"><span class="aspect-content"><i style="width:13px;height:23px"></i>9:16</span></label>
+          </div></fieldset>
+        </section>
+
+        <div class="block-row">
+          <section class="block">
+            <span class="label">Количество</span>
+            <div class="seg" data-seg="image-count" role="group" aria-label="Количество изображений"><button type="button" data-value="1">1</button><button type="button" data-value="2">2</button><button type="button" data-value="3">3</button><button type="button" data-value="4">4</button></div>
+            <select id="image-count" name="count" class="visually-hidden" tabindex="-1" aria-hidden="true"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+          </section>
+          <section class="block">
+            <span class="label">Размер</span>
+            <div class="seg" data-seg="resolution" role="group" aria-label="Разрешение"><button type="button" data-value="base" title="Базовое разрешение, около 1 Мп">1 Мп</button><button type="button" data-value="2x" title="Увеличение ×2 после генерации">×2</button></div>
+            <select id="resolution" name="resolution" class="visually-hidden" tabindex="-1" aria-hidden="true"><option value="base">1 Мп · базовое</option><option value="2x">Увеличение ×2</option></select>
+          </section>
+        </div>
+
+        <section class="block">
+          <div class="block-head"><span class="label">Режим</span><span id="quality-hint" class="hint"></span></div>
+          <div class="seg" data-seg="quality" role="group" aria-label="Режим генерации"><button type="button" data-value="fast">Быстро</button><button type="button" data-value="full">Качество</button></div>
+          <select id="quality" name="quality" class="visually-hidden" tabindex="-1" aria-hidden="true"><option value="fast">Быстро</option><option value="full">Качество</option></select>
+        </section>
+
+        <section id="lora-section" class="block">
+          <div id="nsfw-field" class="slider-field">
+            <div class="block-head"><label for="nsfw-strength" class="label">18+ LoRA</label><output id="nsfw-strength-value" for="nsfw-strength">Выкл.</output></div>
+            <input id="nsfw-strength" type="range" min="0" max="1.5" step="0.05" value="0">
+          </div>
+          <div id="realism-field" class="slider-field">
+            <div class="block-head"><label for="realism-strength" class="label">Реализм LoRA</label><output id="realism-strength-value" for="realism-strength">80%</output></div>
+            <input id="realism-strength" type="range" min="0" max="1.5" step="0.05" value="0.8">
+          </div>
+          <p class="hint">0 — выключено. Обычно хватает 80–100 %.</p>
+        </section>
+
+        <section id="references-section" class="block">
+          <div class="block-head"><span class="label" id="references-title">Референсы</span><span id="references-count" class="hint">0 / 3</span></div>
+          <div class="ref-grid">
+            <div id="references" class="references"></div>
+            <button id="reference-add" class="upload-area" type="button" title="Добавить изображения: до 6 · JPG, PNG, WebP · до 8 МБ каждое"><span class="upload-plus" aria-hidden="true">+</span><span class="upload-text">Добавить</span></button>
+          </div>
+          <input id="reference-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+          <input id="reference-replace" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <p class="hint">До 3 фото героини или сцены: модель держит по ним внешность. JPG, PNG, WebP до 8 МБ.</p>
+          <div id="reference-error" class="field-error" role="alert" hidden></div>
+        </section>
+
+        <details class="advanced" id="advanced">
+          <summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>Тонкие настройки</span><svg class="i chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="advanced-body">
+            <div class="fields-3">
+              <div class="field"><label for="seed">Seed</label><input id="seed" name="seed" class="input" inputmode="numeric" type="number" min="0" max="9007199254740991" step="1" placeholder="Случайный"></div>
+              <div class="field"><label for="steps">Шаги</label><input id="steps" class="input" type="number" min="4" max="60" step="1" placeholder="Авто"></div>
+              <div class="field"><label for="cfg">CFG</label><input id="cfg" class="input" type="number" min="1" max="10" step="0.5" placeholder="Авто" title="Следование промпту"></div>
+            </div>
+            <p class="hint">Пустые поля — значения, подобранные под модель и режим.</p>
+            <div id="negative-field" class="field"><label for="negative-prompt">Исключить из изображения</label><textarea id="negative-prompt" class="input" rows="2" maxlength="2000" placeholder="Что исключить из изображения">deformed, bad anatomy, extra fingers, low quality, watermark, text</textarea></div>
+            <div class="field">
+              <span class="field-label">Формат файла</span>
+              <div class="seg" data-seg="format" role="group" aria-label="Формат файла"><button type="button" data-value="png">PNG</button><button type="button" data-value="jpeg">JPEG</button><button type="button" data-value="webp">WebP</button></div>
+              <select id="format" name="format" class="visually-hidden" tabindex="-1" aria-hidden="true"><option value="png">PNG</option><option value="jpeg">JPEG</option><option value="webp">WebP</option></select>
+            </div>
+            <div class="note-box"><p id="gpu-runtime-limit">Аварийный лимит времени и бюджета остаётся включён.</p><p>Эротические изображения — только с совершеннолетними. Качество анатомии не гарантируется.</p></div>
+          </div>
+        </details>
+      </div>
+
+      <footer class="side-foot">
+        <div id="form-error" class="field-error" role="alert" hidden></div>
+        <button id="generate" class="btn btn-primary generate-button" type="submit" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/></svg><span id="generate-label">Сгенерировать</span><kbd>Ctrl+Enter</kbd></button>
+        <p id="dimensions" class="hint dimensions">1024 × 1024 пикс.</p>
+        <p id="generate-hint" class="generate-hint">Сначала нажмите «Запустить GPU».</p>
+      </footer>
+    </form>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="seg seg-tabs" data-seg="gallery-filter" role="group" aria-label="Фильтр истории"><button type="button" data-value="all">Все</button><button type="button" data-value="completed">Готовые</button><button type="button" data-value="failed">С ошибкой</button><button type="button" data-value="cancelled">Отменённые</button></div>
+        <select id="gallery-filter" class="visually-hidden" tabindex="-1" aria-hidden="true"><option value="all">Всё</option><option value="completed">Готовые</option><option value="failed">С ошибкой</option><option value="cancelled">Отменённые</option></select>
+        <span class="counts"><span id="gallery-count">0 изображений</span> · <span id="history-count">0</span> генераций</span>
+        <div class="topbar-tools">
+          <div class="seg seg-icons" data-seg="gallery-density" role="group" aria-label="Размер плиток"><button type="button" data-value="comfortable" title="Крупнее"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button><button type="button" data-value="compact" title="Компактно"><svg class="i" viewBox="0 0 24 24"><path d="M3 3h4v4H3zM10 3h4v4h-4zM17 3h4v4h-4zM3 10h4v4H3zM10 10h4v4h-4zM17 10h4v4h-4zM3 17h4v4H3zM10 17h4v4h-4zM17 17h4v4h-4z"/></svg></button></div>
+          <select id="gallery-density" class="visually-hidden" tabindex="-1" aria-hidden="true"><option value="comfortable">Крупнее</option><option value="compact">Компактно</option></select>
+          <button id="refresh" class="btn btn-ghost btn-icon" type="button" aria-label="Обновить историю" title="Обновить"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></button>
+        </div>
+
+        <section class="gpu-card" aria-labelledby="gpu-label">
+          <span id="gpu-dot" class="state-dot"></span>
+          <div class="gpu-info">
+            <div class="gpu-line"><strong id="gpu-label">Подключение к службе</strong><span id="gpu-price" class="hint">Проверяем тариф GPU</span></div>
+            <p id="gpu-message" class="hint">Проверяем состояние генерации…</p>
+            <div class="gpu-meter" id="gpu-meter" hidden><i id="gpu-budget-bar"></i></div>
+            <small id="gpu-budget" class="hint" hidden></small>
+            <small id="gpu-control-mode" class="visually-hidden">Отключение — вручную</small>
+          </div>
+          <div class="gpu-actions"><button id="gpu-start" class="btn btn-brand" type="button" disabled><svg class="i" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>Запустить GPU</button><button id="gpu-stop" class="btn btn-outline" type="button" disabled><svg class="i" viewBox="0 0 24 24"><path d="M18.4 6.6a9 9 0 1 1-12.8 0M12 2v10"/></svg>Отключить</button></div>
+        </section>
+      </header>
+
+      <div class="content">
+        <div id="setup-notice" class="notice" hidden></div>
+        <div id="connection-error" class="notice notice-error" role="alert" hidden></div>
+
+        <section id="queue-section" class="queue-card" aria-labelledby="queue-title" hidden>
+          <div class="queue-head"><h2 id="queue-title">Генерируется</h2><span id="queue-count" class="hint"></span></div>
+          <div id="queue" class="queue-list" aria-live="polite"></div>
+        </section>
+
+        <section class="history-section" aria-label="Галерея">
+          <div id="gallery" class="gallery" data-density="comfortable"></div>
+          <div id="history-empty" class="history-empty">Создайте первое изображение — оно появится здесь вместе с параметрами и промтом.</div>
+          <div id="history-paging" class="history-paging" hidden><button id="history-more" class="btn btn-outline" type="button">Показать ещё</button><p class="hint">Более ранние результаты сохранены на сервере.</p></div>
+          <div id="history-error" class="field-error" role="alert" hidden></div>
+          <p class="storage-note">Результаты сохраняются после отключения GPU. <span id="disk-cost-note">Постоянный диск 100 GB продолжает оплачиваться.</span></p>
+        </section>
+
+        <section class="legacy-preview" hidden inert aria-hidden="true">
+          <h2 id="preview-title">Ваш результат</h2><span id="preview-meta"></span>
+          <div id="preview-stage">
+            <div id="preview-empty"></div>
+            <button id="preview-open-image" type="button" hidden><img id="preview-image" alt="" hidden></button>
+            <div id="preview-failure" hidden><h3 id="preview-failure-title"></h3><p id="preview-failure-message"></p><button id="preview-retry" type="button">Вернуть параметры в форму</button></div>
+            <div id="preview-loading" hidden><strong id="preview-loading-title"></strong><span id="preview-loading-detail"></span></div>
+          </div>
+          <div id="preview-actions" hidden><p id="preview-prompt"></p><button id="preview-reuse" type="button">Повторить параметры</button><button id="preview-open" type="button">Открыть</button><a id="preview-download" download>Скачать</a></div>
+          <div id="preview-thumbnails" hidden></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="image-viewer" class="image-viewer" aria-labelledby="viewer-title" aria-describedby="viewer-help">
+    <div class="viewer-canvas">
+      <div class="viewer-navigation" role="group" aria-label="Навигация по изображениям"><button id="viewer-prev" class="icon-button" type="button" aria-label="Предыдущее изображение" title="Предыдущее изображение">‹</button><span id="viewer-position" aria-live="polite"></span><button id="viewer-next" class="icon-button" type="button" aria-label="Следующее изображение" title="Следующее изображение">›</button></div>
+      <div id="viewer-stage" class="viewer-stage" aria-label="Изображение. Для перемещения перетащите его мышью или пальцем.">
+        <img id="viewer-image" class="viewer-image" alt="" draggable="false" hidden>
+        <div id="viewer-loading" class="viewer-message" role="status"><span class="spinner" aria-hidden="true"></span><p>Загружаем изображение…</p></div>
+        <div id="viewer-error" class="viewer-message" role="alert" hidden><strong>Изображение не загрузилось</strong><p>Проверьте подключение и доступ к Цеху. Файл мог быть удалён.</p><button id="viewer-retry" class="btn btn-outline" type="button">Повторить загрузку</button></div>
+      </div>
+      <footer class="viewer-footer"><div class="viewer-tools" role="group" aria-label="Масштаб изображения"><button id="viewer-zoom-out" class="btn btn-outline viewer-zoom" type="button" aria-label="Уменьшить масштаб" title="Уменьшить (−)" disabled>−</button><output id="viewer-scale" aria-label="Текущий масштаб" aria-live="polite">—</output><button id="viewer-zoom-in" class="btn btn-outline viewer-zoom" type="button" aria-label="Увеличить масштаб" title="Увеличить (+)" disabled>+</button><span class="viewer-divider" aria-hidden="true"></span><button id="viewer-fit" class="btn btn-outline" type="button" title="Вписать в окно (0)" disabled>Вписать</button><button id="viewer-actual" class="btn btn-outline" type="button" title="Один пиксель изображения — один CSS-пиксель (1)" disabled>1:1</button></div><p id="viewer-help">Колесо — масштаб · перетаскивание — перемещение · + / − / 0 · Esc — закрыть</p><p class="viewer-touch-help">Разведите пальцы для увеличения, перетащите изображение для перемещения.</p></footer>
+    </div>
+    <aside class="viewer-inspector" aria-label="Сведения об изображении">
+      <header class="viewer-header"><div class="viewer-heading"><span class="eyebrow">Результат</span><h2 id="viewer-title">Просмотр изображения</h2><p id="viewer-meta"></p></div><button id="viewer-close" class="viewer-close icon-button" type="button" aria-label="Закрыть просмотр изображения" title="Закрыть (Esc)">×</button></header>
+      <div class="viewer-info">
+        <section class="viewer-info-section" aria-labelledby="viewer-prompt-title"><h3 id="viewer-prompt-title">Промпт</h3><p id="viewer-prompt" class="viewer-prompt"></p></section>
+        <section class="viewer-info-section" aria-labelledby="viewer-refs-title"><h3 id="viewer-refs-title">Референсы</h3><div id="viewer-refs" class="viewer-refs"></div></section>
+        <section class="viewer-info-section" aria-labelledby="viewer-details-title"><h3 id="viewer-details-title">Параметры</h3><dl id="viewer-details" class="viewer-details"></dl></section>
+      </div>
+      <div class="viewer-actions">
+        <div id="viewer-action-error" class="field-error" role="alert" hidden></div>
+        <button id="viewer-reuse" class="btn btn-primary" type="button">↶ Повторить параметры</button>
+        <div class="viewer-secondary-actions"><button id="viewer-use-reference" class="btn btn-outline" type="button">＋ В референсы</button><a id="viewer-download" class="btn btn-outline" download>Скачать ↓</a></div>
+      </div>
+    </aside>
+  </dialog>
+  <dialog id="stop-dialog" class="action-dialog"><form method="dialog"><div class="dialog-head"><h2>Отключить GPU</h2><button class="icon-button" value="close" aria-label="Закрыть">×</button></div><p id="stop-dialog-message">Вычислительный ресурс будет освобождён. Сохранённые изображения и модели останутся доступны.</p><p class="hint">Постоянный диск 100 GB продолжит оплачиваться.</p><div id="stop-dialog-error" class="field-error" role="alert" hidden></div><div class="dialog-actions"><button class="btn btn-outline" value="close">Вернуться</button><button id="stop-drain" class="btn btn-outline" type="button">После завершения очереди</button><button id="stop-cancel" class="btn btn-danger" type="button">Отменить задачи и отключить</button></div></form></dialog>
+  <dialog id="delete-dialog" class="action-dialog"><form method="dialog"><div class="dialog-head"><h2>Удалить результат?</h2><button class="icon-button" value="close" aria-label="Закрыть">×</button></div><p>Изображения этой генерации и запись в истории будут удалены. Скачайте нужные файлы заранее.</p><div id="delete-dialog-error" class="field-error" role="alert" hidden></div><div class="dialog-actions"><button class="btn btn-outline" value="close">Оставить</button><button id="delete-confirm" class="btn btn-danger" type="button">Удалить</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

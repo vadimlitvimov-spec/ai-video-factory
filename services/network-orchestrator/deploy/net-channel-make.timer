@@ -1,0 +1,12 @@
+[Unit]
+Description=Account network schedule: the Telegram channel's agents
+
+[Timer]
+OnCalendar=*-*-* *:05/10:00 Europe/Moscow
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=false
+Unit=net-channel-make.service
+
+[Install]
+WantedBy=timers.target

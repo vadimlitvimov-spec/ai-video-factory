@@ -1,0 +1,10 @@
+[Unit]
+Description=Account network: the owner acted in «Канал» (approve, rewrite, new topic, preview, story)
+
+[Path]
+# the panel writes only control/
+PathChanged=/srv/video-factory/network/control/channel.json
+Unit=net-channel.service
+
+[Install]
+WantedBy=multi-user.target

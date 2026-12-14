@@ -1,0 +1,12 @@
+# AI Video Factory («Цех») — Optional Local ML / Speech / Face-Restore Dependencies
+# Install after requirements.txt if running local transcription (faster-whisper / WhisperX),
+# OpenCV frame inspection, or face restoration:
+#   /opt/video-factory/venv/bin/pip install -r requirements-ml.txt
+
+av>=13.0.0
+faster-whisper>=1.1.0
+opencv-python-headless>=4.10.0
+torch>=2.4.0
+torchvision>=0.19.0
+torchaudio>=2.4.0
+whisperx>=3.3.0

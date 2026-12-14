@@ -1,0 +1,88 @@
+{
+  "pipeline": "lite",
+  "scriptwriter": {
+    "engine": "gpt",
+    "model": "gpt-5.4",
+    "effort": "high"
+  },
+  "producer": {
+    "engine": "gpt",
+    "model": "gpt-5.4",
+    "effort": "high"
+  },
+  "critic": {
+    "engine": "gpt",
+    "model": "gpt-5.4",
+    "effort": "medium"
+  },
+  "codex": {
+    "version": "0.160.0",
+    "home": "/var/lib/video-factory/codex-own-broll"
+  },
+  "claude": {
+    "version": "2.1.303",
+    "home": "/var/lib/video-factory/claude-own-broll",
+    "accounts": [
+      {
+        "name": "agy-acc-1",
+        "home": "/var/lib/video-factory/agy-acc-1",
+        "label": "your-account@example.com",
+        "plan": "pro"
+      }
+    ],
+    "pool_accounts": [
+      {
+        "name": "agy-acc-1",
+        "home": "/var/lib/video-factory/agy-acc-1",
+        "label": "your-account@example.com",
+        "plan": "pro"
+      }
+    ],
+    "enabled": true,
+    "limit_check": true,
+    "take_rules": {
+      "enabled": true,
+      "week_left_min": 9,
+      "window_left_min": 90,
+      "agy": {
+        "week_left_min": 8,
+        "window_left_min": 45
+      }
+    },
+    "studio_scenes_fresh_window": false,
+    "studio_scenes_next_window": false,
+    "studio_part2_other_account": false,
+    "studio_pipeline": 2
+  },
+  "agy": {
+    "version": "1.5.22",
+    "model": "gemini-2.5-pro",
+    "models": {},
+    "efforts": {
+      "low": "low",
+      "medium": "medium",
+      "high": "high"
+    }
+  },
+  "agy_roles": {
+    "gift": "medium",
+    "caption-agent": "medium",
+    "caption-agent-fix": "medium",
+    "donor-screen": "low"
+  },
+  "agy_default_level": "medium",
+  "agy_reserve_week": 35,
+  "agy_reserve_roles": [
+    "donor-screen",
+    "donor-heard",
+    "feed-card",
+    "feed-visual",
+    "feed-rank"
+  ],
+  "gpt_off": false,
+  "script_critic": false,
+  "first_sources": false,
+  "sfx": true,
+  "cover": true,
+  "note": "Copy to services/broll-engine/engine.json (done automatically by install.sh) and update claude.accounts / pool_accounts with your own signed-in CLI accounts."
+}

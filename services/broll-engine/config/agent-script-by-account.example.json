@@ -1,0 +1,6 @@
+{
+  "_comment": "Optional per-account scriptwriter prompt profile overrides.",
+  "creator-alpha": "agent-script-custom",
+  "creator-beta": "agent-script-custom",
+  "miss": "agent-script-custom"
+}

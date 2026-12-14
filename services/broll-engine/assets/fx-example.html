@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>FX example</title>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/fx.js"></script>
+<link rel="stylesheet" href="assets/shot.css">
+<link rel="stylesheet" href="assets/fx.css">
+<style>
+@font-face{font-family:Inter;src:url('assets/fonts/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215}
+@font-face{font-family:Inter;src:url('assets/fonts/inter-cyrillic-wght-normal.woff2') format('woff2');font-weight:100 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fcf4ec}
+body{font-family:Inter,sans-serif;color:#141414;-webkit-font-smoothing:antialiased}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+.clip{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.card{position:absolute;background:#fff;border-radius:28px;box-shadow:0 18px 40px rgba(25,30,37,.18),0 3px 10px rgba(25,30,37,.10)}
+</style>
+<script src="assets/cuts.js"></script>
+</head>
+<body>
+<!-- Accent pieces from the Mozg Short tVGMNT6CMS0 (owner's request 2026-10-02), in our palette.
+     s01 (S): hook with a competitor price crossed out and our «0 ₽»; pill label under the object.
+     s02 (S): a result appears with a short sparkle burst and its pill label.
+     c3  (V): kinetic word list — each word lands on its own spoken word (anchors from timing).
+     cta (V): full-screen CTA card of the owner's CTA «А полный разбор выложил у себя в Телеграме» (2026-10-05):
+              blue Telegram icon (FX.cta draws it into .cta-tg), ПОЛНЫЙ / РАЗБОР / у меня в Телеграме; positions from
+              fx.css, the caption band y 1410..1560 free; no bookmark or flag. -->
+<div id="root" data-composition-id="main" data-start="0" data-duration="12.0000" data-width="1080" data-height="1920">
+  <div id="base" class="clip bg-main" data-start="0" data-duration="12.0000" data-track-index="0" data-fullspan="true"></div>
+
+  <div id="s01" class="clip" data-start="0.0000" data-duration="3.0000" data-track-index="1">
+    <div id="s01-card" class="card" style="left:190px;top:110px;width:700px;height:400px">
+      <div style="position:absolute;left:0;top:110px;width:700px;text-align:center;font-size:110px;font-weight:800;letter-spacing:-4px">Gamma</div>
+    </div>
+    <div id="s01-price" class="pill" style="left:540px;top:550px;font-size:60px;padding:18px 40px">
+      <span class="strikable">$20 / мес<i class="fx-strike"></i></span>
+    </div>
+    <div id="s01-free" class="pill coral" style="left:540px;top:670px;font-size:110px;padding:20px 56px;font-weight:800">0 ₽</div>
+  </div>
+
+  <div id="s02" class="clip" data-start="3.0000" data-duration="2.5000" data-track-index="1">
+    <div id="s02-card" class="card" style="left:150px;top:170px;width:780px;height:440px;background:#132a2a">
+      <div style="position:absolute;left:56px;top:150px;font-size:72px;font-weight:800;letter-spacing:-3px;color:#fff">Launch with clarity.</div>
+    </div>
+    <div id="s02-pill" class="pill" style="left:540px;top:660px">Pitch deck</div>
+  </div>
+
+  <div id="c3" class="clip" data-start="5.5000" data-duration="3.0000" data-track-index="1">
+    <div id="c3-list" class="klist dark"><div class="klist-grid"></div></div>
+  </div>
+
+  <div id="cta" class="clip" data-start="8.5000" data-duration="3.5000" data-track-index="1">
+    <div class="cta">
+      <div class="cta-grid"></div>
+      <div class="cta-tg"></div>
+      <div class="cta-line cta-kicker">ПОЛНЫЙ</div>
+      <div class="cta-line cta-key">РАЗБОР</div>
+      <div class="cta-line cta-sub">у меня в Телеграме</div>
+      <div class="cta-orb" style="left:-90px;top:120px;width:300px;height:300px"></div>
+      <div class="cta-ring" style="left:-110px;top:1580px;width:380px;height:380px"></div>
+      <div class="cta-orb" style="left:880px;top:1180px;width:180px;height:180px"></div>
+    </div>
+  </div>
+</div>
+
+<script id="obr-timing">window.T={"total":12.0,"source":"example","scenes":{"s01":{"start":0,"end":3,"duration":3},"s02":{"start":3,"end":5.5,"duration":2.5},"c3":{"start":5.5,"end":8.5,"duration":3},"cta":{"start":8.5,"end":12,"duration":3.5}}};</script>
+<script>
+(function(){
+  const tl = gsap.timeline({paused:true});
+  const S = id => window.T.scenes[id];
+  // s01: the card is visible and growing on the first frame after the cut; the price is crossed out on «перестань платить»
+  tl.fromTo('#s01-card', {scale:.86}, {scale:1, duration:.38, ease:'power3.out'}, S('s01').start);
+  FX.pill(tl, '#s01-price', S('s01').start + .25);
+  FX.strike(tl, '#s01-price', S('s01').start + .9);
+  FX.pill(tl, '#s01-free', S('s01').start + 1.4);
+  gsap.set(['#s01-price', '#s01-free', '#s02-pill'], {xPercent:-50});
+  // s02: result + sparkle burst at its corner + label
+  FX.sparkle(tl, '#s02', 900, 190, S('s02').start + .35, {n:18, seed:3});
+  FX.pill(tl, '#s02-pill', S('s02').start + .45);
+  // c3: in a real order each t is the start of its spoken word: the scene starts on the first word and the
+  // later ones are marks in timing.json — {"id":"c3","anchor":"шрифты","marks":[{"id":"w-colors","anchor":"цвета"},
+  // {"id":"w-layout","anchor":"разметку"}]} — then t: M('w-colors'), M('w-layout') with const M = id => window.T.marks[id].
+  FX.klist(tl, '#c3-list', [{text:'шрифты', t:S('c3').start + .15}, {text:'ЦВЕТА', t:S('c3').start + .7, accent:true},
+                            {text:'разметку', t:S('c3').start + 1.25}], {seed:7, top:600});
+  // cta
+  FX.cta(tl, '#cta .cta', S('cta').start, {hold:3});
+  CUTS.apply(tl);   // cuts between scenes — always last
+  window.__timelines['main'] = tl;
+})();
+</script>
+</body>
+</html>

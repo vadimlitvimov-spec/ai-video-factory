@@ -1,0 +1,10 @@
+#!/bin/bash
+# Headless turns of an own B-roll order (started by `own-broll` through systemd-run as factory).
+# Light mode (owner 2026-10-09): orders with job.json → pipeline: lite run tools/lite.py — scriptwriter, voice,
+# scout, director over the scene library, chapter builders and the crab, assembly; no lead agent, no visual critics.
+# Other orders: tools/run_gpt.py as before (the Codex thread is saved, `own-broll resume` continues it).
+if /usr/bin/python3 -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get('pipeline') == 'lite' else 1)" \
+    "/srv/video-factory/projects/own-broll-mode/jobs/$1/job.json" 2>/dev/null; then
+  exec /usr/bin/python3 /opt/video-factory-own-broll/tools/lite.py "$@"
+fi
+exec /usr/bin/python3 /opt/video-factory-own-broll/tools/run_gpt.py "$@"

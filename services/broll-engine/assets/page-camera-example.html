@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Page camera example</title>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ghcam.js"></script>
+<script src="assets/fx.js"></script>
+<link rel="stylesheet" href="assets/shot.css">
+<link rel="stylesheet" href="assets/ghcam.css">
+<link rel="stylesheet" href="assets/fx.css">
+<style>
+@font-face{font-family:Inter;src:url('assets/fonts/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fcf4ec}
+body{font-family:Inter,sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+.clip{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+</style>
+<script src="assets/cuts.js"></script>
+</head>
+<body>
+<!-- A real page instead of a drawn card (owner 2026-10-05: «подтянуть реальные вставки и реальные интерфейсы»).
+     The donor of q3DoYC8oUwk showed the Cloudflare blog post with the number highlighted; we drew a diagram
+     instead. This is how it is shown now — the live page from
+       obr page-shot <slug> --url https://blog.cloudflare.com/build-your-own-vulnerability-harness/ --name cf-harness
+                    --find "Build your own vulnerability harness" --find "7,245 actionable findings"
+     Numbers below are boxes from broll/assets/pages/cf-harness.json (pixels of each PNG):
+     card 0 = shot `top` (site header, title, hero), card 1 = shot `at-1` (the region around the number).
+     V geometry: the card fills the frame above the caption band (y 1410–1560 stays free). In S keep it inside
+     y 60..850. Crops keep the whole text column (x 0..1500): the camera scrolls, it does not cut lines at the
+     edges; closeness comes from focus + lift. Light page → class `light`. -->
+<div id="root" data-composition-id="main" data-start="0" data-duration="5.6000" data-width="1080" data-height="1920">
+  <div id="base" class="clip bg-main" data-start="0" data-duration="5.6000" data-track-index="0" data-fullspan="true"></div>
+
+  <div id="s01" class="clip" data-start="0.0000" data-duration="5.6000" data-track-index="1">
+    <div id="pg1" class="ghcam light" style="left:60px;top:80px;width:960px;height:1300px">
+      <div class="ghcam-strip">
+        <div class="ghcam-card"><div class="ghcam-view">
+          <div class="ghcam-layer" data-size="1500,5400" data-dpr="3" data-crop="0,240,1500">
+            <img src="assets/pages/cf-harness-top.png" alt="">
+            <img class="ghcam-mark" data-mark="title" data-box="60,592,993,240" src="assets/pages/cf-harness-top-marked.png" alt="">
+          </div>
+        </div></div>
+        <div class="ghcam-card"><div class="ghcam-view">
+          <div class="ghcam-layer" data-size="1500,3900" data-dpr="3" data-crop="0,575,1500">
+            <img src="assets/pages/cf-harness-at-1.png" alt="">
+            <img class="ghcam-mark" data-mark="n" data-box="549,1560,567,60" src="assets/pages/cf-harness-at-1-marked.png" alt="">
+          </div>
+        </div></div>
+      </div>
+    </div>
+    <div id="s01-pill" class="pill" style="left:540px;top:1600px">blog.cloudflare.com</div>
+  </div>
+</div>
+
+<script id="obr-timing">window.T={"total":5.6,"source":"example","scenes":{"s01":{"start":0,"end":5.6,"duration":5.6}},"marks":{}};</script>
+<script>
+(function(){
+  const tl = gsap.timeline({paused:true});
+  const S = id => window.T.scenes[id];
+  const cam = GHCam(tl, '#pg1');
+  const t = S('s01').start;
+  gsap.set('#s01-pill', {xPercent: -50});
+  cam.enter(t);                                         // the page is there on the first frame and grows .86 → 1
+  FX.pill(tl, '#s01-pill', t + .3);                     // where it is from: the site, 1–3 words
+  cam.mark(0, 'title', t + .45);                        // «Cloudflare написали об этом у себя в блоге»
+  cam.pan(0, [0, 300, 1500], t + 1.0, 1.0, 'sine.inOut');  // a slow scroll keeps the page alive
+  cam.push(1, t + 2.1);                                 // straight to the place with the number
+  cam.mark(1, 'n', t + 2.55);                           // «…больше семи тысяч проблем»
+  cam.focus(1, 'n', t + 2.95);                          // the rest dims, coral brackets snap around it
+  cam.lift(1, 'n', t + 3.3, 1.6);                       // the line comes forward from its exact place
+  cam.pan(1, [0, 610, 1500], t + 3.8, 1.6, 'sine.inOut');
+  CUTS.apply(tl);   // cuts between scenes — always last
+  window.__timelines['main'] = tl;
+})();
+</script>
+</body>
+</html>

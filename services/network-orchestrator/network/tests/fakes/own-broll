@@ -1,0 +1,6 @@
+#!/usr/bin/env python3
+"""Executable own-broll double; sandbox copies get mode 0755 (2026-10-12)."""
+from network.tests.fakes.modes import main
+
+if __name__ == '__main__':
+    raise SystemExit(main('own-broll'))

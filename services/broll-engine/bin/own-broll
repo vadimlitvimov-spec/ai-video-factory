@@ -1,0 +1,3 @@
+#!/bin/bash
+# Launcher of the own B-roll mode (GPT producer through the mode's Codex). Run with sudo.
+exec /usr/bin/python3 /opt/video-factory-own-broll/tools/launcher.py "$@"

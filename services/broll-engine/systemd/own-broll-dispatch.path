@@ -1,0 +1,9 @@
+[Unit]
+Description=Own B-roll mode: panel requests inbox
+
+[Path]
+DirectoryNotEmpty=/srv/video-factory/projects/own-broll-mode/inbox/new
+Unit=own-broll-dispatch.service
+
+[Install]
+WantedBy=multi-user.target

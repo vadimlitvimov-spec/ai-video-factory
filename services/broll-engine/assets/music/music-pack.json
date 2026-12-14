@@ -1,0 +1,39 @@
+{
+  "pack": "own-broll-music-v3",
+  "target_lufs": -16.0,
+  "approved": "Owner's track 1111 (2026-10-21) replaced the stomps: «давай заменим фоновую музыку на эту», then «я бы погромче сделал ничего не слышно» → «+8 дБ» chosen by ear on delivered orders CHdVRG2OKQw and saxdE-U_YS8 (Документы\\Новая папка\\Музыка 1111 (21.10), files 6 and 8). stomps-percussion stays for orders made before; earlier: Owner's choice by ear on Laya, 2026-10-02: this track from 9.185 s, no drop, bed at -16 LUFS (artifacts/music-try-stomps-20261002/laya-stomps-from9-nodrop-plus8.mp4). The three ElevenLabs beds of v1 were rejected and are no longer offered.",
+  "tracks": {
+    "stomps-percussion": {
+      "file": "stomps-percussion.mp3",
+      "sha256": "1dcf9c2fe3842469faa34966ab98174428cbd4e57b263cf01b1b3b71a78dd227",
+      "duration": 111.282,
+      "start": 9.185,
+      "loop_end": 101.485,
+      "bpm": 130,
+      "integrated_lufs": -13.5,
+      "lra": 2.0,
+      "true_peak": 0.6,
+      "mood": "ритмичные стомпы и хлопки (перкуссия): энергично, уверенно; любая тема цеха",
+      "drop": false,
+      "source": "Pixabay, bombinsound — «Stomps Percussion» (ID 544149), Pixabay Content License; supplied by the owner 2026-10-02",
+      "notes": "Start 9.185 s: a hit right after the file's pause at 8.76–9.26 s. Phrases are 3.692 s (8 beats); loop_end = start + 25 phrases, before the fade-out tail at ~105 s."
+    },
+    "track-1111": {
+      "file": "track-1111.mp3",
+      "sha256": "449b1589c2e2d10f8eda8b59531db0312605a835c703a8ced5b69e65a6f45128",
+      "duration": 87.432,
+      "start": 0.0,
+      "loop_end": 73.41,
+      "bpm": 170,
+      "integrated_lufs": -11.9,
+      "lra": 7.2,
+      "true_peak": 0.2,
+      "bed_offset_db": 2.0,
+      "under_voice_lu": -5.0,
+      "mood": "трек владельца 21.10.2026 (1111.mp3), 170 BPM; любая тема цеха",
+      "drop": false,
+      "source": "supplied by the owner 2026-10-21 as custom-music.mp3 (mp3 320k, no tags)",
+      "notes": "Loud from 0 s, even up to ~75 s, fade-out from ~76 s. Phrases are 5.647 s (16 beats); loop_end = 13 phrases, the seam has no click. Peakier than the stomps (LRA 7.2): at the stomps rule (3 LU under the voice) the masking retry sank it to 15–17 LU under the voice on average and the owner heard nothing. bed_offset_db +2 and under_voice_lu −5 = «+8 дБ»: 6.5–9 LU under the voice on average, every one of 4 delivered orders passes on the 2nd assemble."
+    }
+  }
+}

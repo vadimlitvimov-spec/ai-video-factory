@@ -1,0 +1,3 @@
+#!/bin/bash
+# Launcher of the carousel mode (light mode since 2026-10-10: scriptwriter → editor → director → builders). Run with sudo.
+exec /usr/bin/python3 /opt/video-factory-carousel/tools/launcher.py "$@"

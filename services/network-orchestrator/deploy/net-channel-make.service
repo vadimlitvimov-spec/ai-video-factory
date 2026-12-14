@@ -1,0 +1,19 @@
+[Unit]
+Description=Account network: the Telegram channel — the agents write the next post due
+After=local-fs.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=factory
+WorkingDirectory=/opt/video-factory-network
+Nice=10
+UMask=0027
+TimeoutStartSec=3h
+Environment=LANG=C.UTF-8
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=net-channel-make
+ExecStart=/usr/local/sbin/net channel produce

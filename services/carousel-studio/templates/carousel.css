@@ -1,0 +1,124 @@
+/* Стиль по sasha_infilm (разбор 3.10): плотный гротеск прямо на фото, без плашек; масляный жёлтый + молочный; подпись блога и ник внизу */
+@font-face{font-family:IT;src:url('fonts/inter-tight-cyrillic-300-italic.woff2') format('woff2');font-weight:300;font-style:italic;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:IT;src:url('fonts/inter-tight-latin-300-italic.woff2') format('woff2');font-weight:300;font-style:italic;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:IT;src:url('fonts/inter-tight-cyrillic-300-normal.woff2') format('woff2');font-weight:300;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:IT;src:url('fonts/inter-tight-latin-300-normal.woff2') format('woff2');font-weight:300;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:IT;src:url('fonts/inter-tight-cyrillic-400-normal.woff2') format('woff2');font-weight:400;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:IT;src:url('fonts/inter-tight-latin-400-normal.woff2') format('woff2');font-weight:400;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:IT;src:url('fonts/inter-tight-cyrillic-500-normal.woff2') format('woff2');font-weight:500;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:IT;src:url('fonts/inter-tight-latin-500-normal.woff2') format('woff2');font-weight:500;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:IT;src:url('fonts/inter-tight-cyrillic-600-italic.woff2') format('woff2');font-weight:600;font-style:italic;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:IT;src:url('fonts/inter-tight-latin-600-italic.woff2') format('woff2');font-weight:600;font-style:italic;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:IT;src:url('fonts/inter-tight-cyrillic-700-normal.woff2') format('woff2');font-weight:700;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:IT;src:url('fonts/inter-tight-latin-700-normal.woff2') format('woff2');font-weight:700;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:Inter;src:url('fonts/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2190-21FF}
+@font-face{font-family:Inter;src:url('fonts/inter-cyrillic-wght-normal.woff2') format('woff2');font-weight:100 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
+:root{--butter:#f3e9a6;--milk:#f5f0e6;--orange:#f0853a}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#1d140d}
+body{font-family:IT,sans-serif;-webkit-font-smoothing:antialiased}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+.clip{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.photo{position:absolute;inset:0;background:url('photo.png') center/cover no-repeat;transform-origin:50% 12%;filter:brightness(.9) contrast(1.05)}
+/* мягкое «прожигание» под текстом, без видимых краёв */
+.burn{position:absolute;pointer-events:none;background:radial-gradient(closest-side,rgba(24,14,7,.62),rgba(24,14,7,.36) 52%,rgba(24,14,7,0))}
+
+/* заголовок-связка: строки разного веса и размера, со сдвигами */
+.h{position:absolute;white-space:nowrap;font-weight:500;line-height:.86;letter-spacing:-.055em;color:var(--butter);text-shadow:0 1px 18px rgba(20,10,4,.3)}
+.h .w{display:inline-block;transform-origin:0 80%}
+.h .rg{font-weight:400;color:var(--milk);letter-spacing:-.045em}
+.h .bi{font-weight:600;font-style:italic;letter-spacing:-.05em}
+.h .lt{font-weight:300;font-style:italic;letter-spacing:-.02em}
+.h .br{font-weight:300;letter-spacing:0}
+/* основной текст: мелкий, плотный, жирные выделения жёлтым */
+.p{position:absolute;font-weight:400;font-size:30px;line-height:1.1;letter-spacing:-.015em;color:var(--milk);text-shadow:0 1px 12px rgba(20,10,4,.45)}
+.p b{font-weight:700;color:var(--butter)}
+.aside{position:absolute;font-weight:400;font-size:27px;line-height:1.05;letter-spacing:-.02em;color:var(--milk);text-shadow:0 1px 10px rgba(20,10,4,.45)}
+.foot{position:absolute;left:46px;right:46px;bottom:32px;display:flex;justify-content:space-between;align-items:flex-end;font-weight:400;font-size:21px;line-height:1.08;letter-spacing:-.01em;color:var(--milk);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.cue{position:absolute;font-weight:300;font-style:italic;font-size:44px;letter-spacing:-.02em;color:var(--butter);display:flex;align-items:center;gap:10px;text-shadow:0 1px 14px rgba(20,10,4,.4)}
+
+/* вставки — свои макеты интерфейса */
+.ui{position:absolute;background:#fff;border-radius:24px;box-shadow:0 18px 44px rgba(20,10,4,.32);font-family:Inter,sans-serif;color:#141414}
+.ui .meta{font-size:19px;color:#8b8b8b}
+.ui .meta b{color:#141414;font-weight:700}
+.bubble{display:inline-block;padding:10px 16px;border-radius:18px;background:#f0f0f2;font-size:23px;line-height:1.25}
+.opt{display:inline-block;padding:7px 15px;border-radius:30px;border:1.5px solid #d9d9dd;font-size:20px;font-weight:600;color:#555;margin-right:6px}
+.opt.on{background:#141414;border-color:#141414;color:#fff}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:#fff}
+.ui .row{display:flex;align-items:center;gap:10px}
+.ui .sep{height:1px;background:#ececef;margin:10px 0}
+.msg{flex:1;min-width:0;font-size:19px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{flex:none;padding:5px 12px;border-radius:20px;font-size:16px;font-weight:700;background:#141414;color:#fff}
+.seg{display:flex;border:1.5px solid #d9d9dd;border-radius:22px;overflow:hidden;flex:none}
+.seg span{padding:6px 12px;font-size:16px;font-weight:600;color:#555}
+.tg{position:relative;width:54px;height:30px;border-radius:15px;background:#d9d9dd;flex:none}
+.tg i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff}
+.ic{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;line-height:1}
+.ic.no{background:#fde3d6;color:#c2410c}
+.ic.ok{background:#dcf2d8;color:#1f6f2a}
+.ttl{font-size:21px;font-weight:700}
+.sub{font-size:17px;line-height:1.25;color:#6b6b6b;margin-top:2px}
+.mark{position:absolute;overflow:visible;pointer-events:none}
+.mark path{fill:none;stroke:var(--orange);stroke-width:4.5;stroke-linecap:round}
+
+/* Режим каруселей (тест, 5.10): карточка-браузер с настоящим скриншотом, Телеграм, промпт, пункты */
+@font-face{font-family:JBM;src:url('fonts/jetbrains-mono-cyrillic-500-normal.woff2') format('woff2');font-weight:500;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:JBM;src:url('fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');font-weight:500;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+.site{position:absolute;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(20,10,4,.36);font-family:Inter,sans-serif}
+.site .bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:#f1eee8}
+.site .bar i{flex:none;width:11px;height:11px;border-radius:50%;background:#d8d3cb}
+.site .bar b{margin-left:8px;flex:1;height:24px;border-radius:7px;background:#fff;font-size:15px;font-weight:600;line-height:24px;padding:0 10px;color:#3a3a3a}
+.site .view{position:relative;overflow:hidden}
+.site .view img{display:block;width:100%;transform-origin:50% 0}
+.tgi{flex:none;width:58px;height:58px}
+.ic.dot{background:#f1eee8;color:#141414;font-size:22px}
+/* начинка по примерам владельца 5.10: строка «результат» и карточка «было → стало» */
+.p .res{color:var(--butter);font-style:italic;font-weight:600}
+.ba-metric{display:inline-block;padding:6px 12px;border-radius:10px;background:linear-gradient(90deg,#f3a07a,#e9f19a);font-weight:800;font-size:22px;color:#141414;margin-bottom:4px}
+.ba-col{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:18px;line-height:1.3}
+.ba-col.was{background:#f6d9cc}.ba-col.now{background:#e4f3c4}
+.ba-col b{display:block;font-size:15px;color:#6b6b6b;margin-bottom:2px}
+.ba-col ul{margin:0;padding-left:18px}
+.prompt{margin-top:10px;padding:12px 14px;border-radius:14px;background:#f4f2ee;font-family:JBM,monospace;font-weight:500;font-size:21px;line-height:1.35;color:#2b2b2b;white-space:normal}
+/* 6.10: подпись под обложкой крупнее (владелец: «подписи под обложкой надо увеличить») */
+.aside{font-size:34px!important;line-height:1.12!important}
+/* 5.10 «шрифт маленький, тяжело читать» (дважды): крупнее всё в карточках, текста в них меньше */
+.ui .meta{font-size:22px}.ui .sub{font-size:21px;line-height:1.25}
+.ba-col{font-size:24px}.ba-col b{font-size:18px}
+.prompt{font-size:24px!important}
+/* окно чата: что пишешь → что получаешь */
+.chat .ask{margin:10px 0 0 auto;width:fit-content;max-width:92%;background:#141414;color:#fff;border-radius:18px 18px 4px 18px;padding:10px 14px;font-size:26px;line-height:1.28}
+.chat .answer{margin-top:10px;width:fit-content;max-width:96%;background:#f1eee8;color:#141414;border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:26px;line-height:1.28}
+/* веер карточек форматов (идея владельца 5.10) */
+.fan{position:absolute}
+.fan-card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 16px 38px rgba(20,10,4,.34);padding:18px 16px;display:flex;flex-direction:column;gap:10px;transform-origin:50% 100%;font-family:Inter,sans-serif;color:#141414}
+.fan-card b{font-size:30px;line-height:1.05;letter-spacing:-.02em}
+.fan-card span{font-size:21px;line-height:1.25;color:#6b6b6b}
+.fic{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
+/* краб переносит карточку в приложение (идея владельца 5.10) */
+.hand-head{display:flex;align-items:center;gap:10px;font-size:22px;color:#6b6b6b;height:40px}
+.hand-head b{color:#141414}
+.nlogo{width:34px;height:34px;border-radius:8px;background:#141414;color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
+.hand-row{display:flex;align-items:center;gap:10px;height:44px;border-top:1px solid #ececef;font-size:23px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hand-row.new{background:#fff7d6;border-radius:10px;padding:0 8px}
+.hdoc{flex:none;width:20px;height:24px;border-radius:4px;border:2px solid #b9b4ab;background:#fff}
+.hand-lane{border-top:1px dashed #e2ded6;margin-top:6px}
+.hand-fly{position:absolute;z-index:6;max-width:260px;padding:8px 12px;border-radius:10px;background:#fff7d6;box-shadow:0 8px 18px rgba(20,10,4,.25);font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* настоящий логотип инструмента плиткой, как у доноров (владелец 6.10: «почему нет реального ярлыка n8n») */
+.logo-tile{position:absolute}
+.logo-tile .lt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:34px;box-shadow:0 18px 44px rgba(20,10,4,.36);transform:rotate(-7deg)}
+.logo-tile img{width:64%;height:64%;object-fit:contain}
+/* поля промпта для подстановки — подсвечены (донор DduNyxADVAM, 6.10) */
+.prompt .ph{background:#f3e9a6;color:#141414;border-radius:6px;padding:0 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* окно ввода claude.ai — по меркам настоящего (светлая тема, 6.10), крупнее ×1.6 для карусели */
+@font-face{font-family:ClI;src:url('fonts/inter-cyrillic-wght-normal.woff2') format('woff2');font-weight:100 900;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:ClI;src:url('fonts/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2190-21FF}
+.cl{position:absolute;background:#fff;border-radius:24px;padding:22px 13px 13px;font-family:ClI,Inter,sans-serif;color:#0b0b0b;box-shadow:0 0 0 1.6px rgba(11,11,11,.1),0 6px 32px rgba(0,0,0,.05),0 18px 44px rgba(20,10,4,.30)}
+.cl-in{padding:0 13px;font-size:25px;line-height:1.42;letter-spacing:-.005em;font-weight:400}
+.cl-in .ph{background:#f3e9a6;color:#141414;border-radius:6px;padding:0 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cl-bar{display:flex;align-items:center;gap:6px;margin-top:18px;height:52px}
+.cl-ico{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.cl-sp{flex:1}
+.cl-model{display:flex;align-items:center;gap:8px;height:52px;padding:0 12px;border-radius:13px;font-size:21px;color:#52514e}
+.cl-send{width:52px;height:52px;border-radius:13px;background:#c6613f;display:flex;align-items:center;justify-content:center}

@@ -1,0 +1,13 @@
+[Unit]
+Description=Account network: the owner changed «База доноров» — refill the week ahead
+
+[Path]
+# the panel writes only control/; manual.py replaces donors.json (rename), which PathChanged sees
+PathChanged=/srv/video-factory/network/control/donors.json
+# owner 24.10, the content plan: «Убрать» (plan.json, the panel) and the producer's «lay the week out now»
+PathChanged=/srv/video-factory/network/control/plan.json
+PathChanged=/srv/video-factory/network/control/week-kick.json
+Unit=net-week.service
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,22 @@
+/* «Карусели» on top of own-broll.css (shared .ob-* layout) */
+.cr-card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
+.cr-thumb{width:96px;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--surface,#202022);display:flex;align-items:center;justify-content:center;color:var(--muted,#aaa)}
+.cr-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cr-card-body{min-width:0}.cr-card-body h3{margin-top:8px}
+.cr-stage{display:flex;justify-content:center;background:#000;border-radius:12px;overflow:hidden}
+.cr-stage video{display:block;height:min(68vh,640px);aspect-ratio:4/5;max-width:100%;background:#000}
+.cr-strip{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px}
+.cr-tile{position:relative;flex:none;width:72px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:none;cursor:pointer}
+.cr-tile img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.cr-tile span{position:absolute;left:4px;bottom:3px;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000}
+.cr-tile.selected,.cr-tile:focus-visible{border-color:var(--accent,#7aa2ff)}
+.cr-previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.cr-previews img{width:100%;border-radius:8px;display:block}
+.cr-donor{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.cr-donor img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block}
+.cr-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.cr-row h2{margin:0}
+.cr-summary{cursor:pointer;font-weight:600}
+.cr-scores{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.cr-score{display:flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--ob-line);border-radius:20px;font-size:13px}
+.cr-score b{font-size:15px}.cr-score.s5 b,.cr-score.s4 b{color:#7fd18b}.cr-score.s3 b{color:#f0b35a}.cr-score.s2 b,.cr-score.s1 b{color:#f07a5a}
+.carousels .ok{color:#7fd18b}.carousels .warn{color:#f0b35a}
