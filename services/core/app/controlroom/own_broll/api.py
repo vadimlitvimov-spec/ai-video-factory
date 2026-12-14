@@ -1,5 +1,6 @@
 """«Свой B-roll» in the panel, protected by the existing panel authentication/CSRF."""
 from pathlib import Path
+from typing import Literal
 from uuid import UUID
 
 from fastapi import HTTPException, Query
@@ -15,14 +16,17 @@ class Strict(BaseModel):
 
 class Start(Strict):
     request_key: UUID
-    url: str = Field(min_length=12, max_length=500)
+    url: str = Field(default='', max_length=500)
+    text: str = Field(default='', max_length=1200)
+    title: str = Field(default='', max_length=100)
+    writer: Literal['manual', 'openai', 'gemini', 'anthropic'] = 'manual'
     cta: str = Field(default='А полный разбор выложил у себя в Телеграме.', min_length=1, max_length=500)
     notes: str = Field(default='', max_length=3000)
     look_id: str | None = Field(default=None, pattern=r'^[A-Za-z0-9_-]{1,128}$')
     voice_id: str | None = Field(default=None, pattern=r'^[A-Za-z0-9_-]{1,128}$')
     account: str | None = Field(default=None, pattern=r'^[a-z0-9][a-z0-9-]{1,31}$')
     # Owner 2026-10-19: «кнопка, где будет выбор через что делать — GPT, Claude посильнее и полегче»
-    engine: str = Field(default='gpt', pattern=r'^(gpt|skill-claude|studio-claude)$')
+    engine: str = Field(default='gpt', pattern=r'^(gpt|skill-claude|studio-claude|local)$')
 
     @field_validator('account')
     @classmethod
@@ -89,8 +93,14 @@ def install(app, studio, store=None):
     @app.post('/api/own-broll/orders')
     def start(body: Start):
         from factory.contracts import youtube_url
-        youtube_url(body.url)  # ValueError → 422 with the panel's usual message
+        from controlroom.local_jobs import enabled
+        if body.url or not enabled():
+            youtube_url(body.url)
         payload = {'url': body.url, 'cta': body.cta, 'notes': body.notes, 'engine': body.engine}
+        if enabled():
+            payload.update(text=body.text, title=body.title, writer=body.writer)
+            if "cta" not in body.model_fields_set:
+                payload["cta"] = ""
         payload.update({k: v for k, v in (('look_id', body.look_id), ('voice_id', body.voice_id)) if v})
         if body.account is not None:
             payload['account'] = body.account

@@ -1,141 +1,109 @@
-# Установка и запуск AI Video Factory («Цех»)
+# Установка и первый запуск
 
-Подробное руководство, как поднять «Цех» с нуля на чистой машине и подключить свои ключи, голоса, аватары и каналы. Никаких чужих логинов, паролей, токенов и аккаунтов в репозитории нет — вы подключаете только свои.
+Для первой установки рекомендуем Docker Compose. В комплекте есть PostgreSQL, веб-панель, внутренние службы, FFmpeg и локальный голос. Подписки и видеокарта для ролика из готового текста не нужны. При первой сборке нужны интернет и свободное место для образов и зависимостей.
 
----
+## Через Docker
 
-## Вариант 1. Запуск через Docker Compose (быстрее всего)
+1. Установите [Docker Desktop](https://www.docker.com/products/docker-desktop/) или Docker Engine с плагином Compose. Для Windows включите Linux-контейнеры. Проверьте `docker info` и `docker compose version`. Нужен Compose от 2.24.
+2. [Скачайте архив](https://github.com/vadimlitvimov-spec/ai-video-factory/archive/refs/heads/main.zip) и распакуйте в отдельную папку. Для установки через Git используйте команды ниже. Сохраните папку проекта после установки.
 
-Подходит для Linux, macOS и Windows (Docker Desktop / WSL2).
-
-```bash
+```sh
 git clone https://github.com/vadimlitvimov-spec/ai-video-factory.git
 cd ai-video-factory
-cp .env.example .env
-# По желанию сразу пропишите в .env пароль POSTGRES_PASSWORD и свои API-ключи
-docker compose up -d --build
 ```
 
-Через 1–2 минуты (пока соберётся React-панель, применятся миграции PostgreSQL и скачается локальная ONNX-модель RAG) получите одноразовую ссылку для входа в веб-панель:
+3. В Windows запустите `start.cmd` двойным щелчком. Он сохранит существующий `.env` или создаст его из примера, соберёт цех, проверит службы и откроет браузер. На других системах или для ручного запуска выполните из папки с `docker-compose.yml` следующие команды.
 
-```bash
+```sh
+docker compose config --quiet
+docker compose up -d --build --wait --wait-timeout 180
+docker compose exec studio vf-doctor
 docker compose exec studio vf-login
 ```
 
-Откройте выданную ссылку `http://127.0.0.1:8879/#ticket=...&next=#/own-broll` в браузере — панель обменяет одноразовый тикет на защищённую HttpOnly-сессию на 30 дней.
+4. Откройте выданную ссылку целиком на этом же компьютере. Базовый адрес панели `http://127.0.0.1:8879`. Ссылка действует один раз. После выхода получите новую через `vf-login`. Не публикуйте её и не передавайте агенту ключи или пароли.
 
-Проверить состояние всех компонентов внутри контейнера:
+При запуске Compose создаёт пароль новой базы и сохраняет его отдельно от кода. Оставьте `POSTGRES_PASSWORD` пустым для автоматической настройки. Существующей базе нужен её прежний пароль. Настройки подключения к внутренней БД в Compose менять не нужно. Снаружи доступен только локальный порт панели. Не открывайте его в интернет.
 
-```bash
-docker compose exec studio vf-doctor
+## Проверка без ключей
+
+В исправной установке `vf-doctor` показывает `[OK]` для программы сборки, базы и всех четырёх служб. Строки `[optional]` означают, что дополнительные возможности не настроены.
+
+Откройте форму «Новый ролик» → «Вставить пример» → «Собрать ролик». В готовом заказе скачайте MP4. Проверьте звук и изображение. Для карусели откройте «Карусели», повторите ввод и скачайте ZIP. Создание заказа оставляет файлы у вас, ничего не публикуется.
+
+* Готовый текст озвучивается как есть. Если задана ещё и ссылка, источником текста остаётся ваш сценарий.
+* Если ввести только ссылку YouTube, используется доступное открытое описание и заголовок. Для карусели также допустима ссылка на публикацию Instagram. Если сайт требует авторизацию или закрывает доступ, вставьте свой текст.
+* Локальная речь синтетическая. Для другого звучания можно подключить свой голос ElevenLabs.
+
+## Свои сервисы и каналы
+
+Файл `.env` необязателен для базового запуска через Compose. Если его нет, скопируйте [пример](.env.example) в `.env` рядом с ним. В Linux и macOS можно выполнить `cp -n .env.example .env`. В PowerShell используйте `if (!(Test-Path .env)) { Copy-Item .env.example .env }`. Существующий файл не заменяйте.
+
+Редактируйте только локальный `.env`. Впишите данные нужного сервиса. В качестве модели укажите идентификатор доступной вам модели с поддержкой текстового ответа в JSON.
+
+| Возможность | Переменные |
+| --- | --- |
+| Gemini | `GEMINI_API_KEY` и `GEMINI_MODEL` |
+| OpenAI | `OPENAI_API_KEY` и `OPENAI_MODEL` |
+| Anthropic | `ANTHROPIC_API_KEY` и `ANTHROPIC_MODEL` |
+| ElevenLabs | `ELEVENLABS_API_KEY` и, по желанию, `ELEVENLABS_DEFAULT_VOICE_ID`. ID также можно ввести в заказе. |
+| YouTube и Instagram | Выполните [подключение своих аккаунтов](docs/CHANNELS.md). Карточка в разделе «Сеть аккаунтов» не даёт доступа к соцсети без OAuth. |
+
+Дождитесь завершения активных заказов. После изменения ключей пересоздайте контейнер приложения и снова войдите.
+
+```sh
+docker compose up -d --wait --wait-timeout 180
+docker compose exec studio vf-login
 ```
 
-Остановить стек:
+Выберите сценариста или голос в форме. Сценарист получит ваш текст и доступное описание указанного источника. Голосовой сервис получит текст озвучки. Выбор этих услуг может стоить денег даже при `NET_DRY_RUN=1`. При сбое внешнего запроса проверьте расходы в кабинете провайдера перед новым заказом.
 
-```bash
-docker compose down
+По умолчанию `VF_LOCAL_MODE=1`, `NET_DRY_RUN=1`, `GPU_SPENDING_ENABLED=false`, автоматические заказы и загрузка MiniLM выключены. Для своих шаблонов «Краб» и Kinetic см. [настройку студий Remotion](docs/STUDIOS.md).
+
+## Остановка и обновление
+
+Запускайте команды в той же папке с тем же именем проекта Compose. Остановку и обновления делайте после завершения заказов.
+
+```sh
+docker compose stop
+docker compose up -d --wait --wait-timeout 180
+docker compose exec studio vf-login
 ```
 
-> По умолчанию порты `8879`, `8877`, `8765`, `8895` привязаны строго к `127.0.0.1`, чтобы операторская панель не торчала в открытый интернет. На удалённом VPS подключайтесь через SSH-туннель (`ssh -L 8879:127.0.0.1:8879 user@your-vps`) или обратный прокси с HTTPS и авторизацией (добавив домен в `FACTORY_ALLOWED_HOSTS` в `.env`).
+Перед обновлением сохраните копию `.env` и резервные копии томов. В `vf_srv` хранятся заказы и медиатека, в `vf_var` — приватные настройки и доступы, в `vf_images` — данные студии изображений. База и её доступы используют `vf_pgdata`, `vf_pgsecret`, `vf_pgpass`. Не удаляйте тома. Команда `docker compose down -v` удалит данные.
 
----
+В чистой копии Git выполните `git pull --ff-only`, затем повторите сборку с `--build` и проверку `vf-doctor`. При обновлении из ZIP распакуйте архив отдельно и сохраните настройки и имя проекта Compose. Если вы меняли исходники, сначала сравните изменения. Для старой установки c другими путями и данными проверьте обновление на копии.
 
-## Вариант 2. Установка на Ubuntu / Debian / WSL2 (`install.sh`)
+## Если запуск остановился
 
-```bash
+| Симптом | Что сделать |
+| --- | --- |
+| Не найдена команда Docker или нет соединения | Запустите Docker Desktop, дождитесь готовности движка. Проверьте `docker info` и версию Compose. |
+| Занят порт 8879 | В `.env` задайте, например, `VF_STUDIO_PORT=18879`. Повторите запуск и получите новую ссылку. |
+| Сборка не может загрузить зависимости | Проверьте доступ к Docker Hub, Debian, PyPI и npm. Для локального ролика без Chromium можно указать `INSTALL_CHROMIUM=0` в `.env` и повторить сборку. |
+| Служба не готова | Проверьте `docker compose ps -a` и `docker compose logs --tail 60`. В работающем контейнере выполните `docker compose exec studio vf-doctor`. Журналы отдельных процессов находятся в `/tmp/vf-run` внутри контейнера. |
+| Ссылка погашена или не открывается | Выполните `docker compose exec studio vf-login` и откройте новую ссылку на том же компьютере. |
+| После переименования папки исчезли заказы | Найдите прежний проект командой `docker compose ls -a`. Верните прежнее имя проекта. Не удаляйте тома. |
+
+Перед отправкой журналов уберите секреты и частные пути. Не отправляйте содержимое `.env`, вывод полного `docker compose config` и одноразовые ссылки.
+
+## Отдельная установка в Linux без Docker
+
+Вариант для чистой Ubuntu 24.04, Debian 12 или отдельной WSL2. Установщик ставит системные зависимости, настраивает локальный PostgreSQL и создаёт ссылки в `/opt` и `/usr/local/bin`. Для уже занятого сервера используйте отдельное окружение. Клонируйте в домашний каталог Linux, в WSL не используйте диски `/mnt/c` или `/mnt/d`. Запускайте установку с правами администратора, остальные команды от своего пользователя.
+
+```sh
+cd ~
 git clone https://github.com/vadimlitvimov-spec/ai-video-factory.git
 cd ai-video-factory
 sudo ./install.sh
-```
-
-Что сделает `install.sh` автоматически:
-1. Поставит системные пакеты (`postgresql`, `ffmpeg`, `nodejs 22`, `python3`, `git`, `curl`).
-2. Создаст симлинки `/opt/video-factory*` → `services/*` и CLI-команды `own-broll`, `carousel`, `net`, `vf-login`, `vf-doctor`.
-3. Создаст рабочие каталоги в `/srv/video-factory` и `/var/lib/video-factory`.
-4. Сгенерирует чистый `.env` со случайным паролем PostgreSQL и скопирует стартовые конфиги (`engine.json`, `presenters.json`, `kinetic-accounts.json`, `agent-script-by-account.json`, `carousel-studio/engine.json`).
-5. Создаст виртуальное окружение `/opt/video-factory/venv`, поставит все зависимости из `requirements.txt` и браузер Playwright Chromium.
-6. Создаст роль и базу PostgreSQL `video_factory` и накатит все SQL-схемы (`production.sql`, `controlroom.sql`, `learning.sql`, `voice-bridge.sql`, `probe.sql`).
-7. Соберёт веб-панель оператора на React 19 + TypeScript (`services/core/panel-src` → `web-next`).
-8. Инициализирует пустой реестр сети публикаций (`net accounts init-pilot`).
-9. Сгенерирует стартовый роялти-фри набор SFX/музыки через FFmpeg (`scripts/generate-demo-audio.py`) и скачает локальную ONNX-модель `paraphrase-multilingual-MiniLM-L12-v2` для RAG (`scripts/download-rag-model.sh`).
-
-### Полезные флаги `install.sh`
-- `--skip-apt` — пропустить `apt-get` (если системные пакеты уже установлены).
-- `--with-ml` — дополнительно установить локальный ML-стек (`requirements-ml.txt`: `faster-whisper`, `whisperx`, `torch`, `opencv`).
-- `--skip-rag` — не скачивать ONNX-модель RAG сейчас (можно докачать позже через `./scripts/download-rag-model.sh`).
-- `--skip-playwright` — пропустить скачивание Chromium для Playwright.
-
-### Запуск и вход в панель
-
-```bash
 ./scripts/start.sh
+vf-doctor
 ```
 
-Скрипт поднимет веб-панель (`:8879`), Control Plane API (`:8877`), Health (`:8765`), Image Studio (`:8895`) и сразу выведет одноразовую ссылку входа `http://127.0.0.1:8879/#ticket=...`.
+Ссылка появится при запуске. Для повторного входа выполните `vf-login`, для остановки — `vf-stop`. После изменения `.env` выполните `vf-stop` и `vf-start`. Флаг установщика `--with-rag` загружает модель поиска, `--with-ml` добавляет тяжёлые зависимости. Для первой сборки они не нужны.
 
-- Получить новую ссылку входа в любой момент: `./scripts/login-link.sh` (или `vf-login`).
-- Проверить диагностику: `./scripts/doctor.sh` (или `vf-doctor`).
-- Остановить все фоновые процессы: `./scripts/stop.sh`.
-- Для 24/7 работы на Ubuntu VPS через `systemd`:
+## Для разработчика
 
-```bash
-sudo ./scripts/install-systemd.sh
-```
+В одноразовой чистой установке без пользовательских данных выполните `docker compose exec -T studio python scripts/smoke.py`. Проверка создаёт реальные локальные файлы и карточку тестового канала, проверяет вход, защиту от повторной заявки, результат сборки и предпросмотр без отправки. Не используйте эту проверку на рабочей базе.
 
----
-
-## Подключение своих ключей и аккаунтов
-
-### 1. API-ключи (`.env`)
-Откройте `.env` и заполните только те провайдеры, которыми планируете пользоваться:
-- **LLM:** `GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`.
-- **Озвучка:** `ELEVENLABS_API_KEY`, `ELEVENLABS_DEFAULT_VOICE_ID`.
-- **AI-аватары (если используете HeyGen):** `HEYGEN_API_KEY`.
-- **Генерация изображений на GPU (RunPod + ComfyUI):** `RUNPOD_API_KEY`, `RUNPOD_VOLUME_ID`, `RUNPOD_IMAGE`, затем переключите `GPU_SPENDING_ENABLED=true` и задайте безопасные лимиты `GPU_HOURLY_LIMIT` / `GPU_COMPUTE_BUDGET`.
-
-### 2. CLI-агенты для сборки B-roll (`broll-engine`)
-Многоагентный движок графики и сценариев умеет работать через CLI-агентов (`agy` / `claude` / `codex`):
-- Авторизуйте свой аккаунт через утилиты в `services/broll-engine/bin/` (`agy-login`, `claude-login`) или `codex login`.
-- Укажите свои локальные профили в `services/broll-engine/engine.json` (секция `claude.accounts` / `pool_accounts` / `agy` / `codex`) и `services/carousel-studio/engine.json`.
-- Чтобы включить фоновый воркер и диспетчер заказов B-roll при запуске через `start.sh` или Docker, задайте в `.env`:
-  ```env
-  VF_START_WORKER=1
-  VF_START_DISPATCH=1
-  ```
-
-### 3. Ведущие, голоса и стили графики
-- Отредактируйте `services/broll-engine/presenters.json` — пропишите ID ваших голосов ElevenLabs и (при необходимости) ID ведущих/аватаров.
-- Отредактируйте `services/broll-engine/kinetic-accounts.json` — перечислите ID аккаунтов, для которых используется кинетическая графика Remotion.
-
-### 4. Соцсети (Instagram Reels, YouTube Shorts, Telegram)
-- Пока `NET_DRY_RUN=1` в `.env`, сеть работает в безопасном оффлайн-режиме симуляции и ничего никуда не публикует.
-- Чтобы подключить реальные каналы:
-  1. Пропишите `INSTAGRAM_CLIENT_ID` / `INSTAGRAM_CLIENT_SECRET` (Meta App) и `YOUTUBE_CLIENT_ID` / `YOUTUBE_CLIENT_SECRET` (Google Cloud OAuth) в `.env`.
-  2. Положите токен своего Telegram-бота в файл `/var/lib/video-factory/telegram-bot.token` (`chmod 600`) и укажите `NET_TG_CHANNEL_ID` в `.env`.
-  3. Добавьте карточки своих аккаунтов в веб-панели («Сеть аккаунтов») или через CLI `net accounts ...`, пройдите OAuth-подключение и переведите `NET_DRY_RUN=0`.
-
-### 5. Своя музыка и звуковые эффекты (SFX)
-По умолчанию `scripts/generate-demo-audio.py` создаёт синтезированные роялти-фри стартовые файлы SFX и фоновой музыки, чтобы рендер работал сразу. Чтобы поставить свою музыку или звуки:
-1. Положите свои `.mp3`/`.wav` в `services/broll-engine/assets/music/` и `services/broll-engine/assets/sfx/`.
-2. Синхронизируйте контрольные суммы:
-   ```bash
-   python3 scripts/generate-demo-audio.py --sync-hashes
-   ```
-
----
-
-## Проверка тестами (без внешних API-ключей)
-
-```bash
-# 1. Полный набор unit & dry-run тестов network-orchestrator (stdlib only)
-cd services/network-orchestrator
-NET_DRY_RUN=1 python3 -m unittest discover -s network/tests -p "test_*.py"
-
-# 2. Тесты студии генерации изображений (pytest)
-cd ../image-studio
-/opt/video-factory/venv/bin/pytest tests/
-
-# 3. Тесты локального RAG и анализа удержания (broll-engine)
-cd ../broll-engine
-/opt/video-factory/venv/bin/pytest tests/
-```
+[Исходная производственная система](ARCHITECTURE.md) включает дополнительные ветки с агентами, донорами, аватарами, библиотеками материалов, проверками качества, GPU и системой расписания. Им нужны отдельные службы Linux, свои CLI и доступы, эталоны оформления и в некоторых режимах внешний голосовой мост. Переключения одной переменной недостаточно. В стандартном Docker Compose системный диспетчер не запускается. Не включайте таймеры, публикации или облачные расходы при установке.

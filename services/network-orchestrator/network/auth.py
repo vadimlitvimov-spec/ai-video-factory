@@ -9,10 +9,12 @@ Instagram Login remains optional. Keep both User (publishing/insights) and Page
 """
 import base64
 import datetime as dt
+import getpass
 import hashlib
 import hmac
 import json
 import os
+import re
 import secrets
 import sys
 import urllib.error
@@ -225,10 +227,20 @@ def _check_scopes(body, field, required):
     return sorted(granted)
 
 
+def _env(key):
+    """Treat sample credentials as missing, including earlier releases' .env values."""
+    value = os.environ.get(key, '').strip()
+    return '' if value.startswith('your_') or value == 'change_me' else value
+
+
 def _instagram_app(api='instagram'):
     if api not in ('facebook', 'instagram'):
         raise AuthError('API Instagram: facebook или instagram.')
-    value = _read_private(common.SECRETS / 'instagram-app.json') or {}
+    value = _read_private(common.SECRETS / 'instagram-app.json')
+    if value is None:
+        value = {'app_id': _env('INSTAGRAM_CLIENT_ID'), 'app_secret': _env('INSTAGRAM_CLIENT_SECRET')}
+        if _env('INSTAGRAM_REDIRECT_URI'):
+            value['redirect_uri'] = _env('INSTAGRAM_REDIRECT_URI')
     # Separate app credentials may share one private configuration file.
     if api in value:
         value = value[api]
@@ -242,7 +254,7 @@ def _instagram_app(api='instagram'):
             not value['config_id'].isdigit()):
         raise AuthError('Meta config_id: числовой ID конфигурации User access token.')
     if not all(isinstance(value.get(k), str) and value[k] for k in ('app_id', 'app_secret', 'redirect_uri')):
-        raise AuthError('Заполните instagram-app.json: app_id, app_secret, redirect_uri.')
+        raise AuthError('Заполните INSTAGRAM_CLIENT_ID, INSTAGRAM_CLIENT_SECRET, INSTAGRAM_REDIRECT_URI в .env или instagram-app.json.')
     uri = urllib.parse.urlsplit(value['redirect_uri'])
     if uri.scheme != 'https' or not uri.hostname or uri.query or uri.fragment or uri.username:
         raise AuthError('Meta redirect_uri: точный HTTPS-адрес из OAuth redirect URIs кабинета.')
@@ -250,7 +262,13 @@ def _instagram_app(api='instagram'):
 
 
 def _google_client():
-    downloaded = _read_private(common.SECRETS / 'google-client.json') or {}
+    downloaded = _read_private(common.SECRETS / 'google-client.json')
+    if downloaded is None:
+        if not (_env('YOUTUBE_CLIENT_ID') and _env('YOUTUBE_CLIENT_SECRET')):
+            raise AuthError('Заполните YOUTUBE_CLIENT_ID и YOUTUBE_CLIENT_SECRET в .env или сохраните google-client.json.')
+        downloaded = {'installed': {'client_id': _env('YOUTUBE_CLIENT_ID'),
+                                    'client_secret': _env('YOUTUBE_CLIENT_SECRET'),
+                                    'redirect_uris': [_env('YOUTUBE_REDIRECT_URI') or 'http://127.0.0.1:49197/']}}
     value = downloaded.get('installed') or {}
     if not isinstance(value, dict) or not value.get('client_id'):
         raise AuthError('Сохраните google-client.json, скачанный для клиента Desktop app.')
@@ -582,12 +600,17 @@ def _connect(platform, account_id, value, state=None, page_id=None):
                 data['refresh_expires_at'] = _expiry(body['refresh_token_expires_in'], at)
             card_fields = {'enabled': True, 'channel_id': data['channel_id'], 'handle': data['handle']}
             name = data['title'] or data['channel_id']
+        # A re-login must not silently route a connected account's pending posts to a different channel.
+        field = 'user_id' if platform == 'instagram' else 'channel_id'
+        connected = ((accounts.get(account_id) or {}).get('platforms') or {}).get(platform) or {}
+        if connected.get(field) and str(connected[field]) != str(data[field]):
+            raise AuthError('В карточке уже указан другой канал. Для нового канала создайте отдельную карточку.')
         save_token(platform, account_id, data)
         if platform == 'instagram':
             _selection_path(account_id).unlink(missing_ok=True)
     result = {'ok': True, 'platform': platform, 'account': account_id, 'name': name,
               **_summary(data), 'card_update': {'platforms': {platform: card_fields}},
-              'message': f'Токен сохранён. В карточку {account_id} впишите поля card_update.'}
+              'message': f'Доступ сохранён. Для привязки используйте vf-net accounts link {account_id} {platform}.'}
     if platform == 'instagram':
         result.update(api=data['api'], user_id=data['user_id'], username=data['username'])
         if data['api'] == 'facebook':
@@ -827,9 +850,45 @@ def refresh_all(now=None) -> list[dict]:
     return results
 
 
+def _prompt(label):
+    if not sys.stdin.isatty():
+        raise AuthError('Нужен интерактивный терминал. Уберите -T и повторите команду.')
+    try:
+        return getpass.getpass(label + ' (ввод скрыт): ').strip()
+    except EOFError:
+        raise AuthError('Ввод отменён.') from None
+
+
+def _telegram_token(replace):
+    path = common.TELEGRAM_TOKEN
+    if path.is_symlink() or not path.is_absolute():
+        raise AuthError('NET_TELEGRAM_TOKEN должен быть абсолютным путём к обычному файлу.')
+    path.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
+    with common.lock('telegram-token', wait=True):
+        if path.exists() and not replace:
+            raise AuthError('Файл токена уже существует. Для замены добавьте --replace.')
+        value = _prompt('Вставьте токен вашего бота')
+        if not re.fullmatch(r'[0-9]{6,}:[A-Za-z0-9_-]{30,}', value):
+            raise AuthError('Проверьте формат токена Telegram.')
+        temp = path.with_name('.' + path.name + '.' + secrets.token_hex(8))
+        fd = os.open(temp, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
+        try:
+            with os.fdopen(fd, 'w', encoding='utf-8') as stream:
+                stream.write(value + '\n')
+            if replace:
+                os.replace(temp, path)
+            else:
+                os.link(temp, path)
+        finally:
+            temp.unlink(missing_ok=True)
+    return {'ok': True, 'saved': True, 'message': 'Токен записан локально. Публикаций не было.'}
+
+
 def main(argv) -> int:
     argv = list(argv)
     try:
+        if argv in (['telegram-token', '--prompt'], ['telegram-token', '--prompt', '--replace']):
+            return common.say(_telegram_token('--replace' in argv))
         if argv == ['status']:
             rows = []
             for platform, account_id in _targets():
@@ -859,12 +918,17 @@ def main(argv) -> int:
                 if flag not in allowed or flag in options or index + 1 >= len(argv) or not argv[index + 1]:
                     raise AuthError('После адреса: [--state STATE] [--page ID только для Facebook].')
                 options[flag] = argv[index + 1]
-            result = _connect(argv[0].split('-')[0], argv[1], argv[2],
+            value = argv[2]
+            if value == '--prompt':
+                if common.dry_run():
+                    raise AuthError('Для обмена кодом разрешите сеть только этой команде через NET_DRY_RUN=0.')
+                value = _prompt('Вставьте адрес из браузера')
+            result = _connect(argv[0].split('-')[0], argv[1], value,
                               options.get('--state'), options.get('--page'))
             return common.say(result, 0 if result.get('ok') else 1)
         raise AuthError('Команды: instagram-url <аккаунт> [--api facebook|instagram]; youtube-url <аккаунт>; '
-                        'instagram-code|youtube-code <аккаунт> <адрес или код> [--state STATE] '
-                        '[--page ID для Facebook]; status; refresh.')
+                        'instagram-code|youtube-code <аккаунт> --prompt [--state STATE] '
+                        '[--page ID для Facebook]; telegram-token --prompt [--replace]; status; refresh.')
     except AuthError as error:
         return common.say({'ok': False, 'error': str(error)}, 1)
     except (OSError, ValueError, TypeError, KeyError):

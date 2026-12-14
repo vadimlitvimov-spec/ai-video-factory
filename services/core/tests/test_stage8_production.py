@@ -34,15 +34,21 @@ class ProductionTests(unittest.TestCase):
                 self.assertEqual(set(nodes[key]['deps']),{'qa','compose','seed' if replay else 'visuals'})
             self.assertEqual(nodes['render']['deps'],['compose']);self.assertIn('prevoice',nodes['voice']['deps'])
             if not replay:
-                self.assertEqual(len(nodes),20)
+                self.assertEqual(len(nodes),19)
+                self.assertNotIn('editorial',nodes)
                 self.assertEqual([k for k,n in nodes.items() if n['kind']=='script'],['script'])
-                self.assertEqual(set(nodes['script']['deps']),{'audit','inspect'})
+                self.assertEqual(set(nodes['script']['deps']),{'acquire','audit','inspect'})
+                self.assertEqual(nodes['script']['producer_protocol'],'chat-producer-v1')
                 self.assertEqual([k for k,n in nodes.items() if n['kind']=='direction'],['direction'])
                 self.assertEqual(set(nodes['direction']['deps']),{'script','audit','inspect'})
-                self.assertTrue({'script','audit','inspect','direction'} <= set(nodes['editorial']['deps']))
+                # The production graph reviews the script together with the actual crops.
+                self.assertTrue(nodes['handoff']['combined_prevoice_review'])
+                self.assertEqual(set(nodes['handoff']['deps']),{'acquire','script','audit','inspect','direction'})
+                self.assertEqual(set(nodes['visual_review']['deps']),{'visuals','audit','inspect'})
+                self.assertEqual(set(nodes['prevoice']['deps']),{'visuals','visual_review'})
                 def ancestors(key):
                     return {dep for d in nodes[key]['deps'] for dep in {d} | ancestors(d)}
-                self.assertTrue({'editorial','handoff','visual_review','prevoice'} <= ancestors('voice'))
+                self.assertTrue({'script','direction','handoff','crops','visuals','visual_review','prevoice'} <= ancestors('voice'))
             else:
                 self.assertEqual(len(nodes),13)
                 self.assertNotIn('script',nodes)
@@ -60,7 +66,10 @@ class ProductionTests(unittest.TestCase):
     def test_wrong_crop_and_missing_product_fail(self):
         shots=[{'mode':'A'},{'mode':'V'}]
         crop={'shot_index':1,'x':0,'y':0,'width':1080,'height':860,'preserves_action':'product','excluded_host_captions':'bottom'}
-        self.assertEqual(validate_crops({'crops':[crop],'issues':[]},shots,1080,1920)['crops'][0],dict(crop,scene=None))
+        self.assertEqual(validate_crops({'crops':[crop],'issues':[]},shots,1080,1920)['crops'][0],
+                         dict(crop,scene=None,freeze_frame=None,caption_masks=[]))
+        with self.assertRaisesRegex(ValueError,'Freeze frame'):
+            validate_crops({'crops':[dict(crop,freeze_frame=0)],'issues':[]},shots,1080,1920)
         with self.assertRaises(ValueError):validate_crops({'crops':[dict(crop,width=1081)],'issues':[]},shots,1080,1920)
         with self.assertRaises(ValueError):validate_crops({'crops':[],'issues':[]},shots,1080,1920)
     def test_cut_gap_and_constant_split_are_blocked(self):
@@ -69,7 +78,15 @@ class ProductionTests(unittest.TestCase):
         with self.assertRaises(ValueError):validate_timeline([dict(s,mode='S') for s in shots],150)
         validate_timeline([dict(s,mode=m) for s,m in zip(shots,'VAVAV')],150)
         validate_timeline([dict(s,mode=m) for s,m in zip(shots,'VVVAV')],150)  # one presenter insert at the end (06.11)
-        with self.assertRaises(ValueError):validate_timeline([dict(s,mode='V') for s in shots],150)
+        # A presenter-free video is valid. A split or presenter still needs a real A/V switch.
+        validate_timeline([dict(s,mode='V') for s in shots],150)
+        for modes in ('AAAAA','VSVVV','SASAA'):
+            with self.subTest(modes=modes),self.assertRaisesRegex(ValueError,'cadence'):
+                validate_timeline([dict(s,mode=m) for s,m in zip(shots,modes)],150)
+        for offset in (-1,1):
+            with self.subTest(offset=offset),self.assertRaisesRegex(ValueError,'gap/overlap'):
+                validate_timeline([dict(s,start_frame=s['start_frame']+offset) if i==2 else s
+                                   for i,s in enumerate(shots)],150)
         with self.assertRaises(ValueError):validate_timeline([dict(s,start_frame=1) if i==0 else s for i,s in enumerate(shots)],150)
     def test_mcp_receipt_comes_from_tool_not_model_text(self):
         event={'type':'item.completed','item':{'type':'mcp_tool_call','tool':'get_video','result':{'content':[{'type':'text','text':'{"video_id":"actual"}'}]}}}
@@ -104,7 +121,7 @@ class ProductionTests(unittest.TestCase):
         detail={'path':'full.png','sha256':'2'*64}
         inputs={'qa':{'video':{'sha256':sha},'contact_sheets':[],'visual_details':[{'label':'shot ORIGINAL','file':detail}]},'compose':{'shots':[],'captions':[],'duration':1},'visuals':{'script':{}}}
         for role in ['content','visual']:
-            claim={'spec':{'key':'critic_'+role},'payload':{}}
+            claim={'spec':{'key':'critic_'+role},'payload':{},'manifest':snapshot(self.profile)}
             good={'result':{'video_sha256':sha,'review_role':role}}
             with patch('factory.production.execute',return_value=(good,{})) as execute:
                 self.assertEqual(critic(claim,self.base,self.base,inputs,threading.Event())[0],good)

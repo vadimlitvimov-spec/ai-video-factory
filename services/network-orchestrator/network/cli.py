@@ -19,11 +19,13 @@ SECTIONS = {
     'cleanup': 'cleanup', 'autoreply': 'autoreply', 'stats': 'stats', 'auth': 'auth',
     'channels': 'channel_stats',  # owner 2026-10-19: account statistics for the panel's «Статистика»
     'channel': 'tg_channel',  # owner 2026-10-28: the Telegram channel «AI Factory Channel» (the crab's posts)
+    'publish-local': 'publish_local',
     'trial': 'trial_reels',  # owner 2026-12-07: Trial Reels branch after main video
 }
-USAGE = ('net accounts list|show <id>|validate|init-pilot; '
+USAGE = ('net accounts list|show <id>|validate|init-pilot|upsert <id> --nick NAME [--title TITLE]|'
+         'link <id> youtube|instagram; '
          'donors collect|screen|pick; plan; tick; monitor; notify; cleanup; autoreply; stats; channels [status]; channel tick|produce|status|radar|make <id>; '
-         'auth; status; '
+         'auth; publish-local list|<slug> <account> youtube|instagram --title TITLE [--confirm]; status; '
          'system status|start|stop')
 # owner 14.10: when the network is stopped these do nothing (tick itself only follows the running orders);
 # 23.10: but for `donors pick` laying out the week ahead (donor_feed.week)
@@ -46,6 +48,12 @@ def _error(message, code=2):
 def _accounts(argv):
     from network import accounts
 
+    if argv[:1] in (['upsert'], ['link']):
+        from network import channel_setup
+        try:
+            return common.say(channel_setup.edit(argv))
+        except channel_setup.SetupError as exc:
+            return _error(str(exc), 1)
     if argv == ['list']:
         return common.say({'accounts': accounts.load()})
     if len(argv) == 2 and argv[0] == 'show':
@@ -76,7 +84,7 @@ def _accounts(argv):
                 errors.append({'index': index, 'account': account_id, 'errors': problems})
         return common.say({'ok': not errors, 'total': len(data['accounts']), 'errors': errors},
                           1 if errors else 0)
-    return _error('Используйте net accounts list|show <id>|validate|init-pilot.')
+    return _error('Используйте net accounts list|show <id>|validate|init-pilot|upsert|link.')
 
 
 def _donors_feed(argv):

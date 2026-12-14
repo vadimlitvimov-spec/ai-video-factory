@@ -76,6 +76,8 @@ class InstagramImport(unittest.TestCase):
                           donor_id='src#v2',reach=1750,word='test',views=2000)
         self.catalog={self.rec['shortcode']:self.listing}
         self.enterContext(patch.object(ig,'catalog',return_value=self.catalog))
+        # A miss checks older releases too. Keep this identity test off the user's database.
+        self.enterContext(patch.object(ig,'full_catalog',return_value=self.catalog))
 
     def test_strict_complete_identity(self):
         for change in (dict(last=42),dict(values=[100]*41),dict(values=[100]+[float('nan')]*41),

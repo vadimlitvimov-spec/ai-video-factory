@@ -337,7 +337,7 @@ class CLI(NetTest):
                 self.assertNotIn('TOKEN=', service)
         installer = (common.CODE / 'deploy/install.sh').read_text()
         self.assertIn('install -m 0755 "$source_dir/bin/net"', installer)
-        self.assertTrue((common.CODE / 'bin/net').read_text().startswith('#!/usr/bin/python3\n'))
+        self.assertTrue((common.CODE / 'bin/net').read_text().startswith('#!/usr/bin/env python3\n'))
 
 
 if __name__ == '__main__':

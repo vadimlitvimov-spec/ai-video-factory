@@ -287,6 +287,8 @@ class CoverStageTests(unittest.TestCase):
                 ({'status': 'SUCCESS', 'response': good_cands}, {}, 'gemini-4-neon-medium'),
             ]), mock.patch.object(codex_cover, 'recent_headlines', return_value=[]), \
                  mock.patch.object(codex_cover, '_agy', side_effect=fake_agy), \
+                 mock.patch.object(codex_cover, 'settings', return_value={'engine':'agy'}), \
+                 mock.patch.object(codex_cover, 'WORK', root / 'cover-work'), \
                  mock.patch('claude_run.settings', return_value={'accounts': [{'name': 'agy-acc-1', 'home': str(root)}]}), \
                  mock.patch('agy_run.has_login', return_value=True):
                 res = codex_cover.draw(job, out)

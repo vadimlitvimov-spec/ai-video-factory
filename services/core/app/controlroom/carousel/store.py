@@ -108,6 +108,8 @@ class CarouselStore:
 
     @staticmethod
     def dispatcher():
+        if os.environ.get('VF_LOCAL_MODE') == '1':
+            return True
         try:
             return subprocess.run(['systemctl', 'is-active', 'carousel-dispatch.path'], capture_output=True, text=True,
                                   timeout=5).stdout.strip() == 'active'
@@ -116,6 +118,8 @@ class CarouselStore:
 
     @staticmethod
     def models():
+        if os.environ.get('VF_LOCAL_MODE') == '1':
+            return {'producer': 'По тексту или через API', 'critic': 'Локальная проверка'}
         e = read_json(ENGINE, {}) or {}
         name = lambda r: (lambda m: f'{MODEL_NAMES.get(m.get("model"), m.get("model"))} · {m.get("effort")}')(e.get(r) or {})
         if e.get('pipeline') == 'lite':  # light mode: no critic
@@ -151,12 +155,19 @@ class CarouselStore:
                                                     'donor/sheet.jpg') if (d / r).is_file()), None)
         video = job.get('donor_kind') == 'video'  # owner 2026-10-08: a carousel from a video
         fallback = f'Карусель по ролику @{job.get("author", "")}' if video else f'Карусель по @{job.get("author", "")}'
+        if job.get('local_format') == 'carousel':
+            from controlroom.local_jobs import status
+            state, current, steps = status(d, job)
+            title = job['title']
+            done = sum(s['done'] for s in steps)
+        else:
+            current = next((s['title'] for s in steps if not s['done']), 'Готово')
         return {'slug': d.name, 'state': state, 'raw_state': raw, 'title': title or fallback,
                 'donor_kind': job.get('donor_kind') or 'carousel', 'duration': job.get('duration') if video else None,
                 'author': job.get('author'), 'donor_url': job.get('donor_url'), 'donor_slides': job.get('donor_slides'),
                 'likes': job.get('likes'), 'comments': job.get('comments'), 'created_at': job.get('created'),
                 'note': job.get('note'), 'steps': steps, 'progress': {'done': done, 'total': len(steps)},
-                'current': next((s['title'] for s in steps if not s['done']), 'Готово'), 'thumb': thumb,
+                'current': current, 'thumb': thumb,
                 'slides': len(spec.get('slides', [])) or None,
                 'trashed': d.name in (self.trashed() if trashed is None else trashed)}
 
@@ -173,7 +184,9 @@ class CarouselStore:
                 other += 1
                 continue
             items.append(self.summary(d, trashed))
-        return {'items': items, 'view': 'trash' if trash else 'orders', 'trash_count': len(items) if trash else other,
+        from controlroom.local_jobs import enabled, capabilities
+        return {'items': items, 'local': capabilities()['local'] if enabled() else None,
+                'view': 'trash' if trash else 'orders', 'trash_count': len(items) if trash else other,
                 'dispatcher': self.dispatcher(), 'models': self.models()}
 
     def messages(self, d, limit=4):
@@ -265,12 +278,17 @@ class CarouselStore:
         if not KEY.fullmatch(key):
             raise ValueError('Некорректный ключ заявки')
         payload = start_payload(op, payload)
+        if os.environ.get('VF_LOCAL_MODE') == '1':
+            from controlroom.local_jobs import submit
+            return submit(self, key, op, payload, 'carousel')
         answered = read_json(self.root / 'responses' / f'{key}.json')
         if answered is not None:
             return answered
         new = self.root / 'inbox' / 'new' / f'{key}.json'
         if not new.exists():
             temp = self.root / 'inbox' / 'tmp' / f'{key}.json'
+            temp.parent.mkdir(parents=True, exist_ok=True)
+            new.parent.mkdir(parents=True, exist_ok=True)
             temp.write_text(json.dumps({'op': op, 'request_key': key, **payload}, ensure_ascii=False), encoding='utf-8')
             os.chmod(temp, 0o640)
             os.replace(temp, new)

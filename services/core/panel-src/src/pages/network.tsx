@@ -1,4 +1,5 @@
 import { toast } from 'sonner'
+import { useState } from 'react'
 import { AlertTriangle, Bot, CalendarClock, CircleCheck, Info, Power, Share2, Users, XCircle } from 'lucide-react'
 import { usePoll } from '@/lib/hooks'
 import { api } from '@/lib/api'
@@ -17,6 +18,7 @@ interface Release {
 interface ChannelProfile { enabled?: boolean; username?: string; handle?: string; display_name?: string; url?: string }
 interface NetAccount { id: string; nick?: string; title?: string; status: string; platforms?: Record<string, any>; platform_profiles?: Record<string, ChannelProfile>; schedule?: { carousel?: string; video?: string } }
 interface Overview {
+  local?: boolean
   accounts: NetAccount[]; counts?: { published?: number; not_published?: number; failed?: number; pending?: number }
   releases?: { today?: Release[]; yesterday?: Release[] }; events?: { at: string; level: string; message: string; account?: string | null }[]
   system?: { running: boolean; changed_at?: string; video_engine?: string }
@@ -186,6 +188,33 @@ function Day({ title, items, accounts }: { title: string; items: Release[]; acco
   )
 }
 
+function LocalAccounts({ reload }: { reload: () => void }) {
+  const [busy, setBusy] = useState(false)
+  const [id, setId] = useState('')
+  const [nick, setNick] = useState('')
+  const [title, setTitle] = useState('')
+  const add = async () => {
+    setBusy(true)
+    try {
+      await api('/network/accounts', {method: 'POST', body: JSON.stringify({id, nick, title})})
+      setId(''); setTitle(''); setNick(''); reload()
+      toast.success('Карточка создана. Теперь можно привязать канал.')
+    } catch (e: any) { toast.error(e.message) } finally { setBusy(false) }
+  }
+  const cls = 'block mt-1.5 w-full p-2.5 rounded-lg border border-gray-200 text-sm'
+  return <section className="mb-6 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+    <h2 className="font-semibold">Добавить канал</h2>
+    <p className="mt-1 text-sm text-gray-600">Создайте карточку для своих роликов. Вход в YouTube и Instagram выполняется отдельно через OAuth.</p>
+    <div className="mt-4 grid items-end gap-3 text-sm lg:grid-cols-[1fr_1fr_1fr_auto]">
+      <label>ID для команд<input className={cls} placeholder="studio" value={id} onChange={e=>setId(e.target.value)} maxLength={32}/></label>
+      <label>Название<input className={cls} placeholder="Моя студия" value={title} onChange={e=>setTitle(e.target.value)} maxLength={100}/></label>
+      <label>Ник<input className={cls} placeholder="@my_channel" value={nick} onChange={e=>setNick(e.target.value)} maxLength={100}/></label>
+      <Button disabled={busy || !id || !title.trim() || !nick.trim()} onClick={add}>Создать карточку</Button>
+    </div>
+    <p className="mt-4 text-sm text-gray-500">Автопубликация выключена. <a className="text-blue-600 hover:underline" target="_blank" rel="noreferrer" href="https://github.com/vadimlitvimov-spec/ai-video-factory/blob/main/docs/CHANNELS.md">Как подключить каналы и выложить ролик</a></p>
+  </section>
+}
+
 export function NetworkPage({ limits }: { limits: Limits | null }) {
   const { data, error, reload } = usePoll<Overview>('/network/overview', 30000)
   if (!data) return error ? <div className="p-8"><Panel title="Сеть аккаунтов"><p className="text-sm text-gray-500">Данные сети недоступны: {error}. Повторим через 30 секунд.</p></Panel></div> : <Loading text="Загружаем сеть…" />
@@ -199,10 +228,12 @@ export function NetworkPage({ limits }: { limits: Limits | null }) {
   const events = (data.events || []).slice(0, 20)
   return (
     <div className="w-full px-8 py-7 max-w-[1400px] mx-auto">
-      <PageHeader title="Сеть аккаунтов" subtitle="Карусели и ролики по расписанию, время московское · обновление каждые 30 секунд" />
-      {data.system && <SystemSwitch system={data.system} reload={reload} />}
-      <AutopilotSwitch />
-      {data.system && <VideoMode system={data.system} reload={reload} />}
+      <PageHeader title="Сеть аккаунтов" subtitle={data.local ? 'Свои каналы и доступы к публикации' : 'Карусели и ролики по расписанию, время московское · обновление каждые 30 секунд'} />
+      {data.local ? <LocalAccounts reload={reload} /> : <>
+        {data.system && <SystemSwitch system={data.system} reload={reload} />}
+        <AutopilotSwitch />
+        {data.system && <VideoMode system={data.system} reload={reload} />}
+      </>}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
         <StatCard icon={CircleCheck} label="Вышло за 7 дней" value={num(c.published)} tint="bg-emerald-50 text-emerald-600" />
         <StatCard icon={XCircle} label="Не вышло" value={num(c.not_published ?? c.failed)} tint="bg-red-50 text-red-600" />

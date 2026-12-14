@@ -1,17 +1,18 @@
-import copy,importlib.util,json,unittest
+import copy,sys,json,unittest
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
-spec=importlib.util.spec_from_file_location('style_profile_v2',ROOT/'scripts/style_profile_v2.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+ROOT = Path(__file__).resolve().parent / 'fixtures'
+sys.path.insert(0, str(ROOT.parents[1] / 'scripts'))
+import style_profile_v2 as m
 class V2ContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):cls.good=json.loads((ROOT/'profiles/ai-tech/2.0.1/examples/specimen-job.json').read_text(encoding='utf8'))
     def reject(self,mutation,code):
-        j=copy.deepcopy(self.good);mutation(j);self.assertIn(code,[e['code'] for e in m.validate_job(j)])
-    def test_complete_specimen(self):self.assertEqual([],m.validate_job(self.good))
+        j=copy.deepcopy(self.good);mutation(j);self.assertIn(code,[e['code'] for e in m.validate_job(j, root=ROOT)])
+    def test_complete_specimen(self):self.assertEqual([],m.validate_job(self.good, root=ROOT))
     def test_continued_motion_does_not_require_static_hold(self):
         j=copy.deepcopy(self.good)
         for s in j['scenes']:s['hold_s']=0
-        self.assertEqual([],m.validate_job(j))
+        self.assertEqual([],m.validate_job(j, root=ROOT))
     def test_pin(self):self.reject(lambda j:j['style_profile'].update(bundle_sha256='0'*64),'profile_pin')
     def test_missing_window(self):self.reject(lambda j:j['scenes'][0].update(reading_windows=[]),'reading_window')
     def test_undeclared_target(self):self.reject(lambda j:j['scenes'][0]['reading_windows'][0].update(target='missing'),'reading_target')

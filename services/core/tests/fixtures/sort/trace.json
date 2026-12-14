@@ -1,0 +1,18 @@
+{
+  "kind": "fixture_trace",
+  "object_id": "numbers",
+  "input": [
+    18,
+    42,
+    3,
+    7
+  ],
+  "events": [
+    "action",
+    "result"
+  ],
+  "operation": "sort",
+  "state": "completed",
+  "output": "sort/output.json",
+  "output_sha256": "ea27bc98a2ffc673ad6fba1a0040e11056126d86ecc499288aec3576905a4b68"
+}

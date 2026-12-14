@@ -1,62 +1,71 @@
+# syntax=docker/dockerfile:1
+FROM node:22-bookworm-slim AS panel
+WORKDIR /ui
+COPY services/core/panel-src/package*.json ./
+RUN npm ci --no-audit --no-fund
+COPY services/core/panel-src/ ./
+RUN npm run build
+
 FROM python:3.12-slim-bookworm
-
 ENV DEBIAN_FRONTEND=noninteractive \
-    PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1 \
-    PIP_NO_CACHE_DIR=1
+    PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 \
+    PLAYWRIGHT_BROWSERS_PATH=/opt/vf-browsers \
+    PATH=/opt/video-factory/venv/bin:$PATH \
+    PYTHONPATH=/app/services/core/app:/app/services/network-orchestrator \
+    VF_RUN_DIR=/tmp/vf-run VF_LOCAL_MODE=1 NET_DRY_RUN=1 \
+    AUTO_DOWNLOAD_RAG_MODEL=false
 
-# System packages: FFmpeg, Node.js 22, PostgreSQL client, curl, git, Chromium libs
-RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends \
-      ca-certificates curl git jq gnupg \
-      ffmpeg postgresql-client \
-      libpq-dev build-essential \
-    && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
-    && apt-get install -y -qq --no-install-recommends nodejs \
-    && rm -rf /var/lib/apt/lists/*
+# Keep node available to the renderers, without carrying the panel build/cache.
+COPY --from=panel /usr/local/bin/node /usr/local/bin/node
+COPY --from=panel /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+ && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
+ && apt-get update -qq \
+ && apt-get install -y --no-install-recommends \
+    ca-certificates curl git jq ripgrep ffmpeg postgresql-client \
+    espeak-ng fonts-dejavu-core fontconfig libstdc++6 libgomp1 \
+ && rm -rf /var/lib/apt/lists/* \
+ && groupadd -g 10001 factory \
+ && useradd --uid 10001 --gid factory --create-home --shell /bin/bash factory
 
 WORKDIR /app
-COPY . /app
+COPY requirements.txt ./
+RUN mkdir -p /app/services/core \
+ && ln -s /app/services/core /opt/video-factory \
+ && python3 -m venv /opt/video-factory/venv \
+ && /opt/video-factory/venv/bin/python -m pip install -q --upgrade pip \
+ && /opt/video-factory/venv/bin/python -m pip install -q -r requirements.txt
+ARG INSTALL_CHROMIUM=1
+RUN if [ "$INSTALL_CHROMIUM" = "1" ]; then \
+      playwright install --with-deps chromium && chmod -R a+rX /opt/vf-browsers; \
+    fi \
+ && rm -rf /var/lib/apt/lists/*
 
-# Make scripts & CLI binaries executable and create canonical /opt/video-factory* links
-RUN chmod +x /app/install.sh /app/scripts/*.sh /app/scripts/*.py /app/docker/entrypoint.sh \
-      /app/services/broll-engine/bin/* \
-      /app/services/carousel-studio/bin/* \
-      /app/services/network-orchestrator/bin/* \
-    && ln -sfn /app/services/core                 /opt/video-factory \
-    && ln -sfn /app/services/broll-engine         /opt/video-factory-own-broll \
-    && ln -sfn /app/services/network-orchestrator /opt/video-factory-network \
-    && ln -sfn /app/services/carousel-studio      /opt/video-factory-carousel \
-    && ln -sfn /app/services/image-studio         /opt/video-factory-images \
-    && ln -sfn /app/services/donor-scout          /opt/video-factory-scout \
-    && ln -sfn /app/services/gift-agent           /opt/video-factory-gift \
-    && ln -sfn /app/services/gpu-compute-offload  /opt/video-factory-compute \
-    && ln -sfn /opt/video-factory-own-broll/bin/own-broll /usr/local/bin/own-broll \
-    && ln -sfn /opt/video-factory-carousel/bin/carousel   /usr/local/bin/carousel \
-    && ln -sfn /opt/video-factory-network/bin/net         /usr/local/sbin/net \
-    && ln -sfn /app/scripts/login-link.sh                 /usr/local/bin/vf-login \
-    && ln -sfn /app/scripts/doctor.sh                     /usr/local/bin/vf-doctor
-
-# Create Python venv & install dependencies (+ Playwright Chromium)
-RUN python3 -m venv /opt/video-factory/venv \
-    && /opt/video-factory/venv/bin/pip install --upgrade pip wheel -q \
-    && /opt/video-factory/venv/bin/pip install -r /app/requirements.txt -q \
-    && /opt/video-factory/venv/bin/playwright install chromium \
-    && /opt/video-factory/venv/bin/playwright install-deps chromium \
-    && ln -sfn /opt/video-factory/venv /opt/video-factory-images/venv \
-    && rm -rf /var/lib/apt/lists/*
-
-# Build React 19 + TypeScript Control Room web panel
-RUN cd /app/services/core/panel-src \
-    && npm install --no-audit --no-fund \
-    && npm run build \
-    && rm -rf /app/services/core/app/controlroom/web-next \
-    && mkdir -p /app/services/core/app/controlroom/web-next \
-    && cp -a /app/services/core/panel-src/dist/. /app/services/core/app/controlroom/web-next/ \
-    && rm -rf /app/services/core/panel-src/node_modules
-
-# Generate royalty-free procedural starter SFX & music assets
-RUN /opt/video-factory/venv/bin/python /app/scripts/generate-demo-audio.py
-
-EXPOSE 8879 8877 8765 8895
-
+COPY services/ services/
+COPY scripts/ scripts/
+COPY docker/entrypoint.sh docker/entrypoint.sh
+COPY --from=panel /ui/dist/ services/core/app/controlroom/web-next/
+RUN chmod +x scripts/*.sh scripts/*.py docker/entrypoint.sh services/*/bin/* \
+ && ln -s /app/services/broll-engine /opt/video-factory-own-broll \
+ && ln -s /app/services/network-orchestrator /opt/video-factory-network \
+ && ln -s /app/services/carousel-studio /opt/video-factory-carousel \
+ && ln -s /app/services/image-studio /opt/video-factory-images \
+ && ln -s /app/services/donor-scout /opt/video-factory-scout \
+ && ln -s /app/services/gift-agent /opt/video-factory-gift \
+ && ln -s /app/services/gpu-compute-offload /opt/video-factory-compute \
+ && ln -s /opt/video-factory/venv /opt/video-factory-images/venv \
+ && ln -s /opt/video-factory-own-broll/bin/own-broll /usr/local/bin/own-broll \
+ && ln -s /opt/video-factory-carousel/bin/carousel /usr/local/bin/carousel \
+ && ln -s /opt/video-factory-network/bin/net /usr/local/bin/net \
+ && ln -s /app/scripts/net.sh /usr/local/bin/vf-net \
+ && ln -s /app/scripts/login-link.sh /usr/local/bin/vf-login \
+ && ln -s /app/scripts/doctor.sh /usr/local/bin/vf-doctor \
+ && python scripts/generate-demo-audio.py \
+ && install -d -o factory -g factory -m 0700 /srv/video-factory /var/lib/video-factory /var/lib/video-factory-images \
+ && for config in services/broll-engine/config/*.example.json services/carousel-studio/config/*.example.json; do \
+      service=${config%/config/*}; name=${config##*/}; \
+      ln -s "/var/lib/video-factory/config/${service##*/}/${name%.example.json}.json" "$service/${name%.example.json}.json"; \
+    done
+USER factory
+EXPOSE 8879
 ENTRYPOINT ["/app/docker/entrypoint.sh"]

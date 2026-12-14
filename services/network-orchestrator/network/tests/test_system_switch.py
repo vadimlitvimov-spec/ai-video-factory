@@ -67,9 +67,12 @@ class Switch(util.NetTest):
         import sys
         from pathlib import Path
         # controlroom sits next to network in the build repo; installed, it is the panel's /opt/video-factory/app.
-        for root in (Path(__file__).resolve().parents[2], Path('/opt/video-factory/app')):
-            if (root / 'controlroom').is_dir() and str(root) not in sys.path:
-                sys.path.insert(0, str(root))
+        for root in (common.CODE.parent / 'core' / 'app', common.CODE, Path('/opt/video-factory/app')):
+            if (root / 'controlroom').is_dir():
+                if str(root) not in sys.path:
+                    sys.path.insert(0, str(root))
+                    self.addCleanup(sys.path.remove, str(root))
+                break
         from controlroom.network.store import NetworkStore
         store = NetworkStore()
         self.assertTrue(store.system()['running'])

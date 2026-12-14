@@ -144,7 +144,7 @@ html,body{{width:1280px;height:800px;overflow:hidden;background:#ffffff}}
 <div class="apple-card"><img src="{card}"></div></div></body></html>"""
 
 
-def _github_card_page(spec):
+def _github_card_size(spec):
     card_w, card_h = 394, 394
     try:
         from PIL import Image
@@ -161,6 +161,36 @@ def _github_card_page(spec):
             card_w = max(260, int(round(366 * r))) + 28
     except Exception:  # noqa: BLE001
         pass
+    return card_w, card_h
+
+
+def _static_github_card(spec, out):
+    # A GitHub card only uses two local images. Preserve the layout on installs without Chromium.
+    from PIL import Image, ImageDraw, ImageFilter, ImageOps
+
+    with Image.open(spec['shot']) as shot:
+        canvas = ImageOps.fit(shot.convert('RGB'), (2560, 1600), method=Image.Resampling.LANCZOS)
+    width, height = (2 * n for n in _github_card_size(spec))
+    x, y = canvas.width - 48 - width, canvas.height - 36 - height
+    ImageDraw.Draw(canvas).rectangle((1900, 820, 2560, 1600), fill='white')
+    shadow = Image.new('L', canvas.size, 0)
+    ImageDraw.Draw(shadow).rounded_rectangle((x, y + 24, x + width, y + height + 24), 64, fill=62)
+    canvas.paste('black', (0, 0, *canvas.size), shadow.filter(ImageFilter.GaussianBlur(36)))
+    ImageDraw.Draw(canvas).rounded_rectangle((x, y, x + width, y + height), 64, fill='white', outline='#ebebeb', width=2)
+    inner = (width - 56, height - 56)
+    with Image.open(spec['card']) as source:
+        card = ImageOps.fit(source.convert('RGBA'), inner, method=Image.Resampling.LANCZOS)
+    mask = Image.new('L', inner, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, *inner), 38, fill=255)
+    white = Image.new('RGB', inner, 'white')
+    white.paste(card, mask=card.getchannel('A'))
+    canvas.paste(white, (x + 28, y + 28), mask)
+    canvas.save(out, 'JPEG', quality=90)
+    return 0
+
+
+def _github_card_page(spec):
+    card_w, card_h = _github_card_size(spec)
     return GITHUB_CARD.format(shot=Path(spec['shot']).as_uri(), card=Path(spec['card']).as_uri(),
                               card_w=card_w, card_h=card_h)
 
@@ -220,6 +250,8 @@ def main(spec_file, out):
         file = Path(tmp) / 'cover.html'
         file.write_text(page, encoding='utf-8')
         with sync_playwright() as p:
+            if spec.get('github_card') and not Path(p.chromium.executable_path).is_file():
+                return _static_github_card(spec, out)
             browser = p.chromium.launch()
             pg = browser.new_page(viewport={'width': 1280, 'height': 960 if spec.get('news') else
                                            800 if (spec.get('proof') or spec.get('github_card')) else 720},

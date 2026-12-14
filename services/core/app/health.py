@@ -1,4 +1,5 @@
-"""Private infrastructure endpoint; the operator panel is a later stage."""
+"""Private infrastructure endpoint for the same database as the panel."""
+import os
 from fastapi import FastAPI, HTTPException
 import psycopg
 
@@ -8,7 +9,8 @@ app = FastAPI(title="Video factory infrastructure", docs_url=None, redoc_url=Non
 @app.get("/health")
 def health():
     try:
-        with psycopg.connect("dbname=video_factory user=factory", connect_timeout=3) as connection:
+        dsn = os.getenv('FACTORY_DSN') or 'dbname=video_factory user=factory'
+        with psycopg.connect(dsn, connect_timeout=3) as connection:
             connection.execute("SELECT 1").fetchone()
             worker = connection.execute("""SELECT id, extract(epoch FROM now()-last_seen)::int
                 FROM voice_bridge.workers ORDER BY last_seen DESC LIMIT 1""").fetchone()

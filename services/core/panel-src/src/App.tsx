@@ -83,7 +83,7 @@ export default function App() {
   if (authed === false) return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50 p-8 text-center">
       <div><h1 className="text-xl font-semibold text-gray-900">{online ? 'Нужен вход' : 'Нет связи с сервером'}</h1>
-        <p className="mt-2 text-sm text-gray-500">{online ? 'Откройте цех через ярлык «Цех роликов» на рабочем столе — он выдаст ссылку входа.' : 'Проверьте интернет и VPN, затем откройте ярлык «Цех роликов» ещё раз.'}</p></div>
+        <p className="mt-2 text-sm text-gray-500">{online ? 'Получите новую ссылку командой docker compose exec studio vf-login или ./scripts/login-link.sh.' : 'Убедитесь, что цех запущен. Затем получите новую ссылку входа.'}</p></div>
     </div>
   )
 
@@ -103,9 +103,9 @@ export default function App() {
       <SidebarB active={section} running={running} online={online} />
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-14 items-center justify-end gap-2 px-8 pt-4">
-          <a href="#/costs" title={limits.data?.derived?.reset_text} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-600 hover:text-gray-900">
+          {list.data?.local ? <span className="text-sm text-gray-500">Локальная сборка</span> : <a href="#/costs" title={limits.data?.derived?.reset_text} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-600 hover:text-gray-900">
             <Gauge className="size-4" />ChatGPT <span className={`font-medium tabular-nums ${used != null && used >= 85 ? 'text-red-600' : used != null && used >= 70 ? 'text-amber-600' : 'text-gray-900'}`}>{used == null ? '—' : `${100 - used}%`}</span>
-          </a>
+          </a>}
           <div className="size-9 rounded-lg bg-white border border-gray-200 grid place-items-center text-xs font-semibold text-gray-700">ОП</div>
         </header>
         <PendingBanner />

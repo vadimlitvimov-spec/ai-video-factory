@@ -1,15 +1,16 @@
-import copy,importlib.util,json,unittest,tempfile,shutil
+import copy,sys,json,unittest,tempfile,shutil
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
-spec=importlib.util.spec_from_file_location('style_profile',ROOT/'scripts/style_profile.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+ROOT = Path(__file__).resolve().parent / 'fixtures'
+sys.path.insert(0, str(ROOT.parents[1] / 'scripts'))
+import style_profile as m
 class StyleProfileTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls): cls.good=json.loads((ROOT/'profiles/ai-tech/1.0.0/examples/specimen-job.json').read_text(encoding='utf-8'))
     def reject(self,mutation,code):
-        j=copy.deepcopy(self.good);mutation(j);self.assertIn(code,[e['code'] for e in m.validate_job(j)])
-    def test_complete_specimen(self): self.assertEqual([],m.validate_job(self.good))
+        j=copy.deepcopy(self.good);mutation(j);self.assertIn(code,[e['code'] for e in m.validate_job(j, root=ROOT)])
+    def test_complete_specimen(self): self.assertEqual([],m.validate_job(self.good, root=ROOT))
     def test_exact_version(self):
-        with self.assertRaises(ValueError): m.load_profile('latest')
+        with self.assertRaises(ValueError): m.load_profile('latest', root=ROOT)
     def test_hash_tamper(self): self.reject(lambda j:j['style_profile'].update(sha256='0'*64),'profile_pin')
     def test_frozen_style_member_tamper(self):
         with tempfile.TemporaryDirectory() as tmp:

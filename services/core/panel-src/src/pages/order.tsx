@@ -158,7 +158,8 @@ export function OrderPage({ slug }: { slug: string }) {
           {o.trashed && <Button className={blue} disabled={busy} onClick={() => act('restore', {}, () => 'Заказ восстановлен')}><RotateCcw />Восстановить</Button>}
         </>} />
 
-      <StudioBoard slug={o.slug} live={running} />
+      {o.engine !== 'local' && <StudioBoard slug={o.slug} live={running} />}
+      {o.engine === 'local' && (o.state === 'failed' || o.state === 'stopped') && <p role="alert" className="mb-4 rounded-lg bg-amber-50 p-4 text-sm text-amber-900">{o.current}</p>}
 
       <div className="grid grid-cols-1 xl:grid-cols-[400px_minmax(0,1fr)] gap-6 items-start">
         <div className="rounded-xl border border-gray-200 bg-white p-3 shadow-sm">
@@ -184,7 +185,7 @@ export function OrderPage({ slug }: { slug: string }) {
             )}
             {o.live && <OrderNow live={o.live} />}
             <Panel title="Этапы"><OrderTracking steps={o.steps} live={['running', 'starting', 'waiting_chat', 'waiting_limit', 'question'].includes(o.state)} /></Panel>
-            {o.report && <Panel title="Отчёт агента"><p className="whitespace-pre-wrap text-sm text-gray-700">{o.report}</p></Panel>}
+            {o.report && <Panel title={o.engine === 'local' ? 'Текст ролика' : 'Отчёт агента'}><p className="whitespace-pre-wrap text-sm text-gray-700">{o.report}</p></Panel>}
             {o.messages.length > 0 && (
               <details className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
                 <summary className="cursor-pointer text-sm font-semibold text-gray-900">Последние сообщения агента · {o.messages.length}</summary>
@@ -209,7 +210,7 @@ export function OrderPage({ slug }: { slug: string }) {
                 ...(o.consumption ? [['Агент', `${o.consumption.agent_minutes} мин · ${o.consumption.agent_turns} шагов`]] as [string, string][] : []),
                 ['Призыв', o.own_cta],
                 ...(o.notes ? [['Пожелания', o.notes]] as [string, string][] : []),
-                ['Донор', <a className="text-blue-600 hover:underline" href={o.url} target="_blank" rel="noopener noreferrer">{o.video_id} ↗</a>],
+                ...(o.url ? [['Донор', <a className="text-blue-600 hover:underline" href={o.url} target="_blank" rel="noopener noreferrer">{o.video_id} ↗</a>] as [string, React.ReactNode]] : []),
               ]} />
             </Panel>
             {o.trashed && (

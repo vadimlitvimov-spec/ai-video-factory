@@ -1,7 +1,9 @@
 """Unit tests for YouTube long-video post pipeline (tg_youtube, tg_hot YouTube mode, channel_bot routing)."""
 import json
 import os
+import sys
 import tempfile
+from unittest.mock import patch
 import unittest
 from pathlib import Path
 
@@ -9,6 +11,10 @@ from network import channel_bot, tg_hot, tg_youtube as yt
 
 
 class YouTubeUnitTests(unittest.TestCase):
+    def setUp(self):
+        from network import common
+        self.enterContext(patch.object(common, 'FACTORY_PY', Path(sys.executable)))
+
     def test_parse_youtube_urls(self):
         cases = [
             ('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=42s', 'dQw4w9WgXcQ', False),
@@ -265,9 +271,9 @@ class YouTubeUnitTests(unittest.TestCase):
             )
             spec = p / 'github_card.json'
             spec.write_text(json.dumps({'github_card': True, 'shot': str(shot), 'card': str(card)}), encoding='utf-8')
-            env = {**os.environ, 'PLAYWRIGHT_BROWSERS_PATH': '/var/lib/video-factory/browsers'}
-            r = subprocess.run([str(common.FACTORY_PY), '-I', '/opt/video-factory-network/network/channel_cover.py',
-                                str(spec), str(out)], capture_output=True, text=True, timeout=60, env=env)
+            cover = common.CODE / 'network' / 'channel_cover.py'
+            r = subprocess.run([str(common.FACTORY_PY), str(cover), str(spec), str(out)],
+                               capture_output=True, text=True, timeout=60)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertTrue(out.is_file() and out.stat().st_size > 15000)
 

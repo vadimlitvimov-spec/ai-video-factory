@@ -5,7 +5,8 @@ from factory.media_pipeline import align_layout_cuts
 class SpeechAlignmentTests(unittest.TestCase):
     def test_brand_proxy_preserves_original_display_words_and_timing(self):
         original,proxy=alignment_tokens('Higgsfield: Seedance, Kling, Nano Banana и API-ключ.')
-        self.assertEqual(proxy,['хиггсфилд:','сидэнс,','клинг,','нано','банана','и','эйпиай-ключ.'])
+        self.assertEqual(proxy,['хиггсфилд:','сидэнс,','клинг,','нано','банана','и','апи-ключ.'])
+        self.assertEqual(alignment_tokens('API-ключ.', {'api': 'эй-пи-ай'}), (['API-ключ.'], ['эйпиай-ключ.']))
         rows=[{'word':w,'start':i*.3,'end':i*.3+.25,'score':.8} for i,w in enumerate(proxy)]
         out=restore_display_words({'word_segments':rows},original,proxy)
         self.assertEqual([w['word'] for w in out['word_segments']],original)

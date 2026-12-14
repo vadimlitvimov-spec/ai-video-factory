@@ -356,11 +356,23 @@ def prepare(run) -> dict:
     _own(STUDIO_ROOT / '.work')
     if work.exists():
         shutil.rmtree(work)
-    shutil.copytree(SKILL_DIR / 'template', work)
+    shutil.copytree(SKILL_DIR / 'template', work, ignore=shutil.ignore_patterns('node_modules', '*.prev-*'))
     nm = work / 'node_modules'
-    if nm.exists() or nm.is_symlink():
-        nm.unlink()
-    nm.symlink_to(NODE_MODULES_SRC)
+    # Keep the original shared studio working. New installs have their own
+    # Kinetic dependencies, matched to this template's Remotion version.
+    prepared = (STUDIO_ROOT / '.vf-template').is_file()
+    modules = STUDIO_ROOT / 'node_modules' if prepared else NODE_MODULES_SRC
+    if not (modules / 'remotion/package.json').is_file():
+        raise RuntimeError('Подготовьте Remotion командой python scripts/prepare-studios.py')
+    nm.symlink_to(modules, target_is_directory=True)
+    if prepared:
+        # Copy only generated media. Never import another order's collected materials.
+        source = STUDIO_ROOT / 'public'
+        for pattern in ('sfx/*.wav', 'assets/stickers/claude_star3d.png', 'audio/track-1111.mp3'):
+            for asset in source.glob(pattern):
+                dst = work / 'public' / asset.relative_to(source)
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(asset, dst)
     (work / 'src' / 'fontManifest.ts').write_text(
         'export const LOCAL_FONTS: { key: string; family: string; file: string; weight?: string; style?: string }[] = [];\n',
         encoding='utf-8',

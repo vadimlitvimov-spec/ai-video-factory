@@ -1,5 +1,6 @@
 """«Карусели» in the panel (test format, 2026-10-05), protected by the existing panel authentication/CSRF."""
 import re
+from typing import Literal
 from pathlib import Path
 from uuid import UUID
 
@@ -20,7 +21,10 @@ class Strict(BaseModel):
 
 class Start(Strict):
     request_key: UUID
-    url: str = Field(min_length=20, max_length=500)
+    url: str = Field(default='', max_length=500)
+    text: str = Field(default='', max_length=1200)
+    title: str = Field(default='', max_length=100)
+    writer: Literal['manual', 'openai', 'gemini', 'anthropic'] = 'manual'
     account: str | None = Field(default=None, pattern=r'^[a-z0-9][a-z0-9-]{1,31}$')
 
     @field_validator('account')
@@ -62,9 +66,12 @@ def install(app, studio, store=None):
     @app.post('/api/carousel/orders')
     def start(body: Start):
         url = body.url.split('#')[0]
-        if not INSTAGRAM.match(url) and not YOUTUBE.match(url):
+        from controlroom.local_jobs import enabled
+        if (url or not enabled()) and not INSTAGRAM.match(url) and not YOUTUBE.match(url):
             raise HTTPException(422, 'Нужна ссылка на пост Instagram (https://www.instagram.com/p/…) или на ролик YouTube')
         payload = {'url': url}
+        if enabled():
+            payload.update(text=body.text, title=body.title, writer=body.writer)
         if body.account is not None:
             payload['account'] = body.account
         return store.submit(body.request_key, 'start', payload)

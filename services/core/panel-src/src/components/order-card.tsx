@@ -83,7 +83,7 @@ export interface CarouselItem {
   likes: number | null; comments: number | null; donor_kind: string; trashed: boolean
 }
 export const donorLine = (c: Pick<CarouselItem, 'duration' | 'author' | 'donor_slides'>) =>
-  c.duration ? `ролик${c.author ? ' @' + c.author : ''} · ${Math.round(c.duration)} с` : `@${c.author || ''} · ${c.donor_slides || '?'} слайдов`
+  c.author === 'Свой текст' ? c.author : c.duration ? `ролик${c.author ? ' @' + c.author : ''} · ${Math.round(c.duration)} с` : `@${c.author || ''} · ${c.donor_slides || '?'} слайдов`
 
 export function CarouselCard({ c, pick }: { c: CarouselItem; pick?: CardPick }) {
   const sub = <>Донор: {donorLine(c)}{c.likes != null && ` · ${c.likes} ♥`}</>

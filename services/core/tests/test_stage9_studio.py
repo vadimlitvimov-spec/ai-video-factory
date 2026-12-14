@@ -120,13 +120,16 @@ class StudioTests(unittest.TestCase):
         a=self.client.post('/api/jobs',json=body,headers=self.headers);b=self.client.post('/api/jobs',json=body,headers=self.headers)
         self.assertEqual(a.status_code,201,a.text);self.assertEqual(a.json()['job_ids'],b.json()['job_ids'])
         detail=self.client.get('/api/jobs/'+a.json()['job_ids'][0]).json()
-        self.assertEqual(detail['progress'],{'done':0,'total':20})
+        self.assertEqual(detail['progress'],{'done':0,'total':19})
         self.assertEqual([(s['key'],s['title']) for s in detail['stages'] if s['key'].startswith('critic_')],
                          [('critic_content','Проверка смысла и речи'),('critic_visual','Проверка картинки и монтажа')])
         script_stages=[s for s in detail['stages'] if s['group']=='script']
-        self.assertEqual([(s['key'],s['title']) for s in script_stages],[('script','Адаптация сценария')])
-        self.assertEqual([s['key'] for s in detail['stages'] if s['group']=='edit'],['direction','editorial','handoff'])
-        self.assertIn('editorial',{s['key'] for s in detail['stages']})
+        self.assertEqual([(s['key'],s['title'],s['producer_protocol']) for s in script_stages],
+                         [('script','Создание ролика','chat-producer-v1')])
+        self.assertEqual([s['key'] for s in detail['stages'] if s['group']=='edit'],['direction','handoff'])
+        self.assertNotIn('editorial',{s['key'] for s in detail['stages']})
+        self.assertEqual([s['key'] for s in detail['stages'] if s['group']=='visuals'],
+                         ['crops','visuals','visual_review','prevoice'])
         body['donors'].append({'donor_url':'https://evil.test/a'})
         self.assertEqual(self.client.post('/api/jobs',json=body,headers=self.headers).status_code,422)
         self.assertEqual(len(self.store.listing()),1)

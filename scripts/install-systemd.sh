@@ -1,42 +1,40 @@
 #!/usr/bin/env bash
-# Optional: install systemd services & timers for 24/7 Ubuntu/Debian VPS production.
+# Opt-in local systemd unit. Installation never starts a service or timer.
 set -euo pipefail
-
-if [[ "$(id -u)" -ne 0 ]]; then
-  echo "Run as root: sudo ./scripts/install-systemd.sh" >&2
+[[ $EUID -eq 0 ]] || { echo 'Run sudo ./scripts/install-systemd.sh' >&2; exit 1; }
+root="$(dirname "$(dirname "$(readlink -f "$0")")")"
+owner="$(stat -c %U "$root/.env")"
+if [[ $owner == root || ! -x /opt/video-factory/venv/bin/python ||
+      "$(readlink -f /opt/video-factory)" != "$root/services/core" ]]; then
+  echo 'Install this checkout first with sudo ./install.sh from a regular user.' >&2
   exit 1
 fi
+unit=/etc/systemd/system/video-factory-local.service
+if [[ -e "$unit" ]]; then
+  echo "Existing unit $unit left unchanged."
+  exit 0
+fi
+# Canonical paths keep spaces and special characters in the clone path out of unit syntax.
+cat >"$unit" <<UNIT
+[Unit]
+Description=AI Video Factory local services
+After=network.target postgresql.service
+Wants=postgresql.service
 
-SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
-REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-UNITS="/etc/systemd/system"
-
-# Create dedicated system users if missing
-id -u factory >/dev/null 2>&1 || useradd --system --home-dir /home/factory --create-home --shell /bin/bash factory
-id -u imagegen >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin imagegen
-
-# Copy core, broll-engine, and image-studio systemd units
-install -o root -g root -m 0644 "${REPO_ROOT}"/services/core/infra/systemd/* "$UNITS/"
-install -o root -g root -m 0644 "${REPO_ROOT}"/services/broll-engine/systemd/* "$UNITS/"
-install -o root -g root -m 0644 "${REPO_ROOT}/services/image-studio/deploy/video-factory-images.service" "$UNITS/"
-
-# Wire repo .env into core systemd units via drop-in
-for svc in video-factory-studio video-factory-orchestrator video-factory-health video-factory-worker@ video-factory-approvals video-factory-studio-maintenance; do
-  mkdir -p "${UNITS}/${svc}.service.d"
-  cat >"${UNITS}/${svc}.service.d/env.conf" <<EOF
 [Service]
-EnvironmentFile=-${REPO_ROOT}/.env
-EOF
-done
+Type=simple
+User=$owner
+WorkingDirectory=/opt/video-factory
+ExecStart=/usr/local/bin/vf-start --foreground
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+NoNewPrivileges=true
+UMask=0077
 
-# Ensure ownership on runtime folders
-chown -R factory:factory /srv/video-factory/projects /var/lib/video-factory /srv/video-factory/backups || true
-chown -R imagegen:imagegen /var/lib/video-factory-images || true
-
+[Install]
+WantedBy=multi-user.target
+UNIT
 systemctl daemon-reload
-echo "[systemd] Core, B-roll, and Image Studio units installed."
-echo "[systemd] Enable core panel & API with:"
-echo "  sudo systemctl enable --now video-factory-studio video-factory-orchestrator video-factory-health video-factory-images own-broll-dispatch.path own-broll-dispatch.timer"
-echo "[systemd] Optional: install autonomous network timers with:"
-echo "  sudo sh services/network-orchestrator/deploy/install.sh --apply"
-echo "  sudo sh services/network-orchestrator/deploy/install.sh --enable-timers"
+echo 'Installed, not started. Stop ./scripts/start.sh processes before using this unit.'
+echo 'Optional explicit command: sudo systemctl enable --now video-factory-local.service'

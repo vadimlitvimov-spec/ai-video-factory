@@ -213,6 +213,8 @@ class OwnBrollStore:
             return False
 
     def dispatcher(self):
+        if os.environ.get('VF_LOCAL_MODE') == '1':
+            return True
         try:
             return subprocess.run(['systemctl', 'is-active', '--quiet', 'own-broll-dispatch.path'], timeout=3).returncode == 0
         except (OSError, subprocess.TimeoutExpired):
@@ -813,6 +815,9 @@ class OwnBrollStore:
     def summary(self, d, deep=False, queue=None, trashed=None, mains=None, ratings=None):
         slug = d.name
         job = read_json(d / 'job.json', {}) or {}
+        if job.get('local_format') == 'video':
+            from controlroom.local_jobs import summary
+            return summary(self, d, job, deep, trashed, mains, ratings)
         meta = read_json(d / 'source' / 'metadata.json', {}) or {}
         running = self.running(slug)
         place = (self.queue() if queue is None else queue).get(slug)
@@ -976,6 +981,9 @@ class OwnBrollStore:
 
     def agent(self):
         """The mode's current producer from its engine.json (root-owned, world-readable)."""
+        if os.environ.get('VF_LOCAL_MODE') == '1':
+            from controlroom.local_jobs import capabilities
+            return capabilities()
         settings = read_json(Path(os.environ.get('OWN_BROLL_CODE', '/opt/video-factory-own-broll')) / 'engine.json', {}) or {}
         producer = settings.get('producer') or {}
         if producer.get('engine') == 'gpt':
@@ -1018,12 +1026,17 @@ class OwnBrollStore:
         if not KEY.fullmatch(key):
             raise ValueError('Некорректный ключ заявки')
         payload = start_payload(op, payload)
+        if os.environ.get('VF_LOCAL_MODE') == '1':
+            from controlroom.local_jobs import submit
+            return submit(self, key, op, payload, 'video')
         answered = read_json(self.root / 'responses' / f'{key}.json')
         if answered is not None:
             return answered
         new = self.root / 'inbox' / 'new' / f'{key}.json'
         if not new.exists():
             temp = self.root / 'inbox' / 'tmp' / f'{key}.json'
+            temp.parent.mkdir(parents=True, exist_ok=True)
+            new.parent.mkdir(parents=True, exist_ok=True)
             temp.write_text(json.dumps({'op': op, 'request_key': key, **payload}, ensure_ascii=False), encoding='utf-8')
             os.chmod(temp, 0o640)
             os.replace(temp, new)

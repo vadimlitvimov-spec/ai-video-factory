@@ -1,0 +1,35 @@
+name: Check local installation
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  fresh-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build from a clean checkout
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          docker compose up --build --wait --wait-timeout 180
+          docker compose exec -T studio vf-doctor
+      - name: Render offline through the real panel
+        run: docker compose exec -T studio python scripts/smoke.py
+      - name: Verify the second launch
+        run: |
+          docker compose down
+          docker compose up --wait --wait-timeout 180
+          docker compose exec -T studio vf-doctor
+          docker compose exec -T studio sh -ec 'test -s /srv/video-factory/projects/own-broll-mode/jobs/local-*/delivery/final.mp4'
+      - name: Show startup logs on failure
+        if: failure()
+        run: docker compose logs --tail 60
+      - name: Stop the disposable test stack
+        if: always()
+        run: docker compose down

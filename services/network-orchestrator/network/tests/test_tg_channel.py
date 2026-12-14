@@ -67,7 +67,9 @@ class Channel(NetTest):
         morning = next(p for p in tg_channel.posts() if p['time'] == '10:00' and p['rubric'] == 'free')
         morning.update(rubric='lab', state='ready', version=2, text='**Пост владельца**')  # put in by hand
         tg_channel.save(morning)
-        common.write_json(common.CONFIG_FILE, {})  # the default grid: one post a day at 10:00
+        # The default has no time slots. Supply the one-post schedule explicitly.
+        one_a_day = {day: slots[:1] for day, slots in TWO_A_DAY.items()}
+        common.write_json(common.CONFIG_FILE, {'channel': {'schedule': one_a_day}})
         tg_channel.plan()
         live = [p for p in tg_channel.posts() if not p.get('dropped')]
         self.assertEqual({p['time'] for p in live}, {'10:00'})

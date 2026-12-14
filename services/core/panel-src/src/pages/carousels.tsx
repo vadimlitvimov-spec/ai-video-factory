@@ -16,6 +16,7 @@ import { FilterTabs } from '@/components/filter-tabs'
 import { SelectButton, SelectionBar, pickOf, runBatch, saveFiles, useSelection } from '@/components/selection'
 import { Loading, PageHeader, Panel, Rows, backLink, useConfirm } from '@/components/page'
 import { plural } from '@/lib/groups'
+import { LocalComposer, type LocalOptions } from '@/components/local-composer'
 
 const IG = /^https:\/\/(www\.)?instagram\.com\/([\w.]+\/)?(p|reel)\/[A-Za-z0-9_-]{5,20}/
 const YT = /^https:\/\/((www\.|m\.)?youtube\.com\/(shorts\/|live\/|watch\?([^#]*&)?v=)|youtu\.be\/)[A-Za-z0-9_-]{11}/
@@ -26,7 +27,7 @@ const REQ = '/carousel/requests/'
 const RUNNING = ['running', 'starting', 'waiting_limit']
 const red = 'border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700'
 
-interface CarouselList { items: CarouselItem[]; trash_count: number; dispatcher: boolean; models?: { producer: string; critic: string } }
+interface CarouselList { local?: LocalOptions; items: CarouselItem[]; trash_count: number; dispatcher: boolean; models?: { producer: string; critic: string } }
 interface Slide { n: number; png: string; mp4: string; png_download: string; mp4_download: string }
 interface Carousel extends CarouselItem {
   donor_url: string; steps: { title: string; done: boolean }[]; caption: string | null; gift: string | null; report: string | null
@@ -135,9 +136,9 @@ export function CarouselsPage() {
   return (
     <div className="w-full px-8 py-7 max-w-[1400px] mx-auto">
       {dialog}
-      <PageHeader title="Карусели" subtitle="Ссылка на донора → наша карусель: текст по каркасу донора, настоящие скриншоты, утверждённый образ." />
+      <PageHeader title="Карусели" subtitle={data?.local ? 'Подготовьте слайды и подпись для своего канала.' : 'Карусель по ссылке на источник.'} />
       {data && !data.dispatcher && <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">Сервис запуска каруселей сейчас недоступен — новые заказы не стартуют.</p>}
-      <div className="mb-8"><NewCarousel models={data?.models} /></div>
+      <div className="mb-8">{data?.local ? <LocalComposer options={data.local} slides /> : data && <NewCarousel models={data.models} />}</div>
       <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
         <h2 className="text-lg font-semibold text-gray-900">Заказы</h2>
         <div className="flex flex-wrap items-center gap-3">

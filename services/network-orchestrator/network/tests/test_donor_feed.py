@@ -269,7 +269,8 @@ class DonorFeed(NetTest):
         self.assertEqual(list(donor['tools']), ['Code Mode', 'Claude Code'])
         self.assertEqual((donor['card']['pain'], donor['card']['cta_at']), (2, 40))
         self.assertIn('Лимит кончается к обеду', topics._pain_line(donor)[0])
-        self.assertIn('с 40 с', topics._cta_line(donor)[0])
+        self.assertIn('около 40 с', topics._cta_line(donor)[0])
+        self.assertIn('donor_skip', topics._cta_line(donor)[0])
 
     def test_manual_link_without_speech_keeps_its_title_and_waits(self):
         self.account(schedule={'video': '18:00'})

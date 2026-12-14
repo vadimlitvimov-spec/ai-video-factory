@@ -26,6 +26,7 @@ export interface Order extends Omit<OrderItem, 'versions'> {
   reviews: Record<string, string | null>; paid: Record<'voice' | 'avatar', { succeeded: number; takes: number }>
 }
 export interface OrderList {
+  local?: import('@/components/local-composer').LocalOptions
   items: OrderItem[]; trash_count: number; dispatcher: boolean; agent: string; provider: string
   subscription: { provider: string; observed_at: string; stale: boolean; windows: Window[] } | null
 }

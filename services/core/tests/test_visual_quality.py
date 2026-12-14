@@ -1,6 +1,6 @@
 import json, pathlib, tempfile, unittest, sys
-local_tools=pathlib.Path(__file__).parent/'pipeline/tools'
-sys.path.insert(0,str(local_tools if local_tools.is_dir() else pathlib.Path('/opt/video-factory-own-broll/tools')))
+local_tools=pathlib.Path(__file__).resolve().parents[2]/'broll-engine/tools'
+sys.path.insert(0,str(local_tools))
 import visual_quality as q
 
 def good(sid='E01'):

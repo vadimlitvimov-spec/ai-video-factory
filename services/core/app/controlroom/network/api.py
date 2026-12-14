@@ -1,4 +1,4 @@
-"""Network GET routes and local web assets in the existing private panel.
+"""Network routes and local web assets in the private panel.
 
 Owner 2026-10-12: show releases and resources without starting orders or reading
 secrets. Only the four bundled JS/CSS assets may be served (second-round fix).
@@ -32,7 +32,11 @@ def install(app, studio, store=None):
 
     @app.get('/api/network/overview')
     def overview():
-        return store.overview()
+        from controlroom.local_jobs import enabled
+        data = store.overview()
+        if enabled():
+            data['local'] = True
+        return data
 
     @app.get('/api/network/limits')
     def limits():
@@ -41,6 +45,21 @@ def install(app, studio, store=None):
     @app.get('/api/network/accounts')
     def accounts():
         return store.accounts()
+
+    @app.post('/api/network/accounts')
+    def create_account(body: dict):
+        from fastapi import HTTPException
+        from controlroom.local_jobs import enabled
+        from network import accounts as cards, channel_setup, common
+        if not enabled():
+            raise HTTPException(403, 'Только для локальной установки.')
+        if set(body) != {'nick', 'title', 'id'} or not all(isinstance(v, str) and v.strip() for v in body.values()):
+            raise HTTPException(422, 'Укажите ID, название и ник.')
+        if not common.ID.fullmatch(body['id']):
+            raise HTTPException(422, 'В ID допустимы 2–32 строчных латинских буквы, цифры и дефис.')
+        if cards.get(body['id']) is not None:
+            raise HTTPException(409, 'Такой ID уже используется.')
+        return channel_setup.edit(['upsert', body['id'], '--nick', body['nick'], '--title', body['title']])
 
     # owner 2026-10-14: «кнопку система запущена/остановлена» (same-origin + CSRF like every panel POST)
     @app.get('/api/network/system')

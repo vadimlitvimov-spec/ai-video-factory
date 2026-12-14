@@ -146,6 +146,11 @@ PLAIN = ('Ответь только текстом ответа — так, ка
 
 def settings():
     merged = json.loads(json.dumps(DEFAULTS))
+    target = os.environ.get('NET_TG_CHANNEL_ID', '').strip()
+    if target and target != '-1000000000000':
+        if not re.fullmatch(r'-100[0-9]{6,16}|@[A-Za-z][A-Za-z0-9_]{3,31}', target):
+            raise ValueError('NET_TG_CHANNEL_ID должен быть ID канала -100… или @именем.')
+        merged['chat_id'] = target if target.startswith('@') else int(target)
     for key, value in (common.config().get('channel') or {}).items():
         merged[key] = value
     chat = _state().get('chat') or {}
@@ -1519,11 +1524,24 @@ def _api_file(token, method, fields, field, path, mime):
 
 def channel_token():
     """The channel bot's token, found by its username among the instant-DM service's bots (root reads that file)."""
-    name = settings()['bot']
+    cfg = settings()
+    name = cfg['bot']
     if name in _tokens:
         return _tokens[name]
     if common.dry_run():
         return 'dry'
+    # A self-hosted channel uses its own token file, independent of any DM service.
+    # An explicitly configured legacy bot still takes precedence.
+    if name == DEFAULTS['bot']:
+        if not cfg.get('chat_id') or cfg['chat_id'] == DEFAULTS['chat_id']:
+            raise RuntimeError('Укажите NET_TG_CHANNEL_ID в .env.')
+        try:
+            token = common.TELEGRAM_TOKEN.read_text(encoding='utf-8').strip()
+        except OSError:
+            token = ''
+        if not re.fullmatch(r'[0-9]{6,}:[A-Za-z0-9_-]{30,}', token):
+            raise RuntimeError('Проверьте файл токена бота NET_TELEGRAM_TOKEN.')
+        return token
     found = []
 
     def walk(o):

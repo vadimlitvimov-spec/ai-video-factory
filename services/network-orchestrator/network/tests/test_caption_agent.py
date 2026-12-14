@@ -42,7 +42,7 @@ class CaptionAgent(util.NetTest):
 
     def video(self, gift=True):
         job = common.OBR_JOBS / 'video-test'
-        common.write_text(job / 'script' / 'narration.txt', NARRATION)
+        common.write_text(job / 'script' / 'narration.txt', NARRATION if gift else NARRATION.removesuffix(LINE))
         common.write_text(job / 'script' / 'sources.md', '| Игра | https://example.com/game | «race» |\n')
         if gift:
             common.write_json(job / 'gift' / 'plan.json', {'type': 'game', 'word': 'титан', 'title': 'Игра',

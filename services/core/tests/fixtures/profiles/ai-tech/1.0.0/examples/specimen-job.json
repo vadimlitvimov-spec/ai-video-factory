@@ -1,0 +1,52 @@
+{
+  "kind": "specimen",
+  "duration_s": 4,
+  "style_profile": {
+    "version": "1.0.0",
+    "sha256": "8d0c32ec5f2f0285d4fa2d37cbfd3d898206620862eeada83754c5cd3645802e",
+    "bundle_sha256": "21bd314dfdcb680e651cab65bcbb00467bc88a3b48f7250fcbfbb82d7e9ab976"
+  },
+  "assets": [
+    {
+      "path": "sort/output.json",
+      "sha256": "ea27bc98a2ffc673ad6fba1a0040e11056126d86ecc499288aec3576905a4b68"
+    },
+    {
+      "path": "sort/trace.json",
+      "sha256": "af823820fe21de2fce0671175626b93d5b4837fd975fcb76d6c8eb67e18c27be"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "step-1",
+      "start_s": 0,
+      "end_s": 2,
+      "hold_s": 1.5,
+      "caption": "Sort four numbers"
+    },
+    {
+      "id": "step-2",
+      "start_s": 2,
+      "end_s": 4,
+      "hold_s": 1.5,
+      "caption": "3, 7, 18, 42",
+      "proof": {
+        "capture_kind": "fixture_trace",
+        "action_object_id": "numbers",
+        "result_object_id": "numbers",
+        "result_state": "completed",
+        "event_order": [
+          "action",
+          "result"
+        ],
+        "run_log": "sort/trace.json"
+      }
+    }
+  ],
+  "promises": [
+    {
+      "text": "Sort four numbers",
+      "payoff_scene": "step-2"
+    }
+  ]
+}

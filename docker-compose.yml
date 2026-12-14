@@ -4,18 +4,56 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-factory}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-factory_local_change_me}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
       POSTGRES_DB: ${POSTGRES_DB:-video_factory}
+    # The DB port is private. Persist a generated password with the cluster.
+    # Only libpq's password file is shared read-only with the application.
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 077
+        secret=/var/lib/vf-pg/password
+        if [ ! -s "$$secret" ]; then
+          if [ -n "$$POSTGRES_PASSWORD" ]; then
+            printf '%s' "$$POSTGRES_PASSWORD" >"$$secret"
+          elif [ -s "$$PGDATA/PG_VERSION" ]; then
+            echo "Existing database. Restore its POSTGRES_PASSWORD in .env." >&2
+            exit 1
+          else
+            head -c 32 /dev/urandom | od -An -v -tx1 | tr -d ' \n' >"$$secret"
+            test "$$(wc -c <"$$secret")" -eq 64
+          fi
+        fi
+        if [ -n "$$POSTGRES_PASSWORD" ] && [ "$$POSTGRES_PASSWORD" != "$$(cat "$$secret")" ]; then
+          echo "Password mismatch. Restore the original POSTGRES_PASSWORD." >&2
+          exit 1
+        fi
+        unset POSTGRES_PASSWORD
+        chmod 0600 "$$secret"
+        chown postgres:postgres "$$secret"
+        export POSTGRES_PASSWORD_FILE="$$secret"
+        chmod 0755 /run/vf-pg
+        printf '*:5432:*:*:%s\n' "$$(sed 's/[\\:]/\\&/g' "$$secret")" >/run/vf-pg/pgpass.new
+        chmod 0600 /run/vf-pg/pgpass.new
+        chown 10001:10001 /run/vf-pg/pgpass.new
+        mv -f /run/vf-pg/pgpass.new /run/vf-pg/pgpass
+        exec docker-entrypoint.sh postgres
     volumes:
       - vf_pgdata:/var/lib/postgresql/data
+      - vf_pgsecret:/var/lib/vf-pg
+      - vf_pgpass:/run/vf-pg
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-factory} -d ${POSTGRES_DB:-video_factory}"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 5s
       timeout: 5s
-      retries: 15
+      retries: 20
 
   studio:
-    build: .
+    build:
+      context: .
+      args:
+        INSTALL_CHROMIUM: "${INSTALL_CHROMIUM:-1}"
+    init: true
     restart: unless-stopped
     depends_on:
       postgres:
@@ -24,34 +62,38 @@ services:
       - path: .env
         required: false
     environment:
-      FACTORY_DSN: dbname=${POSTGRES_DB:-video_factory} user=${POSTGRES_USER:-factory} password=${POSTGRES_PASSWORD:-factory_local_change_me} host=postgres port=5432
-      FACTORY_SCHEMA: ${FACTORY_SCHEMA:-production}
-      VF_BIND_HOST: 0.0.0.0
-      VF_PUBLIC_HOST: ${VF_PUBLIC_HOST:-127.0.0.1}
-      VF_STUDIO_PORT: 8879
-      IMAGES_DATA: /var/lib/video-factory-images
-      NET_DRY_RUN: ${NET_DRY_RUN:-1}
-      AUTO_DOWNLOAD_RAG_MODEL: ${AUTO_DOWNLOAD_RAG_MODEL:-true}
-      VF_START_WORKER: ${VF_START_WORKER:-0}
-      VF_START_DISPATCH: ${VF_START_DISPATCH:-0}
+      FACTORY_DSN: host=postgres port=5432
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGUSER: ${POSTGRES_USER:-factory}
+      PGDATABASE: ${POSTGRES_DB:-video_factory}
+      PGPASSFILE: /run/vf-pg/pgpass
+      VF_BIND_HOST: "0.0.0.0"
+      VF_STUDIO_PORT: "8879"
+      VF_PUBLIC_PORT: "${VF_STUDIO_PORT:-8879}"
+      VF_LOCAL_MODE: "${VF_LOCAL_MODE:-1}"
+      NET_DRY_RUN: "${NET_DRY_RUN:-1}"
+      AUTO_DOWNLOAD_RAG_MODEL: "${AUTO_DOWNLOAD_RAG_MODEL:-false}"
+      VF_START_WORKER: "${VF_START_WORKER:-0}"
+      VF_START_DISPATCH: "0"
     ports:
-      # Loopback-only bindings by default so the private operator UI is never exposed to the public internet
-      - "127.0.0.1:8879:8879"
-      - "127.0.0.1:8877:8877"
-      - "127.0.0.1:8765:8765"
-      - "127.0.0.1:8895:8895"
+      - "127.0.0.1:${VF_STUDIO_PORT:-8879}:8879"
     volumes:
       - vf_srv:/srv/video-factory
       - vf_var:/var/lib/video-factory
       - vf_images:/var/lib/video-factory-images
+      - vf_pgpass:/run/vf-pg:ro
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8879/health"]
-      interval: 10s
+      test: ["CMD-SHELL", "test -f /tmp/vf-run/ready && curl --noproxy '*' -fsS http://127.0.0.1:8879/health"]
+      start_period: 30s
+      interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 20
 
 volumes:
   vf_pgdata:
+  vf_pgsecret:
+  vf_pgpass:
   vf_srv:
   vf_var:
   vf_images:

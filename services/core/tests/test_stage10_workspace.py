@@ -142,8 +142,12 @@ class WorkspaceTests(unittest.TestCase):
         r=note_action(self.studio,n['id'],NoteAction(request_key=uuid.uuid4(),revision=1,action='revise'))
         child=self.studio.detail(r['job_id']);self.assertEqual(str(child['parent_job']),job)
         self.assertTrue({'prevoice','voice','avatar'} <= {s['key'] for s in child['stages']});self.assertFalse(r['paid_media_reused'])
-        self.assertEqual(len(child['stages']),20)
-        self.assertEqual([s['key'] for s in child['stages'] if s['group']=='edit'],['direction','editorial','handoff'])
+        self.assertEqual(len(child['stages']),19)
+        self.assertEqual([s['key'] for s in child['stages'] if s['group']=='edit'],['direction','handoff'])
+        stages={s['key']:s for s in child['stages']}
+        self.assertNotIn('editorial',stages)
+        self.assertEqual(set(stages['prevoice']['deps']),{'visuals','visual_review'})
+        self.assertIn('prevoice',stages['voice']['deps'])
         with self.store.tx() as c:
             self.assertEqual(c.execute('SELECT count(*) n FROM provider_calls').fetchone()['n'],0)
             scripts=c.execute("SELECT key,spec FROM stages WHERE job_id=%s AND spec->>'kind'='script'",(r['job_id'],)).fetchall()

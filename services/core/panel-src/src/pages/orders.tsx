@@ -6,6 +6,7 @@ import { ACTIVE } from '@/lib/format'
 import { donorGroups, plural, type Group } from '@/lib/groups'
 import type { Limits, Order, OrderItem, OrderList } from '@/lib/types'
 import { ComposerB } from '@/components/composer-b'
+import { LocalComposer } from '@/components/local-composer'
 import { OrderCard } from '@/components/order-card'
 import { EmptyState } from '@/components/empty-state'
 import { FilterTabs, StatCard } from '@/components/filter-tabs'
@@ -95,15 +96,17 @@ export function OrdersPage({ limits }: { limits: Limits | null }) {
   return (
     <div className="w-full px-8 py-7 max-w-[1400px] mx-auto">
       {dialog}
-      <PageHeader title="Свой B-roll" subtitle="Ссылка → готовый ролик: своя графика, монтаж 50/50, ведущий в рамке и звуки." />
+      <PageHeader title="Свой B-roll" subtitle={data?.local ? 'Соберите вертикальный ролик с озвучкой и титрами на своём компьютере.' : 'Ссылка → готовый ролик с графикой и ведущим.'} />
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
         <StatCard icon={Loader2} label="В работе" value={counted ? active : '—'} hint="агент делает сам" tint="bg-blue-50 text-blue-600" />
         <StatCard icon={Timer} label="В очереди" value={counted ? queued : '—'} hint="стартуют сами" tint="bg-amber-50 text-amber-600" />
         <StatCard icon={CheckCircle2} label="Готово" value={counted ? done : '—'} hint="всего выдано" tint="bg-emerald-50 text-emerald-600" />
-        <StatCard icon={Gauge} label="Лимит ChatGPT" value={used == null ? '—' : `${100 - used}%`} hint={limits?.derived?.reset_text || 'осталось на неделю'} tint="bg-violet-50 text-violet-600" />
+        {data?.local
+          ? <StatCard icon={Clapperboard} label="Сценаристы" value={data.local.writers.length} hint="подключено через API" tint="bg-violet-50 text-violet-600" />
+          : <StatCard icon={Gauge} label="Лимит ChatGPT" value={used == null ? '—' : `${100 - used}%`} hint={limits?.derived?.reset_text || 'осталось на неделю'} tint="bg-violet-50 text-violet-600" />}
       </div>
       {data && !data.dispatcher && <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">Сервис запуска режима сейчас недоступен — новые заказы не стартуют. Уже идущие заказы продолжаются.</p>}
-      <div className="mb-8"><ComposerB /></div>
+      <div className="mb-8">{data?.local ? <LocalComposer options={data.local} /> : data && <ComposerB />}</div>
       <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
         <h2 className="text-lg font-semibold text-gray-900">Заказы</h2>
         <div className="flex flex-wrap items-center gap-3">
