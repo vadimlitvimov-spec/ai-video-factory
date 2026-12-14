@@ -23,7 +23,7 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
  && apt-get update -qq \
  && apt-get install -y --no-install-recommends \
     ca-certificates curl git jq ripgrep ffmpeg postgresql-client \
-    espeak-ng fonts-dejavu-core fontconfig libstdc++6 libgomp1 \
+    espeak-ng fonts-dejavu-core fontconfig libstdc++6 libgomp1 libatomic1 \
  && rm -rf /var/lib/apt/lists/* \
  && groupadd -g 10001 factory \
  && useradd --uid 10001 --gid factory --create-home --shell /bin/bash factory

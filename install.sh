@@ -54,7 +54,7 @@ if [[ $apt == 1 ]]; then
   apt-get update -qq
   apt-get install -y --no-install-recommends \
     ca-certificates curl git jq ripgrep xz-utils openssl \
-    ffmpeg espeak-ng fonts-dejavu-core fontconfig libgomp1 \
+    ffmpeg espeak-ng fonts-dejavu-core fontconfig libgomp1 libatomic1 \
     postgresql postgresql-contrib python3 python3-venv python3-pip \
     libpq-dev build-essential
 fi
